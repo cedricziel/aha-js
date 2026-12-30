@@ -33,6 +33,7 @@ import type { ToDosPutResponse } from '../model';
  * ToDosApi - axios parameter creator
  */
 export const ToDosApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -50,12 +51,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{epic_id}', encodeURIComponent(String(epicId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -63,11 +64,11 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -80,8 +81,8 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -104,12 +105,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{feature_id}', encodeURIComponent(String(featureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -117,11 +118,11 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -134,8 +135,8 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -158,12 +159,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -171,11 +172,11 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -188,8 +189,8 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -212,12 +213,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -225,11 +226,11 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -242,8 +243,8 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -266,12 +267,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{release_id}', encodeURIComponent(String(releaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -279,11 +280,11 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -296,8 +297,8 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -320,12 +321,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{requirement_id}', encodeURIComponent(String(requirementId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -333,11 +334,11 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -350,8 +351,8 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -372,12 +373,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -385,16 +386,16 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -416,12 +417,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -429,11 +430,11 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (fields !== undefined) {
                 localVarQueryParameter['fields'] = fields;
@@ -442,8 +443,8 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -467,12 +468,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -480,19 +481,19 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(toDosPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(toDosPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -514,12 +515,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             const localVarPath = `/tasks`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -527,11 +528,11 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -556,8 +557,8 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -577,12 +578,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             const localVarPath = `/tasks`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -590,19 +591,19 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(toDosPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(toDosPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -625,12 +626,12 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{user_id}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -638,11 +639,11 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -655,8 +656,8 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -671,6 +672,9 @@ export const ToDosApiAxiosParamCreator = function (configuration?: Configuration
  */
 export const ToDosApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ToDosApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -683,9 +687,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async epicsByEpicTasksGet(epicId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByEpicTasksGet(epicId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.epicsByEpicTasksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.epicsByEpicTasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -698,9 +702,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async featuresByFeatureTasksGet(featureId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureTasksGet(featureId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.featuresByFeatureTasksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.featuresByFeatureTasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -713,9 +717,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaTasksGet(ideaId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaTasksGet(ideaId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.ideasByIdeaTasksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.ideasByIdeaTasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -728,9 +732,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async productsByProductTasksGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductTasksGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.productsByProductTasksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.productsByProductTasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -743,9 +747,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async releasesByReleaseTasksGet(releaseId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesByReleaseTasksGet(releaseId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.releasesByReleaseTasksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.releasesByReleaseTasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -758,9 +762,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async requirementsByRequirementTasksGet(requirementId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.requirementsByRequirementTasksGet(requirementId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.requirementsByRequirementTasksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.requirementsByRequirementTasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -771,9 +775,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async tasksByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tasksByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.tasksByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.tasksByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -785,9 +789,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async tasksByIdGet(id: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tasksByIdGet(id, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.tasksByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.tasksByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -799,9 +803,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async tasksByIdPut(id: string, toDosPostRequest: ToDosPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tasksByIdPut(id, toDosPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.tasksByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.tasksByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -816,9 +820,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async tasksGet(page?: string, perPage?: string, updatedSince?: string, type?: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tasksGet(page, perPage, updatedSince, type, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.tasksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.tasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -829,9 +833,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async tasksPost(toDosPostRequest: ToDosPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tasksPost(toDosPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.tasksPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.tasksPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -844,9 +848,9 @@ export const ToDosApiFp = function(configuration?: Configuration) {
          */
         async usersByUserTasksGet(userId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ToDosGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersByUserTasksGet(userId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ToDosApi.usersByUserTasksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['ToDosApi.usersByUserTasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -856,6 +860,8 @@ export const ToDosApiFp = function(configuration?: Configuration) {
  */
 export const ToDosApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ToDosApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -865,7 +871,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         epicsByEpicTasksGet(requestParameters: ToDosApiEpicsByEpicTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
-            return localVarFp.epicsByEpicTasksGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByEpicTasksGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -875,7 +881,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         featuresByFeatureTasksGet(requestParameters: ToDosApiFeaturesByFeatureTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
-            return localVarFp.featuresByFeatureTasksGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureTasksGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -885,7 +891,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         ideasByIdeaTasksGet(requestParameters: ToDosApiIdeasByIdeaTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
-            return localVarFp.ideasByIdeaTasksGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaTasksGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -895,7 +901,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         productsByProductTasksGet(requestParameters: ToDosApiProductsByProductTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
-            return localVarFp.productsByProductTasksGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductTasksGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -905,7 +911,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         releasesByReleaseTasksGet(requestParameters: ToDosApiReleasesByReleaseTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
-            return localVarFp.releasesByReleaseTasksGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesByReleaseTasksGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -915,7 +921,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         requirementsByRequirementTasksGet(requestParameters: ToDosApiRequirementsByRequirementTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
-            return localVarFp.requirementsByRequirementTasksGet(requestParameters.requirementId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.requirementsByRequirementTasksGet(requestParameters.requirementId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -925,7 +931,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         tasksByIdDelete(requestParameters: ToDosApiTasksByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.tasksByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.tasksByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -935,7 +941,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         tasksByIdGet(requestParameters: ToDosApiTasksByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
-            return localVarFp.tasksByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.tasksByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -945,7 +951,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         tasksByIdPut(requestParameters: ToDosApiTasksByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosPutResponse> {
-            return localVarFp.tasksByIdPut(requestParameters.id, requestParameters.toDosPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.tasksByIdPut(requestParameters.id, requestParameters.toDosPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -955,7 +961,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         tasksGet(requestParameters: ToDosApiTasksGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
-            return localVarFp.tasksGet(requestParameters.page, requestParameters.perPage, requestParameters.updatedSince, requestParameters.type, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.tasksGet(requestParameters.page, requestParameters.perPage, requestParameters.updatedSince, requestParameters.type, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -965,7 +971,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         tasksPost(requestParameters: ToDosApiTasksPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosPostResponse> {
-            return localVarFp.tasksPost(requestParameters.toDosPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.tasksPost(requestParameters.toDosPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -975,7 +981,7 @@ export const ToDosApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersByUserTasksGet(requestParameters: ToDosApiUsersByUserTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
-            return localVarFp.usersByUserTasksGet(requestParameters.userId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.usersByUserTasksGet(requestParameters.userId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -1259,7 +1265,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByEpicTasksGet(requestParameters: ToDosApiEpicsByEpicTasksGetRequest, options?: RawAxiosRequestConfig) {
+    public epicsByEpicTasksGet(requestParameters: ToDosApiEpicsByEpicTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
         return ToDosApiFp(this.configuration).epicsByEpicTasksGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1270,7 +1276,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureTasksGet(requestParameters: ToDosApiFeaturesByFeatureTasksGetRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureTasksGet(requestParameters: ToDosApiFeaturesByFeatureTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
         return ToDosApiFp(this.configuration).featuresByFeatureTasksGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1281,7 +1287,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaTasksGet(requestParameters: ToDosApiIdeasByIdeaTasksGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaTasksGet(requestParameters: ToDosApiIdeasByIdeaTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
         return ToDosApiFp(this.configuration).ideasByIdeaTasksGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1292,7 +1298,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductTasksGet(requestParameters: ToDosApiProductsByProductTasksGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductTasksGet(requestParameters: ToDosApiProductsByProductTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
         return ToDosApiFp(this.configuration).productsByProductTasksGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1303,7 +1309,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesByReleaseTasksGet(requestParameters: ToDosApiReleasesByReleaseTasksGetRequest, options?: RawAxiosRequestConfig) {
+    public releasesByReleaseTasksGet(requestParameters: ToDosApiReleasesByReleaseTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
         return ToDosApiFp(this.configuration).releasesByReleaseTasksGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1314,7 +1320,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public requirementsByRequirementTasksGet(requestParameters: ToDosApiRequirementsByRequirementTasksGetRequest, options?: RawAxiosRequestConfig) {
+    public requirementsByRequirementTasksGet(requestParameters: ToDosApiRequirementsByRequirementTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
         return ToDosApiFp(this.configuration).requirementsByRequirementTasksGet(requestParameters.requirementId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1325,7 +1331,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public tasksByIdDelete(requestParameters: ToDosApiTasksByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public tasksByIdDelete(requestParameters: ToDosApiTasksByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return ToDosApiFp(this.configuration).tasksByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1336,7 +1342,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public tasksByIdGet(requestParameters: ToDosApiTasksByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public tasksByIdGet(requestParameters: ToDosApiTasksByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
         return ToDosApiFp(this.configuration).tasksByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1347,7 +1353,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public tasksByIdPut(requestParameters: ToDosApiTasksByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public tasksByIdPut(requestParameters: ToDosApiTasksByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosPutResponse> {
         return ToDosApiFp(this.configuration).tasksByIdPut(requestParameters.id, requestParameters.toDosPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1358,7 +1364,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public tasksGet(requestParameters: ToDosApiTasksGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public tasksGet(requestParameters: ToDosApiTasksGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
         return ToDosApiFp(this.configuration).tasksGet(requestParameters.page, requestParameters.perPage, requestParameters.updatedSince, requestParameters.type, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1369,7 +1375,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public tasksPost(requestParameters: ToDosApiTasksPostRequest, options?: RawAxiosRequestConfig) {
+    public tasksPost(requestParameters: ToDosApiTasksPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosPostResponse> {
         return ToDosApiFp(this.configuration).tasksPost(requestParameters.toDosPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1380,7 +1386,7 @@ export class ToDosApi extends BaseAPI implements ToDosApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersByUserTasksGet(requestParameters: ToDosApiUsersByUserTasksGetRequest, options?: RawAxiosRequestConfig) {
+    public usersByUserTasksGet(requestParameters: ToDosApiUsersByUserTasksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ToDosGetResponse> {
         return ToDosApiFp(this.configuration).usersByUserTasksGet(requestParameters.userId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

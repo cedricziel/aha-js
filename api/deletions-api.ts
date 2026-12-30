@@ -29,6 +29,7 @@ import type { DeletionsPostResponse } from '../model';
  * DeletionsApi - axios parameter creator
  */
 export const DeletionsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * The recycle bin contains recently deleted workspaces, teams, and records. It is possible to restore items up to 30 days after they have been deleted.
@@ -44,12 +45,12 @@ export const DeletionsApiAxiosParamCreator = function (configuration?: Configura
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -57,17 +58,17 @@ export const DeletionsApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -86,12 +87,12 @@ export const DeletionsApiAxiosParamCreator = function (configuration?: Configura
             const localVarPath = `/deletions`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -99,11 +100,11 @@ export const DeletionsApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -116,8 +117,8 @@ export const DeletionsApiAxiosParamCreator = function (configuration?: Configura
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -132,6 +133,9 @@ export const DeletionsApiAxiosParamCreator = function (configuration?: Configura
  */
 export const DeletionsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = DeletionsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * The recycle bin contains recently deleted workspaces, teams, and records. It is possible to restore items up to 30 days after they have been deleted.
@@ -142,9 +146,9 @@ export const DeletionsApiFp = function(configuration?: Configuration) {
          */
         async deletionsByIdRestorePost(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeletionsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deletionsByIdRestorePost(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DeletionsApi.deletionsByIdRestorePost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['DeletionsApi.deletionsByIdRestorePost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * The recycle bin contains recently deleted workspaces, teams, and records. It is possible to restore items up to 30 days after they have been deleted.
@@ -156,9 +160,9 @@ export const DeletionsApiFp = function(configuration?: Configuration) {
          */
         async deletionsGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeletionsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deletionsGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DeletionsApi.deletionsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['DeletionsApi.deletionsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -168,6 +172,8 @@ export const DeletionsApiFp = function(configuration?: Configuration) {
  */
 export const DeletionsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = DeletionsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * The recycle bin contains recently deleted workspaces, teams, and records. It is possible to restore items up to 30 days after they have been deleted.
@@ -177,7 +183,7 @@ export const DeletionsApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         deletionsByIdRestorePost(requestParameters: DeletionsApiDeletionsByIdRestorePostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeletionsPostResponse> {
-            return localVarFp.deletionsByIdRestorePost(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.deletionsByIdRestorePost(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * The recycle bin contains recently deleted workspaces, teams, and records. It is possible to restore items up to 30 days after they have been deleted.
@@ -187,7 +193,7 @@ export const DeletionsApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         deletionsGet(requestParameters: DeletionsApiDeletionsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<DeletionsGetResponse> {
-            return localVarFp.deletionsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.deletionsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -246,7 +252,7 @@ export class DeletionsApi extends BaseAPI implements DeletionsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public deletionsByIdRestorePost(requestParameters: DeletionsApiDeletionsByIdRestorePostRequest, options?: RawAxiosRequestConfig) {
+    public deletionsByIdRestorePost(requestParameters: DeletionsApiDeletionsByIdRestorePostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeletionsPostResponse> {
         return DeletionsApiFp(this.configuration).deletionsByIdRestorePost(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -257,7 +263,7 @@ export class DeletionsApi extends BaseAPI implements DeletionsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public deletionsGet(requestParameters: DeletionsApiDeletionsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public deletionsGet(requestParameters: DeletionsApiDeletionsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<DeletionsGetResponse> {
         return DeletionsApiFp(this.configuration).deletionsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

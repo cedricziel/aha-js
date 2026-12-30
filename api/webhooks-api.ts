@@ -25,6 +25,7 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
  * WebhooksApi - axios parameter creator
  */
 export const WebhooksApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * This endpoint allows integration services to validate that the webhook URL  is accessible and properly configured without triggering actual webhook processing. Useful for testing webhook connectivity during integration setup.
@@ -40,12 +41,12 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{token}', encodeURIComponent(String(token)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -53,16 +54,16 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -83,12 +84,12 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{token}', encodeURIComponent(String(token)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -96,16 +97,16 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -120,6 +121,9 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
  */
 export const WebhooksApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WebhooksApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * This endpoint allows integration services to validate that the webhook URL  is accessible and properly configured without triggering actual webhook processing. Useful for testing webhook connectivity during integration setup.
@@ -130,9 +134,9 @@ export const WebhooksApiFp = function(configuration?: Configuration) {
          */
         async webhooksByTokenGet(token: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.webhooksByTokenGet(token, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WebhooksApi.webhooksByTokenGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WebhooksApi.webhooksByTokenGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Asana and other services implementing the Resthooks specification send  a confirmation request with an X-Hook-Secret header when setting up webhooks. Aha! responds with the same secret to confirm the webhook endpoint is valid.
@@ -143,9 +147,9 @@ export const WebhooksApiFp = function(configuration?: Configuration) {
          */
         async webhooksByTokenPost(token: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.webhooksByTokenPost(token, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WebhooksApi.webhooksByTokenPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WebhooksApi.webhooksByTokenPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -155,6 +159,8 @@ export const WebhooksApiFp = function(configuration?: Configuration) {
  */
 export const WebhooksApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WebhooksApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * This endpoint allows integration services to validate that the webhook URL  is accessible and properly configured without triggering actual webhook processing. Useful for testing webhook connectivity during integration setup.
@@ -164,7 +170,7 @@ export const WebhooksApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         webhooksByTokenGet(requestParameters: WebhooksApiWebhooksByTokenGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.webhooksByTokenGet(requestParameters.token, options).then((request) => request(axios, basePath));
+            return localVarFp.webhooksByTokenGet(requestParameters.token, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Asana and other services implementing the Resthooks specification send  a confirmation request with an X-Hook-Secret header when setting up webhooks. Aha! responds with the same secret to confirm the webhook endpoint is valid.
@@ -174,7 +180,7 @@ export const WebhooksApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         webhooksByTokenPost(requestParameters: WebhooksApiWebhooksByTokenPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.webhooksByTokenPost(requestParameters.token, options).then((request) => request(axios, basePath));
+            return localVarFp.webhooksByTokenPost(requestParameters.token, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -234,7 +240,7 @@ export class WebhooksApi extends BaseAPI implements WebhooksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public webhooksByTokenGet(requestParameters: WebhooksApiWebhooksByTokenGetRequest, options?: RawAxiosRequestConfig) {
+    public webhooksByTokenGet(requestParameters: WebhooksApiWebhooksByTokenGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return WebhooksApiFp(this.configuration).webhooksByTokenGet(requestParameters.token, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -245,7 +251,7 @@ export class WebhooksApi extends BaseAPI implements WebhooksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public webhooksByTokenPost(requestParameters: WebhooksApiWebhooksByTokenPostRequest, options?: RawAxiosRequestConfig) {
+    public webhooksByTokenPost(requestParameters: WebhooksApiWebhooksByTokenPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return WebhooksApiFp(this.configuration).webhooksByTokenPost(requestParameters.token, options).then((request) => request(this.axios, this.basePath));
     }
 }

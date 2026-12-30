@@ -27,6 +27,7 @@ import type { KnowledgebasesGetResponse } from '../model';
  * KnowledgeBasesApi - axios parameter creator
  */
 export const KnowledgeBasesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -42,12 +43,12 @@ export const KnowledgeBasesApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -55,17 +56,17 @@ export const KnowledgeBasesApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -80,6 +81,9 @@ export const KnowledgeBasesApiAxiosParamCreator = function (configuration?: Conf
  */
 export const KnowledgeBasesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = KnowledgeBasesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -90,9 +94,9 @@ export const KnowledgeBasesApiFp = function(configuration?: Configuration) {
          */
         async knowledgeBasesByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgebasesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeBasesByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['KnowledgeBasesApi.knowledgeBasesByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['KnowledgeBasesApi.knowledgeBasesByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -102,6 +106,8 @@ export const KnowledgeBasesApiFp = function(configuration?: Configuration) {
  */
 export const KnowledgeBasesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = KnowledgeBasesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -111,7 +117,7 @@ export const KnowledgeBasesApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         knowledgeBasesByIdGet(requestParameters: KnowledgeBasesApiKnowledgeBasesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgebasesGetResponse> {
-            return localVarFp.knowledgeBasesByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.knowledgeBasesByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -152,7 +158,7 @@ export class KnowledgeBasesApi extends BaseAPI implements KnowledgeBasesApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public knowledgeBasesByIdGet(requestParameters: KnowledgeBasesApiKnowledgeBasesByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public knowledgeBasesByIdGet(requestParameters: KnowledgeBasesApiKnowledgeBasesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgebasesGetResponse> {
         return KnowledgeBasesApiFp(this.configuration).knowledgeBasesByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 }

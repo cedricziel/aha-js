@@ -27,6 +27,7 @@ import type { WorkflowsGetResponse } from '../model';
  * WorkflowsApi - axios parameter creator
  */
 export const WorkflowsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -42,12 +43,12 @@ export const WorkflowsApiAxiosParamCreator = function (configuration?: Configura
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -55,17 +56,17 @@ export const WorkflowsApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -86,12 +87,12 @@ export const WorkflowsApiAxiosParamCreator = function (configuration?: Configura
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -99,17 +100,17 @@ export const WorkflowsApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -124,6 +125,9 @@ export const WorkflowsApiAxiosParamCreator = function (configuration?: Configura
  */
 export const WorkflowsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WorkflowsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -134,9 +138,9 @@ export const WorkflowsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductWorkflowsGet(productId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductWorkflowsGet(productId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowsApi.productsByProductWorkflowsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowsApi.productsByProductWorkflowsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -147,9 +151,9 @@ export const WorkflowsApiFp = function(configuration?: Configuration) {
          */
         async workflowsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.workflowsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowsApi.workflowsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowsApi.workflowsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -159,6 +163,8 @@ export const WorkflowsApiFp = function(configuration?: Configuration) {
  */
 export const WorkflowsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WorkflowsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -168,7 +174,7 @@ export const WorkflowsApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         productsByProductWorkflowsGet(requestParameters: WorkflowsApiProductsByProductWorkflowsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowsGetResponse> {
-            return localVarFp.productsByProductWorkflowsGet(requestParameters.productId, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductWorkflowsGet(requestParameters.productId, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -178,7 +184,7 @@ export const WorkflowsApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         workflowsByIdGet(requestParameters: WorkflowsApiWorkflowsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowsGetResponse> {
-            return localVarFp.workflowsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.workflowsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -238,7 +244,7 @@ export class WorkflowsApi extends BaseAPI implements WorkflowsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductWorkflowsGet(requestParameters: WorkflowsApiProductsByProductWorkflowsGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductWorkflowsGet(requestParameters: WorkflowsApiProductsByProductWorkflowsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowsGetResponse> {
         return WorkflowsApiFp(this.configuration).productsByProductWorkflowsGet(requestParameters.productId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -249,7 +255,7 @@ export class WorkflowsApi extends BaseAPI implements WorkflowsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public workflowsByIdGet(requestParameters: WorkflowsApiWorkflowsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public workflowsByIdGet(requestParameters: WorkflowsApiWorkflowsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowsGetResponse> {
         return WorkflowsApiFp(this.configuration).workflowsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 }

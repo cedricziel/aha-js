@@ -33,6 +33,7 @@ import type { PersonasPutResponse } from '../model';
  * PersonasApi - axios parameter creator
  */
 export const PersonasApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -48,12 +49,12 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -61,17 +62,17 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -96,12 +97,12 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -109,16 +110,16 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -146,12 +147,12 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -159,19 +160,19 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(personasPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(personasPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -194,12 +195,12 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -207,11 +208,11 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -224,8 +225,8 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -249,12 +250,12 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -262,19 +263,19 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(personasPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(personasPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -289,6 +290,9 @@ export const PersonasApiAxiosParamCreator = function (configuration?: Configurat
  */
 export const PersonasApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = PersonasApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -299,9 +303,9 @@ export const PersonasApiFp = function(configuration?: Configuration) {
          */
         async personasByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PersonasGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.personasByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['PersonasApi.personasByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['PersonasApi.personasByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -313,9 +317,9 @@ export const PersonasApiFp = function(configuration?: Configuration) {
          */
         async productsByProductPersonasByIdDelete(productId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductPersonasByIdDelete(productId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['PersonasApi.productsByProductPersonasByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['PersonasApi.productsByProductPersonasByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -328,9 +332,9 @@ export const PersonasApiFp = function(configuration?: Configuration) {
          */
         async productsByProductPersonasByIdPut(productId: string, id: string, personasPostRequest: PersonasPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PersonasPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductPersonasByIdPut(productId, id, personasPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['PersonasApi.productsByProductPersonasByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['PersonasApi.productsByProductPersonasByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -343,9 +347,9 @@ export const PersonasApiFp = function(configuration?: Configuration) {
          */
         async productsByProductPersonasGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PersonasGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductPersonasGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['PersonasApi.productsByProductPersonasGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['PersonasApi.productsByProductPersonasGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -357,9 +361,9 @@ export const PersonasApiFp = function(configuration?: Configuration) {
          */
         async productsByProductPersonasPost(productId: string, personasPostRequest: PersonasPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PersonasPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductPersonasPost(productId, personasPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['PersonasApi.productsByProductPersonasPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['PersonasApi.productsByProductPersonasPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -369,6 +373,8 @@ export const PersonasApiFp = function(configuration?: Configuration) {
  */
 export const PersonasApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = PersonasApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -378,7 +384,7 @@ export const PersonasApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         personasByIdGet(requestParameters: PersonasApiPersonasByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<PersonasGetResponse> {
-            return localVarFp.personasByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.personasByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -388,7 +394,7 @@ export const PersonasApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         productsByProductPersonasByIdDelete(requestParameters: PersonasApiProductsByProductPersonasByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.productsByProductPersonasByIdDelete(requestParameters.productId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductPersonasByIdDelete(requestParameters.productId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -398,7 +404,7 @@ export const PersonasApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         productsByProductPersonasByIdPut(requestParameters: PersonasApiProductsByProductPersonasByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<PersonasPutResponse> {
-            return localVarFp.productsByProductPersonasByIdPut(requestParameters.productId, requestParameters.id, requestParameters.personasPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductPersonasByIdPut(requestParameters.productId, requestParameters.id, requestParameters.personasPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -408,7 +414,7 @@ export const PersonasApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         productsByProductPersonasGet(requestParameters: PersonasApiProductsByProductPersonasGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<PersonasGetResponse> {
-            return localVarFp.productsByProductPersonasGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductPersonasGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -418,7 +424,7 @@ export const PersonasApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         productsByProductPersonasPost(requestParameters: PersonasApiProductsByProductPersonasPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<PersonasPostResponse> {
-            return localVarFp.productsByProductPersonasPost(requestParameters.productId, requestParameters.personasPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductPersonasPost(requestParameters.productId, requestParameters.personasPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -553,7 +559,7 @@ export class PersonasApi extends BaseAPI implements PersonasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public personasByIdGet(requestParameters: PersonasApiPersonasByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public personasByIdGet(requestParameters: PersonasApiPersonasByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<PersonasGetResponse> {
         return PersonasApiFp(this.configuration).personasByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -564,7 +570,7 @@ export class PersonasApi extends BaseAPI implements PersonasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductPersonasByIdDelete(requestParameters: PersonasApiProductsByProductPersonasByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductPersonasByIdDelete(requestParameters: PersonasApiProductsByProductPersonasByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return PersonasApiFp(this.configuration).productsByProductPersonasByIdDelete(requestParameters.productId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -575,7 +581,7 @@ export class PersonasApi extends BaseAPI implements PersonasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductPersonasByIdPut(requestParameters: PersonasApiProductsByProductPersonasByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductPersonasByIdPut(requestParameters: PersonasApiProductsByProductPersonasByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<PersonasPutResponse> {
         return PersonasApiFp(this.configuration).productsByProductPersonasByIdPut(requestParameters.productId, requestParameters.id, requestParameters.personasPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -586,7 +592,7 @@ export class PersonasApi extends BaseAPI implements PersonasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductPersonasGet(requestParameters: PersonasApiProductsByProductPersonasGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductPersonasGet(requestParameters: PersonasApiProductsByProductPersonasGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<PersonasGetResponse> {
         return PersonasApiFp(this.configuration).productsByProductPersonasGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -597,7 +603,7 @@ export class PersonasApi extends BaseAPI implements PersonasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductPersonasPost(requestParameters: PersonasApiProductsByProductPersonasPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductPersonasPost(requestParameters: PersonasApiProductsByProductPersonasPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<PersonasPostResponse> {
         return PersonasApiFp(this.configuration).productsByProductPersonasPost(requestParameters.productId, requestParameters.personasPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -33,6 +33,7 @@ import type { UsersPutResponse } from '../model';
  * UsersApi - axios parameter creator
  */
 export const UsersApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -50,12 +51,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -63,11 +64,11 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -80,8 +81,8 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -105,12 +106,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -118,19 +119,19 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(usersPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(usersPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -151,12 +152,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -164,17 +165,17 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -199,12 +200,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -212,16 +213,16 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -244,12 +245,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -257,11 +258,11 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -274,8 +275,8 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -299,12 +300,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -312,19 +313,19 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(usersPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(usersPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -348,12 +349,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -361,19 +362,19 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(usersPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(usersPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -398,12 +399,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -411,16 +412,16 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -443,12 +444,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -456,11 +457,11 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -473,8 +474,8 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -498,12 +499,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -511,19 +512,19 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(usersPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(usersPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -542,12 +543,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
             const localVarPath = `/users`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -555,11 +556,11 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -572,8 +573,8 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -588,6 +589,9 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
  */
 export const UsersApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = UsersApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -600,9 +604,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async productsByProductUsersGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductUsersGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.productsByProductUsersGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.productsByProductUsersGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -614,9 +618,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async productsByProductUsersPost(productId: string, usersPostRequest: UsersPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsersPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductUsersPost(productId, usersPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.productsByProductUsersPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.productsByProductUsersPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -627,9 +631,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async usersByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.usersByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.usersByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -641,9 +645,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async usersByIdProductRolesByProductDelete(id: string, productId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersByIdProductRolesByProductDelete(id, productId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.usersByIdProductRolesByProductDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.usersByIdProductRolesByProductDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -656,9 +660,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async usersByIdProductRolesGet(id: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersByIdProductRolesGet(id, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.usersByIdProductRolesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.usersByIdProductRolesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -670,9 +674,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async usersByIdProductRolesPost(id: string, usersPostRequest: UsersPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsersPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersByIdProductRolesPost(id, usersPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.usersByIdProductRolesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.usersByIdProductRolesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -684,9 +688,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async usersByIdPut(id: string, usersPostRequest: UsersPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsersPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersByIdPut(id, usersPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.usersByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.usersByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -698,9 +702,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async usersByIdUserRolesByProductDelete(id: string, productId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersByIdUserRolesByProductDelete(id, productId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.usersByIdUserRolesByProductDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.usersByIdUserRolesByProductDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -713,9 +717,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async usersByIdUserRolesGet(id: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersByIdUserRolesGet(id, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.usersByIdUserRolesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.usersByIdUserRolesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -727,9 +731,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async usersByIdUserRolesPost(id: string, usersPostRequest: UsersPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsersPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersByIdUserRolesPost(id, usersPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.usersByIdUserRolesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.usersByIdUserRolesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * **[Custom roles](https://www.aha.io/support/roadmaps/account/billing-and-users/custom-user-permission-roles) are an Enterprise+ exclusive feature.**
@@ -741,9 +745,9 @@ export const UsersApiFp = function(configuration?: Configuration) {
          */
         async usersGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UsersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['UsersApi.usersGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['UsersApi.usersGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -753,6 +757,8 @@ export const UsersApiFp = function(configuration?: Configuration) {
  */
 export const UsersApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = UsersApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -762,7 +768,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         productsByProductUsersGet(requestParameters: UsersApiProductsByProductUsersGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
-            return localVarFp.productsByProductUsersGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductUsersGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -772,7 +778,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         productsByProductUsersPost(requestParameters: UsersApiProductsByProductUsersPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersPostResponse> {
-            return localVarFp.productsByProductUsersPost(requestParameters.productId, requestParameters.usersPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductUsersPost(requestParameters.productId, requestParameters.usersPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -782,7 +788,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersByIdGet(requestParameters: UsersApiUsersByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
-            return localVarFp.usersByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.usersByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -792,7 +798,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersByIdProductRolesByProductDelete(requestParameters: UsersApiUsersByIdProductRolesByProductDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.usersByIdProductRolesByProductDelete(requestParameters.id, requestParameters.productId, options).then((request) => request(axios, basePath));
+            return localVarFp.usersByIdProductRolesByProductDelete(requestParameters.id, requestParameters.productId, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -802,7 +808,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersByIdProductRolesGet(requestParameters: UsersApiUsersByIdProductRolesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
-            return localVarFp.usersByIdProductRolesGet(requestParameters.id, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.usersByIdProductRolesGet(requestParameters.id, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -812,7 +818,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersByIdProductRolesPost(requestParameters: UsersApiUsersByIdProductRolesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersPostResponse> {
-            return localVarFp.usersByIdProductRolesPost(requestParameters.id, requestParameters.usersPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.usersByIdProductRolesPost(requestParameters.id, requestParameters.usersPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -822,7 +828,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersByIdPut(requestParameters: UsersApiUsersByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersPutResponse> {
-            return localVarFp.usersByIdPut(requestParameters.id, requestParameters.usersPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.usersByIdPut(requestParameters.id, requestParameters.usersPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -832,7 +838,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersByIdUserRolesByProductDelete(requestParameters: UsersApiUsersByIdUserRolesByProductDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.usersByIdUserRolesByProductDelete(requestParameters.id, requestParameters.productId, options).then((request) => request(axios, basePath));
+            return localVarFp.usersByIdUserRolesByProductDelete(requestParameters.id, requestParameters.productId, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -842,7 +848,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersByIdUserRolesGet(requestParameters: UsersApiUsersByIdUserRolesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
-            return localVarFp.usersByIdUserRolesGet(requestParameters.id, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.usersByIdUserRolesGet(requestParameters.id, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -852,7 +858,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersByIdUserRolesPost(requestParameters: UsersApiUsersByIdUserRolesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersPostResponse> {
-            return localVarFp.usersByIdUserRolesPost(requestParameters.id, requestParameters.usersPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.usersByIdUserRolesPost(requestParameters.id, requestParameters.usersPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * **[Custom roles](https://www.aha.io/support/roadmaps/account/billing-and-users/custom-user-permission-roles) are an Enterprise+ exclusive feature.**
@@ -862,7 +868,7 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         usersGet(requestParameters: UsersApiUsersGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
-            return localVarFp.usersGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.usersGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -1122,7 +1128,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductUsersGet(requestParameters: UsersApiProductsByProductUsersGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductUsersGet(requestParameters: UsersApiProductsByProductUsersGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
         return UsersApiFp(this.configuration).productsByProductUsersGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1133,7 +1139,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductUsersPost(requestParameters: UsersApiProductsByProductUsersPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductUsersPost(requestParameters: UsersApiProductsByProductUsersPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersPostResponse> {
         return UsersApiFp(this.configuration).productsByProductUsersPost(requestParameters.productId, requestParameters.usersPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1144,7 +1150,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersByIdGet(requestParameters: UsersApiUsersByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public usersByIdGet(requestParameters: UsersApiUsersByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
         return UsersApiFp(this.configuration).usersByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1155,7 +1161,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersByIdProductRolesByProductDelete(requestParameters: UsersApiUsersByIdProductRolesByProductDeleteRequest, options?: RawAxiosRequestConfig) {
+    public usersByIdProductRolesByProductDelete(requestParameters: UsersApiUsersByIdProductRolesByProductDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return UsersApiFp(this.configuration).usersByIdProductRolesByProductDelete(requestParameters.id, requestParameters.productId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1166,7 +1172,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersByIdProductRolesGet(requestParameters: UsersApiUsersByIdProductRolesGetRequest, options?: RawAxiosRequestConfig) {
+    public usersByIdProductRolesGet(requestParameters: UsersApiUsersByIdProductRolesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
         return UsersApiFp(this.configuration).usersByIdProductRolesGet(requestParameters.id, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1177,7 +1183,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersByIdProductRolesPost(requestParameters: UsersApiUsersByIdProductRolesPostRequest, options?: RawAxiosRequestConfig) {
+    public usersByIdProductRolesPost(requestParameters: UsersApiUsersByIdProductRolesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersPostResponse> {
         return UsersApiFp(this.configuration).usersByIdProductRolesPost(requestParameters.id, requestParameters.usersPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1188,7 +1194,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersByIdPut(requestParameters: UsersApiUsersByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public usersByIdPut(requestParameters: UsersApiUsersByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersPutResponse> {
         return UsersApiFp(this.configuration).usersByIdPut(requestParameters.id, requestParameters.usersPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1199,7 +1205,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersByIdUserRolesByProductDelete(requestParameters: UsersApiUsersByIdUserRolesByProductDeleteRequest, options?: RawAxiosRequestConfig) {
+    public usersByIdUserRolesByProductDelete(requestParameters: UsersApiUsersByIdUserRolesByProductDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return UsersApiFp(this.configuration).usersByIdUserRolesByProductDelete(requestParameters.id, requestParameters.productId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1210,7 +1216,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersByIdUserRolesGet(requestParameters: UsersApiUsersByIdUserRolesGetRequest, options?: RawAxiosRequestConfig) {
+    public usersByIdUserRolesGet(requestParameters: UsersApiUsersByIdUserRolesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
         return UsersApiFp(this.configuration).usersByIdUserRolesGet(requestParameters.id, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1221,7 +1227,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersByIdUserRolesPost(requestParameters: UsersApiUsersByIdUserRolesPostRequest, options?: RawAxiosRequestConfig) {
+    public usersByIdUserRolesPost(requestParameters: UsersApiUsersByIdUserRolesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<UsersPostResponse> {
         return UsersApiFp(this.configuration).usersByIdUserRolesPost(requestParameters.id, requestParameters.usersPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1232,7 +1238,7 @@ export class UsersApi extends BaseAPI implements UsersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usersGet(requestParameters: UsersApiUsersGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public usersGet(requestParameters: UsersApiUsersGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<UsersGetResponse> {
         return UsersApiFp(this.configuration).usersGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

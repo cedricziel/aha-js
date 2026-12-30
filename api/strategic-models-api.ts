@@ -27,6 +27,7 @@ import type { StrategicmodelsGetResponse } from '../model';
  * StrategicModelsApi - axios parameter creator
  */
 export const StrategicModelsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -42,12 +43,12 @@ export const StrategicModelsApiAxiosParamCreator = function (configuration?: Con
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -55,17 +56,17 @@ export const StrategicModelsApiAxiosParamCreator = function (configuration?: Con
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -84,12 +85,12 @@ export const StrategicModelsApiAxiosParamCreator = function (configuration?: Con
             const localVarPath = `/strategy_models`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -97,11 +98,11 @@ export const StrategicModelsApiAxiosParamCreator = function (configuration?: Con
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -114,8 +115,8 @@ export const StrategicModelsApiAxiosParamCreator = function (configuration?: Con
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -130,6 +131,9 @@ export const StrategicModelsApiAxiosParamCreator = function (configuration?: Con
  */
 export const StrategicModelsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = StrategicModelsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -140,9 +144,9 @@ export const StrategicModelsApiFp = function(configuration?: Configuration) {
          */
         async strategyModelsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StrategicmodelsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.strategyModelsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['StrategicModelsApi.strategyModelsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['StrategicModelsApi.strategyModelsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -154,9 +158,9 @@ export const StrategicModelsApiFp = function(configuration?: Configuration) {
          */
         async strategyModelsGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StrategicmodelsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.strategyModelsGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['StrategicModelsApi.strategyModelsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['StrategicModelsApi.strategyModelsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -166,6 +170,8 @@ export const StrategicModelsApiFp = function(configuration?: Configuration) {
  */
 export const StrategicModelsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = StrategicModelsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -175,7 +181,7 @@ export const StrategicModelsApiFactory = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         strategyModelsByIdGet(requestParameters: StrategicModelsApiStrategyModelsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<StrategicmodelsGetResponse> {
-            return localVarFp.strategyModelsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.strategyModelsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -185,7 +191,7 @@ export const StrategicModelsApiFactory = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         strategyModelsGet(requestParameters: StrategicModelsApiStrategyModelsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<StrategicmodelsGetResponse> {
-            return localVarFp.strategyModelsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.strategyModelsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -244,7 +250,7 @@ export class StrategicModelsApi extends BaseAPI implements StrategicModelsApiInt
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public strategyModelsByIdGet(requestParameters: StrategicModelsApiStrategyModelsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public strategyModelsByIdGet(requestParameters: StrategicModelsApiStrategyModelsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<StrategicmodelsGetResponse> {
         return StrategicModelsApiFp(this.configuration).strategyModelsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -255,7 +261,7 @@ export class StrategicModelsApi extends BaseAPI implements StrategicModelsApiInt
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public strategyModelsGet(requestParameters: StrategicModelsApiStrategyModelsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public strategyModelsGet(requestParameters: StrategicModelsApiStrategyModelsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<StrategicmodelsGetResponse> {
         return StrategicModelsApiFp(this.configuration).strategyModelsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

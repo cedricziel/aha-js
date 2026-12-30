@@ -31,6 +31,7 @@ import type { IdeasubscriptionsPostResponse } from '../model';
  * IdeaSubscriptionsApi - axios parameter creator
  */
 export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -50,12 +51,12 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -63,16 +64,16 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -98,12 +99,12 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -111,11 +112,11 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (fields !== undefined) {
                 localVarQueryParameter['fields'] = fields;
@@ -124,8 +125,8 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -149,12 +150,12 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -162,11 +163,11 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -183,8 +184,8 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -208,12 +209,12 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -221,19 +222,19 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideasubscriptionsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideasubscriptionsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -248,6 +249,9 @@ export const IdeaSubscriptionsApiAxiosParamCreator = function (configuration?: C
  */
 export const IdeaSubscriptionsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IdeaSubscriptionsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -259,9 +263,9 @@ export const IdeaSubscriptionsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaSubscriptionsByIdDelete(ideaId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaSubscriptionsByIdDelete(ideaId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaSubscriptionsApi.ideasByIdeaSubscriptionsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaSubscriptionsApi.ideasByIdeaSubscriptionsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -274,9 +278,9 @@ export const IdeaSubscriptionsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaSubscriptionsByIdGet(ideaId: string, id: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasubscriptionsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaSubscriptionsByIdGet(ideaId, id, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaSubscriptionsApi.ideasByIdeaSubscriptionsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaSubscriptionsApi.ideasByIdeaSubscriptionsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -290,9 +294,9 @@ export const IdeaSubscriptionsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaSubscriptionsGet(ideaId: string, page?: string, perPage?: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasubscriptionsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaSubscriptionsGet(ideaId, page, perPage, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaSubscriptionsApi.ideasByIdeaSubscriptionsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaSubscriptionsApi.ideasByIdeaSubscriptionsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -304,9 +308,9 @@ export const IdeaSubscriptionsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaSubscriptionsPost(ideaId: string, ideasubscriptionsPostRequest: IdeasubscriptionsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasubscriptionsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaSubscriptionsPost(ideaId, ideasubscriptionsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaSubscriptionsApi.ideasByIdeaSubscriptionsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaSubscriptionsApi.ideasByIdeaSubscriptionsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -316,6 +320,8 @@ export const IdeaSubscriptionsApiFp = function(configuration?: Configuration) {
  */
 export const IdeaSubscriptionsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IdeaSubscriptionsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -325,7 +331,7 @@ export const IdeaSubscriptionsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         ideasByIdeaSubscriptionsByIdDelete(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.ideasByIdeaSubscriptionsByIdDelete(requestParameters.ideaId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaSubscriptionsByIdDelete(requestParameters.ideaId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -335,7 +341,7 @@ export const IdeaSubscriptionsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         ideasByIdeaSubscriptionsByIdGet(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasubscriptionsGetResponse> {
-            return localVarFp.ideasByIdeaSubscriptionsByIdGet(requestParameters.ideaId, requestParameters.id, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaSubscriptionsByIdGet(requestParameters.ideaId, requestParameters.id, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -345,7 +351,7 @@ export const IdeaSubscriptionsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         ideasByIdeaSubscriptionsGet(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasubscriptionsGetResponse> {
-            return localVarFp.ideasByIdeaSubscriptionsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaSubscriptionsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -355,7 +361,7 @@ export const IdeaSubscriptionsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         ideasByIdeaSubscriptionsPost(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasubscriptionsPostResponse> {
-            return localVarFp.ideasByIdeaSubscriptionsPost(requestParameters.ideaId, requestParameters.ideasubscriptionsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaSubscriptionsPost(requestParameters.ideaId, requestParameters.ideasubscriptionsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -473,7 +479,7 @@ export class IdeaSubscriptionsApi extends BaseAPI implements IdeaSubscriptionsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaSubscriptionsByIdDelete(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaSubscriptionsByIdDelete(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return IdeaSubscriptionsApiFp(this.configuration).ideasByIdeaSubscriptionsByIdDelete(requestParameters.ideaId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -484,7 +490,7 @@ export class IdeaSubscriptionsApi extends BaseAPI implements IdeaSubscriptionsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaSubscriptionsByIdGet(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaSubscriptionsByIdGet(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasubscriptionsGetResponse> {
         return IdeaSubscriptionsApiFp(this.configuration).ideasByIdeaSubscriptionsByIdGet(requestParameters.ideaId, requestParameters.id, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -495,7 +501,7 @@ export class IdeaSubscriptionsApi extends BaseAPI implements IdeaSubscriptionsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaSubscriptionsGet(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaSubscriptionsGet(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasubscriptionsGetResponse> {
         return IdeaSubscriptionsApiFp(this.configuration).ideasByIdeaSubscriptionsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -506,7 +512,7 @@ export class IdeaSubscriptionsApi extends BaseAPI implements IdeaSubscriptionsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaSubscriptionsPost(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsPostRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaSubscriptionsPost(requestParameters: IdeaSubscriptionsApiIdeasByIdeaSubscriptionsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasubscriptionsPostResponse> {
         return IdeaSubscriptionsApiFp(this.configuration).ideasByIdeaSubscriptionsPost(requestParameters.ideaId, requestParameters.ideasubscriptionsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

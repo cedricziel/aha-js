@@ -27,6 +27,7 @@ import type { IdentityprovidersGetResponse } from '../model';
  * IdentityProvidersApi - axios parameter creator
  */
 export const IdentityProvidersApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -42,12 +43,12 @@ export const IdentityProvidersApiAxiosParamCreator = function (configuration?: C
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -55,17 +56,17 @@ export const IdentityProvidersApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -82,12 +83,12 @@ export const IdentityProvidersApiAxiosParamCreator = function (configuration?: C
             const localVarPath = `/identity_providers`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -95,17 +96,17 @@ export const IdentityProvidersApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -120,6 +121,9 @@ export const IdentityProvidersApiAxiosParamCreator = function (configuration?: C
  */
 export const IdentityProvidersApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IdentityProvidersApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -130,9 +134,9 @@ export const IdentityProvidersApiFp = function(configuration?: Configuration) {
          */
         async identityProvidersByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdentityprovidersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.identityProvidersByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdentityProvidersApi.identityProvidersByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdentityProvidersApi.identityProvidersByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -142,9 +146,9 @@ export const IdentityProvidersApiFp = function(configuration?: Configuration) {
          */
         async identityProvidersGet(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdentityprovidersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.identityProvidersGet(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdentityProvidersApi.identityProvidersGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdentityProvidersApi.identityProvidersGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -154,6 +158,8 @@ export const IdentityProvidersApiFp = function(configuration?: Configuration) {
  */
 export const IdentityProvidersApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IdentityProvidersApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -163,7 +169,7 @@ export const IdentityProvidersApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         identityProvidersByIdGet(requestParameters: IdentityProvidersApiIdentityProvidersByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdentityprovidersGetResponse> {
-            return localVarFp.identityProvidersByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.identityProvidersByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -172,7 +178,7 @@ export const IdentityProvidersApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         identityProvidersGet(options?: RawAxiosRequestConfig): AxiosPromise<IdentityprovidersGetResponse> {
-            return localVarFp.identityProvidersGet(options).then((request) => request(axios, basePath));
+            return localVarFp.identityProvidersGet(options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -221,7 +227,7 @@ export class IdentityProvidersApi extends BaseAPI implements IdentityProvidersAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public identityProvidersByIdGet(requestParameters: IdentityProvidersApiIdentityProvidersByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public identityProvidersByIdGet(requestParameters: IdentityProvidersApiIdentityProvidersByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdentityprovidersGetResponse> {
         return IdentityProvidersApiFp(this.configuration).identityProvidersByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -231,7 +237,7 @@ export class IdentityProvidersApi extends BaseAPI implements IdentityProvidersAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public identityProvidersGet(options?: RawAxiosRequestConfig) {
+    public identityProvidersGet(options?: RawAxiosRequestConfig): AxiosPromise<IdentityprovidersGetResponse> {
         return IdentityProvidersApiFp(this.configuration).identityProvidersGet(options).then((request) => request(this.axios, this.basePath));
     }
 }

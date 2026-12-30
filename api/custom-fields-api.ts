@@ -27,6 +27,7 @@ import type { CustomfieldsGetResponse } from '../model';
  * CustomFieldsApi - axios parameter creator
  */
 export const CustomFieldsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Custom fields are defined by record type, and are shared across all workspaces across the account. Fields must be added to a layout before they will appear on a record.  For custom fields that include options, (e.g. tags, choice lists), you can also load the list of all available options.
@@ -42,12 +43,12 @@ export const CustomFieldsApiAxiosParamCreator = function (configuration?: Config
                 .replace('{custom_field_definition_id}', encodeURIComponent(String(customFieldDefinitionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -55,17 +56,17 @@ export const CustomFieldsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -82,12 +83,12 @@ export const CustomFieldsApiAxiosParamCreator = function (configuration?: Config
             const localVarPath = `/custom_field_definitions`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -95,17 +96,17 @@ export const CustomFieldsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -120,6 +121,9 @@ export const CustomFieldsApiAxiosParamCreator = function (configuration?: Config
  */
 export const CustomFieldsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CustomFieldsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Custom fields are defined by record type, and are shared across all workspaces across the account. Fields must be added to a layout before they will appear on a record.  For custom fields that include options, (e.g. tags, choice lists), you can also load the list of all available options.
@@ -130,9 +134,9 @@ export const CustomFieldsApiFp = function(configuration?: Configuration) {
          */
         async customFieldDefinitionsByCustomFieldDefinitionOptionsGet(customFieldDefinitionId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customFieldDefinitionsByCustomFieldDefinitionOptionsGet(customFieldDefinitionId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomFieldsApi.customFieldDefinitionsByCustomFieldDefinitionOptionsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomFieldsApi.customFieldDefinitionsByCustomFieldDefinitionOptionsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * To update a worksheet, match its `key` and `custom_fieldable_type`, then find the intended input row by name in `worksheet_rows` (`equation: null`). Calculated rows expose their equation as a string. Rows are discoverable even when the worksheet has no saved values.  Use the row\'s `id`, not the definition\'s `id`, as the update key. Row IDs can be reused across records using the same worksheet definition, but not independently created or copied worksheets. Existing record permissions still apply.
@@ -142,9 +146,9 @@ export const CustomFieldsApiFp = function(configuration?: Configuration) {
          */
         async customFieldDefinitionsGet(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customFieldDefinitionsGet(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomFieldsApi.customFieldDefinitionsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomFieldsApi.customFieldDefinitionsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -154,6 +158,8 @@ export const CustomFieldsApiFp = function(configuration?: Configuration) {
  */
 export const CustomFieldsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CustomFieldsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Custom fields are defined by record type, and are shared across all workspaces across the account. Fields must be added to a layout before they will appear on a record.  For custom fields that include options, (e.g. tags, choice lists), you can also load the list of all available options.
@@ -163,7 +169,7 @@ export const CustomFieldsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         customFieldDefinitionsByCustomFieldDefinitionOptionsGet(requestParameters: CustomFieldsApiCustomFieldDefinitionsByCustomFieldDefinitionOptionsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldsGetResponse> {
-            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionOptionsGet(requestParameters.customFieldDefinitionId, options).then((request) => request(axios, basePath));
+            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionOptionsGet(requestParameters.customFieldDefinitionId, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * To update a worksheet, match its `key` and `custom_fieldable_type`, then find the intended input row by name in `worksheet_rows` (`equation: null`). Calculated rows expose their equation as a string. Rows are discoverable even when the worksheet has no saved values.  Use the row\'s `id`, not the definition\'s `id`, as the update key. Row IDs can be reused across records using the same worksheet definition, but not independently created or copied worksheets. Existing record permissions still apply.
@@ -172,7 +178,7 @@ export const CustomFieldsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         customFieldDefinitionsGet(options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldsGetResponse> {
-            return localVarFp.customFieldDefinitionsGet(options).then((request) => request(axios, basePath));
+            return localVarFp.customFieldDefinitionsGet(options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -221,7 +227,7 @@ export class CustomFieldsApi extends BaseAPI implements CustomFieldsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customFieldDefinitionsByCustomFieldDefinitionOptionsGet(requestParameters: CustomFieldsApiCustomFieldDefinitionsByCustomFieldDefinitionOptionsGetRequest, options?: RawAxiosRequestConfig) {
+    public customFieldDefinitionsByCustomFieldDefinitionOptionsGet(requestParameters: CustomFieldsApiCustomFieldDefinitionsByCustomFieldDefinitionOptionsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldsGetResponse> {
         return CustomFieldsApiFp(this.configuration).customFieldDefinitionsByCustomFieldDefinitionOptionsGet(requestParameters.customFieldDefinitionId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -231,7 +237,7 @@ export class CustomFieldsApi extends BaseAPI implements CustomFieldsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customFieldDefinitionsGet(options?: RawAxiosRequestConfig) {
+    public customFieldDefinitionsGet(options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldsGetResponse> {
         return CustomFieldsApiFp(this.configuration).customFieldDefinitionsGet(options).then((request) => request(this.axios, this.basePath));
     }
 }

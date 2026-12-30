@@ -33,6 +33,7 @@ import type { IntegrationsPutResponse } from '../model';
  * IntegrationsApi - axios parameter creator
  */
 export const IntegrationsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -46,12 +47,12 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             const localVarPath = `/integrations`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -59,11 +60,11 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -76,8 +77,8 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -97,12 +98,12 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             const localVarPath = `/integrations`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -110,19 +111,19 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(integrationsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(integrationsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -147,12 +148,12 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
                 .replace('{integration_id}', encodeURIComponent(String(integrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -160,17 +161,17 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -198,12 +199,12 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
                 .replace('{integration_id}', encodeURIComponent(String(integrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -211,19 +212,19 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(integrationsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(integrationsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -246,12 +247,12 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -259,11 +260,11 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -276,8 +277,8 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -301,12 +302,12 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -314,19 +315,19 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(integrationsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(integrationsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -341,6 +342,9 @@ export const IntegrationsApiAxiosParamCreator = function (configuration?: Config
  */
 export const IntegrationsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IntegrationsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -352,9 +356,9 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
          */
         async integrationsGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.integrationsGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.integrationsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationsApi.integrationsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -365,9 +369,9 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
          */
         async integrationsPost(integrationsPostRequest: IntegrationsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.integrationsPost(integrationsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.integrationsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationsApi.integrationsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -379,9 +383,9 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductIntegrationsByIntegrationGet(productId: string, integrationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductIntegrationsByIntegrationGet(productId, integrationId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.productsByProductIntegrationsByIntegrationGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationsApi.productsByProductIntegrationsByIntegrationGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -394,9 +398,9 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductIntegrationsByIntegrationPut(productId: string, integrationId: string, integrationsPostRequest: IntegrationsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductIntegrationsByIntegrationPut(productId, integrationId, integrationsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.productsByProductIntegrationsByIntegrationPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationsApi.productsByProductIntegrationsByIntegrationPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -409,9 +413,9 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductIntegrationsGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductIntegrationsGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.productsByProductIntegrationsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationsApi.productsByProductIntegrationsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -423,9 +427,9 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductIntegrationsPost(productId: string, integrationsPostRequest: IntegrationsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductIntegrationsPost(productId, integrationsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationsApi.productsByProductIntegrationsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationsApi.productsByProductIntegrationsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -435,6 +439,8 @@ export const IntegrationsApiFp = function(configuration?: Configuration) {
  */
 export const IntegrationsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IntegrationsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -444,7 +450,7 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         integrationsGet(requestParameters: IntegrationsApiIntegrationsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsGetResponse> {
-            return localVarFp.integrationsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.integrationsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -454,7 +460,7 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         integrationsPost(requestParameters: IntegrationsApiIntegrationsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsPostResponse> {
-            return localVarFp.integrationsPost(requestParameters.integrationsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.integrationsPost(requestParameters.integrationsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -464,7 +470,7 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         productsByProductIntegrationsByIntegrationGet(requestParameters: IntegrationsApiProductsByProductIntegrationsByIntegrationGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsGetResponse> {
-            return localVarFp.productsByProductIntegrationsByIntegrationGet(requestParameters.productId, requestParameters.integrationId, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductIntegrationsByIntegrationGet(requestParameters.productId, requestParameters.integrationId, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -474,7 +480,7 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         productsByProductIntegrationsByIntegrationPut(requestParameters: IntegrationsApiProductsByProductIntegrationsByIntegrationPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsPutResponse> {
-            return localVarFp.productsByProductIntegrationsByIntegrationPut(requestParameters.productId, requestParameters.integrationId, requestParameters.integrationsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductIntegrationsByIntegrationPut(requestParameters.productId, requestParameters.integrationId, requestParameters.integrationsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -484,7 +490,7 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         productsByProductIntegrationsGet(requestParameters: IntegrationsApiProductsByProductIntegrationsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsGetResponse> {
-            return localVarFp.productsByProductIntegrationsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductIntegrationsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -494,7 +500,7 @@ export const IntegrationsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         productsByProductIntegrationsPost(requestParameters: IntegrationsApiProductsByProductIntegrationsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsPostResponse> {
-            return localVarFp.productsByProductIntegrationsPost(requestParameters.productId, requestParameters.integrationsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductIntegrationsPost(requestParameters.productId, requestParameters.integrationsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -644,7 +650,7 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public integrationsGet(requestParameters: IntegrationsApiIntegrationsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public integrationsGet(requestParameters: IntegrationsApiIntegrationsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsGetResponse> {
         return IntegrationsApiFp(this.configuration).integrationsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -655,7 +661,7 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public integrationsPost(requestParameters: IntegrationsApiIntegrationsPostRequest, options?: RawAxiosRequestConfig) {
+    public integrationsPost(requestParameters: IntegrationsApiIntegrationsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsPostResponse> {
         return IntegrationsApiFp(this.configuration).integrationsPost(requestParameters.integrationsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -666,7 +672,7 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductIntegrationsByIntegrationGet(requestParameters: IntegrationsApiProductsByProductIntegrationsByIntegrationGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductIntegrationsByIntegrationGet(requestParameters: IntegrationsApiProductsByProductIntegrationsByIntegrationGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsGetResponse> {
         return IntegrationsApiFp(this.configuration).productsByProductIntegrationsByIntegrationGet(requestParameters.productId, requestParameters.integrationId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -677,7 +683,7 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductIntegrationsByIntegrationPut(requestParameters: IntegrationsApiProductsByProductIntegrationsByIntegrationPutRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductIntegrationsByIntegrationPut(requestParameters: IntegrationsApiProductsByProductIntegrationsByIntegrationPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsPutResponse> {
         return IntegrationsApiFp(this.configuration).productsByProductIntegrationsByIntegrationPut(requestParameters.productId, requestParameters.integrationId, requestParameters.integrationsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -688,7 +694,7 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductIntegrationsGet(requestParameters: IntegrationsApiProductsByProductIntegrationsGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductIntegrationsGet(requestParameters: IntegrationsApiProductsByProductIntegrationsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsGetResponse> {
         return IntegrationsApiFp(this.configuration).productsByProductIntegrationsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -699,7 +705,7 @@ export class IntegrationsApi extends BaseAPI implements IntegrationsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductIntegrationsPost(requestParameters: IntegrationsApiProductsByProductIntegrationsPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductIntegrationsPost(requestParameters: IntegrationsApiProductsByProductIntegrationsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationsPostResponse> {
         return IntegrationsApiFp(this.configuration).productsByProductIntegrationsPost(requestParameters.productId, requestParameters.integrationsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

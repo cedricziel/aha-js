@@ -33,6 +33,7 @@ import type { PaidSeatGroupsPutResponse } from '../model';
  * PaidSeatGroupsApi - axios parameter creator
  */
 export const PaidSeatGroupsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -51,12 +52,12 @@ export const PaidSeatGroupsApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -64,19 +65,19 @@ export const PaidSeatGroupsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(paidSeatGroupsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(paidSeatGroupsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -100,12 +101,12 @@ export const PaidSeatGroupsApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -113,19 +114,19 @@ export const PaidSeatGroupsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(paidSeatGroupsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(paidSeatGroupsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -142,12 +143,12 @@ export const PaidSeatGroupsApiAxiosParamCreator = function (configuration?: Conf
             const localVarPath = `/paid_seat_groups`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -155,17 +156,17 @@ export const PaidSeatGroupsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -180,6 +181,9 @@ export const PaidSeatGroupsApiAxiosParamCreator = function (configuration?: Conf
  */
 export const PaidSeatGroupsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = PaidSeatGroupsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -191,9 +195,9 @@ export const PaidSeatGroupsApiFp = function(configuration?: Configuration) {
          */
         async paidSeatGroupsByIdModifyUserPost(id: string, paidSeatGroupsPostRequest: PaidSeatGroupsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaidSeatGroupsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.paidSeatGroupsByIdModifyUserPost(id, paidSeatGroupsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['PaidSeatGroupsApi.paidSeatGroupsByIdModifyUserPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['PaidSeatGroupsApi.paidSeatGroupsByIdModifyUserPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -205,9 +209,9 @@ export const PaidSeatGroupsApiFp = function(configuration?: Configuration) {
          */
         async paidSeatGroupsByIdPut(id: string, paidSeatGroupsPostRequest: PaidSeatGroupsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaidSeatGroupsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.paidSeatGroupsByIdPut(id, paidSeatGroupsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['PaidSeatGroupsApi.paidSeatGroupsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['PaidSeatGroupsApi.paidSeatGroupsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -217,9 +221,9 @@ export const PaidSeatGroupsApiFp = function(configuration?: Configuration) {
          */
         async paidSeatGroupsGet(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaidSeatGroupsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.paidSeatGroupsGet(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['PaidSeatGroupsApi.paidSeatGroupsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['PaidSeatGroupsApi.paidSeatGroupsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -229,6 +233,8 @@ export const PaidSeatGroupsApiFp = function(configuration?: Configuration) {
  */
 export const PaidSeatGroupsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = PaidSeatGroupsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -238,7 +244,7 @@ export const PaidSeatGroupsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         paidSeatGroupsByIdModifyUserPost(requestParameters: PaidSeatGroupsApiPaidSeatGroupsByIdModifyUserPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<PaidSeatGroupsPostResponse> {
-            return localVarFp.paidSeatGroupsByIdModifyUserPost(requestParameters.id, requestParameters.paidSeatGroupsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.paidSeatGroupsByIdModifyUserPost(requestParameters.id, requestParameters.paidSeatGroupsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -248,7 +254,7 @@ export const PaidSeatGroupsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         paidSeatGroupsByIdPut(requestParameters: PaidSeatGroupsApiPaidSeatGroupsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<PaidSeatGroupsPutResponse> {
-            return localVarFp.paidSeatGroupsByIdPut(requestParameters.id, requestParameters.paidSeatGroupsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.paidSeatGroupsByIdPut(requestParameters.id, requestParameters.paidSeatGroupsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -257,7 +263,7 @@ export const PaidSeatGroupsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         paidSeatGroupsGet(options?: RawAxiosRequestConfig): AxiosPromise<PaidSeatGroupsGetResponse> {
-            return localVarFp.paidSeatGroupsGet(options).then((request) => request(axios, basePath));
+            return localVarFp.paidSeatGroupsGet(options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -329,7 +335,7 @@ export class PaidSeatGroupsApi extends BaseAPI implements PaidSeatGroupsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public paidSeatGroupsByIdModifyUserPost(requestParameters: PaidSeatGroupsApiPaidSeatGroupsByIdModifyUserPostRequest, options?: RawAxiosRequestConfig) {
+    public paidSeatGroupsByIdModifyUserPost(requestParameters: PaidSeatGroupsApiPaidSeatGroupsByIdModifyUserPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<PaidSeatGroupsPostResponse> {
         return PaidSeatGroupsApiFp(this.configuration).paidSeatGroupsByIdModifyUserPost(requestParameters.id, requestParameters.paidSeatGroupsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -340,7 +346,7 @@ export class PaidSeatGroupsApi extends BaseAPI implements PaidSeatGroupsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public paidSeatGroupsByIdPut(requestParameters: PaidSeatGroupsApiPaidSeatGroupsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public paidSeatGroupsByIdPut(requestParameters: PaidSeatGroupsApiPaidSeatGroupsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<PaidSeatGroupsPutResponse> {
         return PaidSeatGroupsApiFp(this.configuration).paidSeatGroupsByIdPut(requestParameters.id, requestParameters.paidSeatGroupsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -350,7 +356,7 @@ export class PaidSeatGroupsApi extends BaseAPI implements PaidSeatGroupsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public paidSeatGroupsGet(options?: RawAxiosRequestConfig) {
+    public paidSeatGroupsGet(options?: RawAxiosRequestConfig): AxiosPromise<PaidSeatGroupsGetResponse> {
         return PaidSeatGroupsApiFp(this.configuration).paidSeatGroupsGet(options).then((request) => request(this.axios, this.basePath));
     }
 }

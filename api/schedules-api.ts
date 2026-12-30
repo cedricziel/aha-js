@@ -27,6 +27,7 @@ import type { SchedulesGetResponse } from '../model';
  * SchedulesApi - axios parameter creator
  */
 export const SchedulesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Retrieves schedules for capacity planning, showing working hours, velocity, and weekly patterns
@@ -41,12 +42,12 @@ export const SchedulesApiAxiosParamCreator = function (configuration?: Configura
             const localVarPath = `/schedules`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -54,11 +55,11 @@ export const SchedulesApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -75,8 +76,8 @@ export const SchedulesApiAxiosParamCreator = function (configuration?: Configura
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -91,6 +92,9 @@ export const SchedulesApiAxiosParamCreator = function (configuration?: Configura
  */
 export const SchedulesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SchedulesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Retrieves schedules for capacity planning, showing working hours, velocity, and weekly patterns
@@ -103,9 +107,9 @@ export const SchedulesApiFp = function(configuration?: Configuration) {
          */
         async schedulesGet(page?: string, perPage?: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchedulesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schedulesGet(page, perPage, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SchedulesApi.schedulesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['SchedulesApi.schedulesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -115,6 +119,8 @@ export const SchedulesApiFp = function(configuration?: Configuration) {
  */
 export const SchedulesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SchedulesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Retrieves schedules for capacity planning, showing working hours, velocity, and weekly patterns
@@ -124,7 +130,7 @@ export const SchedulesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         schedulesGet(requestParameters: SchedulesApiSchedulesGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SchedulesGetResponse> {
-            return localVarFp.schedulesGet(requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.schedulesGet(requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -166,7 +172,7 @@ export class SchedulesApi extends BaseAPI implements SchedulesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public schedulesGet(requestParameters: SchedulesApiSchedulesGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public schedulesGet(requestParameters: SchedulesApiSchedulesGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SchedulesGetResponse> {
         return SchedulesApiFp(this.configuration).schedulesGet(requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 }

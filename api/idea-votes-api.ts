@@ -33,6 +33,7 @@ import type { IdeavotesPutResponse } from '../model';
  * IdeaVotesApi - axios parameter creator
  */
 export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -50,12 +51,12 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
                 .replace('{idea_organization_id}', encodeURIComponent(String(ideaOrganizationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -63,11 +64,11 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -80,8 +81,8 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -106,12 +107,12 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -119,16 +120,16 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -153,12 +154,12 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -166,17 +167,17 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -204,12 +205,12 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -217,19 +218,19 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideavotesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideavotesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -254,12 +255,12 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -267,11 +268,11 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -292,8 +293,8 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -317,12 +318,12 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -330,19 +331,19 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideavotesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideavotesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -361,12 +362,12 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
             const localVarPath = `/ideas/endorsements`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -374,11 +375,11 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -391,8 +392,8 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -407,6 +408,9 @@ export const IdeaVotesApiAxiosParamCreator = function (configuration?: Configura
  */
 export const IdeaVotesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IdeaVotesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -419,9 +423,9 @@ export const IdeaVotesApiFp = function(configuration?: Configuration) {
          */
         async ideaOrganizationsByIdeaOrganizationEndorsementsGet(ideaOrganizationId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeavotesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaOrganizationsByIdeaOrganizationEndorsementsGet(ideaOrganizationId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaVotesApi.ideaOrganizationsByIdeaOrganizationEndorsementsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaVotesApi.ideaOrganizationsByIdeaOrganizationEndorsementsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -433,9 +437,9 @@ export const IdeaVotesApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaEndorsementsByIdDelete(ideaId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaEndorsementsByIdDelete(ideaId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaVotesApi.ideasByIdeaEndorsementsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaVotesApi.ideasByIdeaEndorsementsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -447,9 +451,9 @@ export const IdeaVotesApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaEndorsementsByIdGet(ideaId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeavotesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaEndorsementsByIdGet(ideaId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaVotesApi.ideasByIdeaEndorsementsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaVotesApi.ideasByIdeaEndorsementsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -462,9 +466,9 @@ export const IdeaVotesApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaEndorsementsByIdPut(ideaId: string, id: string, ideavotesPostRequest: IdeavotesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeavotesPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaEndorsementsByIdPut(ideaId, id, ideavotesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaVotesApi.ideasByIdeaEndorsementsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaVotesApi.ideasByIdeaEndorsementsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Use the field \"associated_idea_organizations\" to get a list of all related idea organizations associated with each vote. This field can also be used when retrieving a single idea endorement.
@@ -479,9 +483,9 @@ export const IdeaVotesApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaEndorsementsGet(ideaId: string, page?: string, perPage?: string, fields?: string, proxy?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeavotesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaEndorsementsGet(ideaId, page, perPage, fields, proxy, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaVotesApi.ideasByIdeaEndorsementsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaVotesApi.ideasByIdeaEndorsementsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -493,9 +497,9 @@ export const IdeaVotesApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaEndorsementsPost(ideaId: string, ideavotesPostRequest: IdeavotesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeavotesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaEndorsementsPost(ideaId, ideavotesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaVotesApi.ideasByIdeaEndorsementsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaVotesApi.ideasByIdeaEndorsementsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -507,9 +511,9 @@ export const IdeaVotesApiFp = function(configuration?: Configuration) {
          */
         async ideasEndorsementsGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeavotesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasEndorsementsGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaVotesApi.ideasEndorsementsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaVotesApi.ideasEndorsementsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -519,6 +523,8 @@ export const IdeaVotesApiFp = function(configuration?: Configuration) {
  */
 export const IdeaVotesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IdeaVotesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -528,7 +534,7 @@ export const IdeaVotesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         ideaOrganizationsByIdeaOrganizationEndorsementsGet(requestParameters: IdeaVotesApiIdeaOrganizationsByIdeaOrganizationEndorsementsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesGetResponse> {
-            return localVarFp.ideaOrganizationsByIdeaOrganizationEndorsementsGet(requestParameters.ideaOrganizationId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaOrganizationsByIdeaOrganizationEndorsementsGet(requestParameters.ideaOrganizationId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -538,7 +544,7 @@ export const IdeaVotesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         ideasByIdeaEndorsementsByIdDelete(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.ideasByIdeaEndorsementsByIdDelete(requestParameters.ideaId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaEndorsementsByIdDelete(requestParameters.ideaId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -548,7 +554,7 @@ export const IdeaVotesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         ideasByIdeaEndorsementsByIdGet(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesGetResponse> {
-            return localVarFp.ideasByIdeaEndorsementsByIdGet(requestParameters.ideaId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaEndorsementsByIdGet(requestParameters.ideaId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -558,7 +564,7 @@ export const IdeaVotesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         ideasByIdeaEndorsementsByIdPut(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesPutResponse> {
-            return localVarFp.ideasByIdeaEndorsementsByIdPut(requestParameters.ideaId, requestParameters.id, requestParameters.ideavotesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaEndorsementsByIdPut(requestParameters.ideaId, requestParameters.id, requestParameters.ideavotesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Use the field \"associated_idea_organizations\" to get a list of all related idea organizations associated with each vote. This field can also be used when retrieving a single idea endorement.
@@ -568,7 +574,7 @@ export const IdeaVotesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         ideasByIdeaEndorsementsGet(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesGetResponse> {
-            return localVarFp.ideasByIdeaEndorsementsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, requestParameters.fields, requestParameters.proxy, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaEndorsementsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, requestParameters.fields, requestParameters.proxy, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -578,7 +584,7 @@ export const IdeaVotesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         ideasByIdeaEndorsementsPost(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesPostResponse> {
-            return localVarFp.ideasByIdeaEndorsementsPost(requestParameters.ideaId, requestParameters.ideavotesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaEndorsementsPost(requestParameters.ideaId, requestParameters.ideavotesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * \"Idea votes\" in the web interface are referenced as \"idea endorsements\" from API endpoints.
@@ -588,7 +594,7 @@ export const IdeaVotesApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         ideasEndorsementsGet(requestParameters: IdeaVotesApiIdeasEndorsementsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesGetResponse> {
-            return localVarFp.ideasEndorsementsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasEndorsementsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -773,7 +779,7 @@ export class IdeaVotesApi extends BaseAPI implements IdeaVotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaOrganizationsByIdeaOrganizationEndorsementsGet(requestParameters: IdeaVotesApiIdeaOrganizationsByIdeaOrganizationEndorsementsGetRequest, options?: RawAxiosRequestConfig) {
+    public ideaOrganizationsByIdeaOrganizationEndorsementsGet(requestParameters: IdeaVotesApiIdeaOrganizationsByIdeaOrganizationEndorsementsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesGetResponse> {
         return IdeaVotesApiFp(this.configuration).ideaOrganizationsByIdeaOrganizationEndorsementsGet(requestParameters.ideaOrganizationId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -784,7 +790,7 @@ export class IdeaVotesApi extends BaseAPI implements IdeaVotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaEndorsementsByIdDelete(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaEndorsementsByIdDelete(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return IdeaVotesApiFp(this.configuration).ideasByIdeaEndorsementsByIdDelete(requestParameters.ideaId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -795,7 +801,7 @@ export class IdeaVotesApi extends BaseAPI implements IdeaVotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaEndorsementsByIdGet(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaEndorsementsByIdGet(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesGetResponse> {
         return IdeaVotesApiFp(this.configuration).ideasByIdeaEndorsementsByIdGet(requestParameters.ideaId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -806,7 +812,7 @@ export class IdeaVotesApi extends BaseAPI implements IdeaVotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaEndorsementsByIdPut(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaEndorsementsByIdPut(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesPutResponse> {
         return IdeaVotesApiFp(this.configuration).ideasByIdeaEndorsementsByIdPut(requestParameters.ideaId, requestParameters.id, requestParameters.ideavotesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -817,7 +823,7 @@ export class IdeaVotesApi extends BaseAPI implements IdeaVotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaEndorsementsGet(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaEndorsementsGet(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesGetResponse> {
         return IdeaVotesApiFp(this.configuration).ideasByIdeaEndorsementsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, requestParameters.fields, requestParameters.proxy, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -828,7 +834,7 @@ export class IdeaVotesApi extends BaseAPI implements IdeaVotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaEndorsementsPost(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsPostRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaEndorsementsPost(requestParameters: IdeaVotesApiIdeasByIdeaEndorsementsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesPostResponse> {
         return IdeaVotesApiFp(this.configuration).ideasByIdeaEndorsementsPost(requestParameters.ideaId, requestParameters.ideavotesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -839,7 +845,7 @@ export class IdeaVotesApi extends BaseAPI implements IdeaVotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasEndorsementsGet(requestParameters: IdeaVotesApiIdeasEndorsementsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public ideasEndorsementsGet(requestParameters: IdeaVotesApiIdeasEndorsementsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeavotesGetResponse> {
         return IdeaVotesApiFp(this.configuration).ideasEndorsementsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

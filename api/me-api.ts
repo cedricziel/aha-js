@@ -27,6 +27,7 @@ import type { MeGetResponse } from '../model';
  * MeApi - axios parameter creator
  */
 export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Returns appropriate response when invalid record type filter is provided
@@ -41,12 +42,12 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
             const localVarPath = `/me/assigned`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -54,11 +55,11 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (recordType !== undefined) {
                 localVarQueryParameter['record_type'] = recordType;
@@ -75,8 +76,8 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -94,12 +95,12 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
             const localVarPath = `/me`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -107,11 +108,11 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (include !== undefined) {
                 localVarQueryParameter['include'] = include;
@@ -120,8 +121,8 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -140,12 +141,12 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
             const localVarPath = `/me/tasks`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -153,11 +154,11 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -170,8 +171,8 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -186,6 +187,9 @@ export const MeApiAxiosParamCreator = function (configuration?: Configuration) {
  */
 export const MeApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = MeApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Returns appropriate response when invalid record type filter is provided
@@ -198,9 +202,9 @@ export const MeApiFp = function(configuration?: Configuration) {
          */
         async meAssignedGet(recordType?: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MeGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.meAssignedGet(recordType, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['MeApi.meAssignedGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['MeApi.meAssignedGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Retrieves current user information including account memberships and basic profile data
@@ -211,9 +215,9 @@ export const MeApiFp = function(configuration?: Configuration) {
          */
         async meGet(include?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MeGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.meGet(include, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['MeApi.meGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['MeApi.meGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * The Me API provides access to current user information, assigned records, and pending tasks. This endpoint serves as the primary interface for user-specific data and personal workspace functionality.  **Core Functionality**: - **User Profile** - Current user information including accounts and permissions - **Assigned Records** - All records assigned to the current user across different types - **Task Management** - Pending tasks assigned to the current user  **User Context**: - All endpoints return data scoped to the authenticated user - Account context is automatically determined from user session - Permissions are enforced based on user roles and project access  **Response Structure**: - User profile includes account memberships and role information - Assigned records include features, epics, requirements, ideas, releases, and tasks - Task lists include status information and completion tracking  **Authentication**: Standard API authentication (OAuth, session cookies, HTTP Basic until 2025). All operations require valid authentication and return user-specific data.
@@ -225,9 +229,9 @@ export const MeApiFp = function(configuration?: Configuration) {
          */
         async meTasksGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MeGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.meTasksGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['MeApi.meTasksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['MeApi.meTasksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -237,6 +241,8 @@ export const MeApiFp = function(configuration?: Configuration) {
  */
 export const MeApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = MeApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Returns appropriate response when invalid record type filter is provided
@@ -246,7 +252,7 @@ export const MeApiFactory = function (configuration?: Configuration, basePath?: 
          * @throws {RequiredError}
          */
         meAssignedGet(requestParameters: MeApiMeAssignedGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<MeGetResponse> {
-            return localVarFp.meAssignedGet(requestParameters.recordType, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.meAssignedGet(requestParameters.recordType, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Retrieves current user information including account memberships and basic profile data
@@ -256,7 +262,7 @@ export const MeApiFactory = function (configuration?: Configuration, basePath?: 
          * @throws {RequiredError}
          */
         meGet(requestParameters: MeApiMeGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<MeGetResponse> {
-            return localVarFp.meGet(requestParameters.include, options).then((request) => request(axios, basePath));
+            return localVarFp.meGet(requestParameters.include, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * The Me API provides access to current user information, assigned records, and pending tasks. This endpoint serves as the primary interface for user-specific data and personal workspace functionality.  **Core Functionality**: - **User Profile** - Current user information including accounts and permissions - **Assigned Records** - All records assigned to the current user across different types - **Task Management** - Pending tasks assigned to the current user  **User Context**: - All endpoints return data scoped to the authenticated user - Account context is automatically determined from user session - Permissions are enforced based on user roles and project access  **Response Structure**: - User profile includes account memberships and role information - Assigned records include features, epics, requirements, ideas, releases, and tasks - Task lists include status information and completion tracking  **Authentication**: Standard API authentication (OAuth, session cookies, HTTP Basic until 2025). All operations require valid authentication and return user-specific data.
@@ -266,7 +272,7 @@ export const MeApiFactory = function (configuration?: Configuration, basePath?: 
          * @throws {RequiredError}
          */
         meTasksGet(requestParameters: MeApiMeTasksGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<MeGetResponse> {
-            return localVarFp.meTasksGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.meTasksGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -342,7 +348,7 @@ export class MeApi extends BaseAPI implements MeApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public meAssignedGet(requestParameters: MeApiMeAssignedGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public meAssignedGet(requestParameters: MeApiMeAssignedGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<MeGetResponse> {
         return MeApiFp(this.configuration).meAssignedGet(requestParameters.recordType, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -353,7 +359,7 @@ export class MeApi extends BaseAPI implements MeApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public meGet(requestParameters: MeApiMeGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public meGet(requestParameters: MeApiMeGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<MeGetResponse> {
         return MeApiFp(this.configuration).meGet(requestParameters.include, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -364,7 +370,7 @@ export class MeApi extends BaseAPI implements MeApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public meTasksGet(requestParameters: MeApiMeTasksGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public meTasksGet(requestParameters: MeApiMeTasksGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<MeGetResponse> {
         return MeApiFp(this.configuration).meTasksGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -31,6 +31,7 @@ import type { IntegrationfieldsPostResponse } from '../model';
  * IntegrationFieldsApi - axios parameter creator
  */
 export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -53,12 +54,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{integration_id}', encodeURIComponent(String(integrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -66,19 +67,19 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -105,12 +106,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{field_value}', encodeURIComponent(String(fieldValue)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -118,11 +119,11 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -135,8 +136,8 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -165,12 +166,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{field_name}', encodeURIComponent(String(fieldName)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -178,17 +179,17 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -216,12 +217,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{integration_id}', encodeURIComponent(String(integrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -229,19 +230,19 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -268,12 +269,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{field_value}', encodeURIComponent(String(fieldValue)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -281,11 +282,11 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -298,8 +299,8 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -327,12 +328,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{integration_id}', encodeURIComponent(String(integrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -340,19 +341,19 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -379,12 +380,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{field_value}', encodeURIComponent(String(fieldValue)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -392,11 +393,11 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -409,8 +410,8 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -438,12 +439,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{integration_id}', encodeURIComponent(String(integrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -451,19 +452,19 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -491,12 +492,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{integration_id}', encodeURIComponent(String(integrationId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -504,19 +505,19 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(integrationfieldsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -543,12 +544,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{field_value}', encodeURIComponent(String(fieldValue)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -556,11 +557,11 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -573,8 +574,8 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -601,12 +602,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{field_value}', encodeURIComponent(String(fieldValue)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -614,11 +615,11 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -631,8 +632,8 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -653,12 +654,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -666,16 +667,16 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -706,12 +707,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{field_value}', encodeURIComponent(String(fieldValue)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -719,11 +720,11 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -736,8 +737,8 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -764,12 +765,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{field_value}', encodeURIComponent(String(fieldValue)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -777,11 +778,11 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -794,8 +795,8 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -822,12 +823,12 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
                 .replace('{field_value}', encodeURIComponent(String(fieldValue)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -835,11 +836,11 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -852,8 +853,8 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -868,6 +869,9 @@ export const IntegrationFieldsApiAxiosParamCreator = function (configuration?: C
  */
 export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IntegrationFieldsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -880,9 +884,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async epicsByEpicIntegrationsByIntegrationFieldsPost(epicId: string, integrationId: string, integrationfieldsPostRequest: IntegrationfieldsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<number>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByEpicIntegrationsByIntegrationFieldsPost(epicId, integrationId, integrationfieldsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.epicsByEpicIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.epicsByEpicIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -896,9 +900,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async epicsFieldsByFieldNameValueByFieldValueGet(fieldName: string, fieldValue: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsFieldsByFieldNameValueByFieldValueGet(fieldName, fieldValue, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.epicsFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.epicsFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -911,9 +915,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet(featureId: string, integrationId: string, fieldName: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet(featureId, integrationId, fieldName, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -926,9 +930,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async featuresByFeatureIntegrationsByIntegrationFieldsPost(featureId: string, integrationId: string, integrationfieldsPostRequest: IntegrationfieldsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<number>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureIntegrationsByIntegrationFieldsPost(featureId, integrationId, integrationfieldsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.featuresByFeatureIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.featuresByFeatureIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -942,9 +946,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async featuresFieldsByFieldNameValueByFieldValueGet(fieldName: string, fieldValue: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresFieldsByFieldNameValueByFieldValueGet(fieldName, fieldValue, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.featuresFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.featuresFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -957,9 +961,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost(ideaEndorsementId: string, integrationId: string, integrationfieldsPostRequest: IntegrationfieldsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost(ideaEndorsementId, integrationId, integrationfieldsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -973,9 +977,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async ideaEndorsementsFieldsByFieldNameValueByFieldValueGet(fieldName: string, fieldValue: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaEndorsementsFieldsByFieldNameValueByFieldValueGet(fieldName, fieldValue, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.ideaEndorsementsFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.ideaEndorsementsFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -988,9 +992,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost(ideaUserId: string, integrationId: string, integrationfieldsPostRequest: IntegrationfieldsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost(ideaUserId, integrationId, integrationfieldsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -1003,9 +1007,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaIntegrationsByIntegrationFieldsPost(ideaId: string, integrationId: string, integrationfieldsPostRequest: IntegrationfieldsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<string>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaIntegrationsByIntegrationFieldsPost(ideaId, integrationId, integrationfieldsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.ideasByIdeaIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.ideasByIdeaIntegrationsByIntegrationFieldsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -1019,9 +1023,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async ideasFieldsByFieldNameValueByFieldValueGet(fieldName: string, fieldValue: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasFieldsByFieldNameValueByFieldValueGet(fieldName, fieldValue, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.ideasFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.ideasFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -1035,9 +1039,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async initiativesFieldsByFieldNameValueByFieldValueGet(fieldName: string, fieldValue: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesFieldsByFieldNameValueByFieldValueGet(fieldName, fieldValue, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.initiativesFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.initiativesFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -1048,9 +1052,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async integrationFieldsByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.integrationFieldsByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.integrationFieldsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.integrationFieldsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Possible records are releases, initiatives, features, epics, requirements, ideas or idea votes.
@@ -1065,9 +1069,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet(integrationId: string, fieldName: string, fieldValue: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet(integrationId, fieldName, fieldValue, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -1081,9 +1085,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async releasesFieldsByFieldNameValueByFieldValueGet(fieldName: string, fieldValue: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesFieldsByFieldNameValueByFieldValueGet(fieldName, fieldValue, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.releasesFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.releasesFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -1097,9 +1101,9 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
          */
         async requirementsFieldsByFieldNameValueByFieldValueGet(fieldName: string, fieldValue: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationfieldsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.requirementsFieldsByFieldNameValueByFieldValueGet(fieldName, fieldValue, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationFieldsApi.requirementsFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationFieldsApi.requirementsFieldsByFieldNameValueByFieldValueGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -1109,6 +1113,8 @@ export const IntegrationFieldsApiFp = function(configuration?: Configuration) {
  */
 export const IntegrationFieldsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IntegrationFieldsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -1118,7 +1124,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         epicsByEpicIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiEpicsByEpicIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<number>> {
-            return localVarFp.epicsByEpicIntegrationsByIntegrationFieldsPost(requestParameters.epicId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByEpicIntegrationsByIntegrationFieldsPost(requestParameters.epicId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1128,7 +1134,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         epicsFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiEpicsFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
-            return localVarFp.epicsFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1138,7 +1144,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet(requestParameters: IntegrationFieldsApiFeaturesByFeatureIntegrationsByIntegrationFieldsByFieldNameGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
-            return localVarFp.featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet(requestParameters.featureId, requestParameters.integrationId, requestParameters.fieldName, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet(requestParameters.featureId, requestParameters.integrationId, requestParameters.fieldName, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1148,7 +1154,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         featuresByFeatureIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiFeaturesByFeatureIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<number>> {
-            return localVarFp.featuresByFeatureIntegrationsByIntegrationFieldsPost(requestParameters.featureId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureIntegrationsByIntegrationFieldsPost(requestParameters.featureId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1158,7 +1164,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         featuresFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiFeaturesFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
-            return localVarFp.featuresFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1168,7 +1174,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiIdeaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsPostResponse> {
-            return localVarFp.ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost(requestParameters.ideaEndorsementId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost(requestParameters.ideaEndorsementId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1178,7 +1184,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         ideaEndorsementsFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiIdeaEndorsementsFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
-            return localVarFp.ideaEndorsementsFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaEndorsementsFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1188,7 +1194,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiIdeaUsersByIdeaUserIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsPostResponse> {
-            return localVarFp.ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost(requestParameters.ideaUserId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost(requestParameters.ideaUserId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1198,7 +1204,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         ideasByIdeaIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiIdeasByIdeaIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<string>> {
-            return localVarFp.ideasByIdeaIntegrationsByIntegrationFieldsPost(requestParameters.ideaId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaIntegrationsByIntegrationFieldsPost(requestParameters.ideaId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1208,7 +1214,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         ideasFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiIdeasFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
-            return localVarFp.ideasFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1218,7 +1224,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         initiativesFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiInitiativesFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
-            return localVarFp.initiativesFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1228,7 +1234,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         integrationFieldsByIdDelete(requestParameters: IntegrationFieldsApiIntegrationFieldsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.integrationFieldsByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.integrationFieldsByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Possible records are releases, initiatives, features, epics, requirements, ideas or idea votes.
@@ -1238,7 +1244,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiIntegrationsByIntegrationFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
-            return localVarFp.integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet(requestParameters.integrationId, requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet(requestParameters.integrationId, requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1248,7 +1254,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         releasesFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiReleasesFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
-            return localVarFp.releasesFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -1258,7 +1264,7 @@ export const IntegrationFieldsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         requirementsFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiRequirementsFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
-            return localVarFp.requirementsFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.requirementsFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -1687,7 +1693,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByEpicIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiEpicsByEpicIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig) {
+    public epicsByEpicIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiEpicsByEpicIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<number>> {
         return IntegrationFieldsApiFp(this.configuration).epicsByEpicIntegrationsByIntegrationFieldsPost(requestParameters.epicId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1698,7 +1704,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiEpicsFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig) {
+    public epicsFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiEpicsFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
         return IntegrationFieldsApiFp(this.configuration).epicsFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1709,7 +1715,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet(requestParameters: IntegrationFieldsApiFeaturesByFeatureIntegrationsByIntegrationFieldsByFieldNameGetRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet(requestParameters: IntegrationFieldsApiFeaturesByFeatureIntegrationsByIntegrationFieldsByFieldNameGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
         return IntegrationFieldsApiFp(this.configuration).featuresByFeatureIntegrationsByIntegrationFieldsByFieldNameGet(requestParameters.featureId, requestParameters.integrationId, requestParameters.fieldName, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1720,7 +1726,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiFeaturesByFeatureIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiFeaturesByFeatureIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<number>> {
         return IntegrationFieldsApiFp(this.configuration).featuresByFeatureIntegrationsByIntegrationFieldsPost(requestParameters.featureId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1731,7 +1737,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiFeaturesFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig) {
+    public featuresFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiFeaturesFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
         return IntegrationFieldsApiFp(this.configuration).featuresFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1742,7 +1748,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiIdeaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig) {
+    public ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiIdeaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsPostResponse> {
         return IntegrationFieldsApiFp(this.configuration).ideaEndorsementsByIdeaEndorsementIntegrationsByIntegrationFieldsPost(requestParameters.ideaEndorsementId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1753,7 +1759,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaEndorsementsFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiIdeaEndorsementsFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig) {
+    public ideaEndorsementsFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiIdeaEndorsementsFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
         return IntegrationFieldsApiFp(this.configuration).ideaEndorsementsFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1764,7 +1770,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiIdeaUsersByIdeaUserIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig) {
+    public ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiIdeaUsersByIdeaUserIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsPostResponse> {
         return IntegrationFieldsApiFp(this.configuration).ideaUsersByIdeaUserIntegrationsByIntegrationFieldsPost(requestParameters.ideaUserId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1775,7 +1781,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiIdeasByIdeaIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaIntegrationsByIntegrationFieldsPost(requestParameters: IntegrationFieldsApiIdeasByIdeaIntegrationsByIntegrationFieldsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<string>> {
         return IntegrationFieldsApiFp(this.configuration).ideasByIdeaIntegrationsByIntegrationFieldsPost(requestParameters.ideaId, requestParameters.integrationId, requestParameters.integrationfieldsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1786,7 +1792,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiIdeasFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiIdeasFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
         return IntegrationFieldsApiFp(this.configuration).ideasFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1797,7 +1803,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiInitiativesFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig) {
+    public initiativesFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiInitiativesFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
         return IntegrationFieldsApiFp(this.configuration).initiativesFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1808,7 +1814,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public integrationFieldsByIdDelete(requestParameters: IntegrationFieldsApiIntegrationFieldsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public integrationFieldsByIdDelete(requestParameters: IntegrationFieldsApiIntegrationFieldsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return IntegrationFieldsApiFp(this.configuration).integrationFieldsByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1819,7 +1825,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiIntegrationsByIntegrationFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig) {
+    public integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiIntegrationsByIntegrationFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
         return IntegrationFieldsApiFp(this.configuration).integrationsByIntegrationFieldsByFieldNameValueByFieldValueGet(requestParameters.integrationId, requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1830,7 +1836,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiReleasesFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig) {
+    public releasesFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiReleasesFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
         return IntegrationFieldsApiFp(this.configuration).releasesFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1841,7 +1847,7 @@ export class IntegrationFieldsApi extends BaseAPI implements IntegrationFieldsAp
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public requirementsFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiRequirementsFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig) {
+    public requirementsFieldsByFieldNameValueByFieldValueGet(requestParameters: IntegrationFieldsApiRequirementsFieldsByFieldNameValueByFieldValueGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationfieldsGetResponse> {
         return IntegrationFieldsApiFp(this.configuration).requirementsFieldsByFieldNameValueByFieldValueGet(requestParameters.fieldName, requestParameters.fieldValue, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -33,6 +33,7 @@ import type { DiscoverygroupsPutResponse } from '../model';
  * DiscoveryGroupsApi - axios parameter creator
  */
 export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -48,12 +49,12 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -61,16 +62,16 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -91,12 +92,12 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -104,17 +105,17 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -138,12 +139,12 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -151,19 +152,19 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(discoverygroupsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(discoverygroupsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -182,12 +183,12 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
             const localVarPath = `/discovery_groups`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -195,11 +196,11 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -212,8 +213,8 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -233,12 +234,12 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
             const localVarPath = `/discovery_groups`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -246,19 +247,19 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(discoverygroupsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(discoverygroupsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -273,6 +274,9 @@ export const DiscoveryGroupsApiAxiosParamCreator = function (configuration?: Con
  */
 export const DiscoveryGroupsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = DiscoveryGroupsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -283,9 +287,9 @@ export const DiscoveryGroupsApiFp = function(configuration?: Configuration) {
          */
         async discoveryGroupsByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.discoveryGroupsByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DiscoveryGroupsApi.discoveryGroupsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['DiscoveryGroupsApi.discoveryGroupsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -296,9 +300,9 @@ export const DiscoveryGroupsApiFp = function(configuration?: Configuration) {
          */
         async discoveryGroupsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DiscoverygroupsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.discoveryGroupsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DiscoveryGroupsApi.discoveryGroupsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['DiscoveryGroupsApi.discoveryGroupsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -310,9 +314,9 @@ export const DiscoveryGroupsApiFp = function(configuration?: Configuration) {
          */
         async discoveryGroupsByIdPut(id: string, discoverygroupsPostRequest: DiscoverygroupsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DiscoverygroupsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.discoveryGroupsByIdPut(id, discoverygroupsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DiscoveryGroupsApi.discoveryGroupsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['DiscoveryGroupsApi.discoveryGroupsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -324,9 +328,9 @@ export const DiscoveryGroupsApiFp = function(configuration?: Configuration) {
          */
         async discoveryGroupsGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DiscoverygroupsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.discoveryGroupsGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DiscoveryGroupsApi.discoveryGroupsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['DiscoveryGroupsApi.discoveryGroupsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -337,9 +341,9 @@ export const DiscoveryGroupsApiFp = function(configuration?: Configuration) {
          */
         async discoveryGroupsPost(discoverygroupsPostRequest: DiscoverygroupsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DiscoverygroupsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.discoveryGroupsPost(discoverygroupsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DiscoveryGroupsApi.discoveryGroupsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['DiscoveryGroupsApi.discoveryGroupsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -349,6 +353,8 @@ export const DiscoveryGroupsApiFp = function(configuration?: Configuration) {
  */
 export const DiscoveryGroupsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = DiscoveryGroupsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -358,7 +364,7 @@ export const DiscoveryGroupsApiFactory = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         discoveryGroupsByIdDelete(requestParameters: DiscoveryGroupsApiDiscoveryGroupsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.discoveryGroupsByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.discoveryGroupsByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -368,7 +374,7 @@ export const DiscoveryGroupsApiFactory = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         discoveryGroupsByIdGet(requestParameters: DiscoveryGroupsApiDiscoveryGroupsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<DiscoverygroupsGetResponse> {
-            return localVarFp.discoveryGroupsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.discoveryGroupsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -378,7 +384,7 @@ export const DiscoveryGroupsApiFactory = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         discoveryGroupsByIdPut(requestParameters: DiscoveryGroupsApiDiscoveryGroupsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<DiscoverygroupsPutResponse> {
-            return localVarFp.discoveryGroupsByIdPut(requestParameters.id, requestParameters.discoverygroupsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.discoveryGroupsByIdPut(requestParameters.id, requestParameters.discoverygroupsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -388,7 +394,7 @@ export const DiscoveryGroupsApiFactory = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         discoveryGroupsGet(requestParameters: DiscoveryGroupsApiDiscoveryGroupsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<DiscoverygroupsGetResponse> {
-            return localVarFp.discoveryGroupsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.discoveryGroupsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -398,7 +404,7 @@ export const DiscoveryGroupsApiFactory = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         discoveryGroupsPost(requestParameters: DiscoveryGroupsApiDiscoveryGroupsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DiscoverygroupsPostResponse> {
-            return localVarFp.discoveryGroupsPost(requestParameters.discoverygroupsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.discoveryGroupsPost(requestParameters.discoverygroupsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -513,7 +519,7 @@ export class DiscoveryGroupsApi extends BaseAPI implements DiscoveryGroupsApiInt
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public discoveryGroupsByIdDelete(requestParameters: DiscoveryGroupsApiDiscoveryGroupsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public discoveryGroupsByIdDelete(requestParameters: DiscoveryGroupsApiDiscoveryGroupsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return DiscoveryGroupsApiFp(this.configuration).discoveryGroupsByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -524,7 +530,7 @@ export class DiscoveryGroupsApi extends BaseAPI implements DiscoveryGroupsApiInt
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public discoveryGroupsByIdGet(requestParameters: DiscoveryGroupsApiDiscoveryGroupsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public discoveryGroupsByIdGet(requestParameters: DiscoveryGroupsApiDiscoveryGroupsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<DiscoverygroupsGetResponse> {
         return DiscoveryGroupsApiFp(this.configuration).discoveryGroupsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -535,7 +541,7 @@ export class DiscoveryGroupsApi extends BaseAPI implements DiscoveryGroupsApiInt
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public discoveryGroupsByIdPut(requestParameters: DiscoveryGroupsApiDiscoveryGroupsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public discoveryGroupsByIdPut(requestParameters: DiscoveryGroupsApiDiscoveryGroupsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<DiscoverygroupsPutResponse> {
         return DiscoveryGroupsApiFp(this.configuration).discoveryGroupsByIdPut(requestParameters.id, requestParameters.discoverygroupsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -546,7 +552,7 @@ export class DiscoveryGroupsApi extends BaseAPI implements DiscoveryGroupsApiInt
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public discoveryGroupsGet(requestParameters: DiscoveryGroupsApiDiscoveryGroupsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public discoveryGroupsGet(requestParameters: DiscoveryGroupsApiDiscoveryGroupsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<DiscoverygroupsGetResponse> {
         return DiscoveryGroupsApiFp(this.configuration).discoveryGroupsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -557,7 +563,7 @@ export class DiscoveryGroupsApi extends BaseAPI implements DiscoveryGroupsApiInt
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public discoveryGroupsPost(requestParameters: DiscoveryGroupsApiDiscoveryGroupsPostRequest, options?: RawAxiosRequestConfig) {
+    public discoveryGroupsPost(requestParameters: DiscoveryGroupsApiDiscoveryGroupsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<DiscoverygroupsPostResponse> {
         return DiscoveryGroupsApiFp(this.configuration).discoveryGroupsPost(requestParameters.discoverygroupsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

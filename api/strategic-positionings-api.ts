@@ -27,6 +27,7 @@ import type { StrategicpositioningsGetResponse } from '../model';
  * StrategicPositioningsApi - axios parameter creator
  */
 export const StrategicPositioningsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -42,12 +43,12 @@ export const StrategicPositioningsApiAxiosParamCreator = function (configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -55,17 +56,17 @@ export const StrategicPositioningsApiAxiosParamCreator = function (configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -84,12 +85,12 @@ export const StrategicPositioningsApiAxiosParamCreator = function (configuration
             const localVarPath = `/strategy_positions`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -97,11 +98,11 @@ export const StrategicPositioningsApiAxiosParamCreator = function (configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -114,8 +115,8 @@ export const StrategicPositioningsApiAxiosParamCreator = function (configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -130,6 +131,9 @@ export const StrategicPositioningsApiAxiosParamCreator = function (configuration
  */
 export const StrategicPositioningsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = StrategicPositioningsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -140,9 +144,9 @@ export const StrategicPositioningsApiFp = function(configuration?: Configuration
          */
         async strategyPositionsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StrategicpositioningsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.strategyPositionsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['StrategicPositioningsApi.strategyPositionsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['StrategicPositioningsApi.strategyPositionsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -154,9 +158,9 @@ export const StrategicPositioningsApiFp = function(configuration?: Configuration
          */
         async strategyPositionsGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StrategicpositioningsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.strategyPositionsGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['StrategicPositioningsApi.strategyPositionsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['StrategicPositioningsApi.strategyPositionsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -166,6 +170,8 @@ export const StrategicPositioningsApiFp = function(configuration?: Configuration
  */
 export const StrategicPositioningsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = StrategicPositioningsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -175,7 +181,7 @@ export const StrategicPositioningsApiFactory = function (configuration?: Configu
          * @throws {RequiredError}
          */
         strategyPositionsByIdGet(requestParameters: StrategicPositioningsApiStrategyPositionsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<StrategicpositioningsGetResponse> {
-            return localVarFp.strategyPositionsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.strategyPositionsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -185,7 +191,7 @@ export const StrategicPositioningsApiFactory = function (configuration?: Configu
          * @throws {RequiredError}
          */
         strategyPositionsGet(requestParameters: StrategicPositioningsApiStrategyPositionsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<StrategicpositioningsGetResponse> {
-            return localVarFp.strategyPositionsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.strategyPositionsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -244,7 +250,7 @@ export class StrategicPositioningsApi extends BaseAPI implements StrategicPositi
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public strategyPositionsByIdGet(requestParameters: StrategicPositioningsApiStrategyPositionsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public strategyPositionsByIdGet(requestParameters: StrategicPositioningsApiStrategyPositionsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<StrategicpositioningsGetResponse> {
         return StrategicPositioningsApiFp(this.configuration).strategyPositionsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -255,7 +261,7 @@ export class StrategicPositioningsApi extends BaseAPI implements StrategicPositi
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public strategyPositionsGet(requestParameters: StrategicPositioningsApiStrategyPositionsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public strategyPositionsGet(requestParameters: StrategicPositioningsApiStrategyPositionsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<StrategicpositioningsGetResponse> {
         return StrategicPositioningsApiFp(this.configuration).strategyPositionsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

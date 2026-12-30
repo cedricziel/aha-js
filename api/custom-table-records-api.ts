@@ -35,6 +35,7 @@ import type { CustomtablerecordsPutResponse } from '../model';
  * CustomTableRecordsApi - axios parameter creator
  */
 export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Custom tables have a different set of records for each product. This means that if you want to [create one](/api/resources/custom_table_records/create_a_custom_table_record) or [list them](/api/resources/custom_table_records/list_records_in_a_custom_table_for_a_product) you must scope them to a product.  Once you have the ID of a specific custom table record, you can [get](/api/resources/custom_table_records/get_a_specific_custom_table_record), [modify](/api/resources/custom_table_records/update_a_custom_table_record), or [delete](/api/resources/custom_table_records/delete_a_custom_table_record) them on the root custom table records resource.  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -50,12 +51,12 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -63,16 +64,16 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -93,12 +94,12 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -106,17 +107,17 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -140,12 +141,12 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -153,19 +154,19 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(customtablerecordsPutRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(customtablerecordsPutRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -192,12 +193,12 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
                 .replace('{key}', encodeURIComponent(String(key)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -205,11 +206,11 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -222,8 +223,8 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -251,12 +252,12 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
                 .replace('{key}', encodeURIComponent(String(key)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -264,19 +265,19 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(customtablerecordsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(customtablerecordsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -291,6 +292,9 @@ export const CustomTableRecordsApiAxiosParamCreator = function (configuration?: 
  */
 export const CustomTableRecordsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CustomTableRecordsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Custom tables have a different set of records for each product. This means that if you want to [create one](/api/resources/custom_table_records/create_a_custom_table_record) or [list them](/api/resources/custom_table_records/list_records_in_a_custom_table_for_a_product) you must scope them to a product.  Once you have the ID of a specific custom table record, you can [get](/api/resources/custom_table_records/get_a_specific_custom_table_record), [modify](/api/resources/custom_table_records/update_a_custom_table_record), or [delete](/api/resources/custom_table_records/delete_a_custom_table_record) them on the root custom table records resource.  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -301,9 +305,9 @@ export const CustomTableRecordsApiFp = function(configuration?: Configuration) {
          */
         async customObjectRecordsByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customObjectRecordsByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomTableRecordsApi.customObjectRecordsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomTableRecordsApi.customObjectRecordsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Custom tables have a different set of records for each product. This means that if you want to [create one](/api/resources/custom_table_records/create_a_custom_table_record) or [list them](/api/resources/custom_table_records/list_records_in_a_custom_table_for_a_product) you must scope them to a product.  Once you have the ID of a specific custom table record, you can [get](/api/resources/custom_table_records/get_a_specific_custom_table_record), [modify](/api/resources/custom_table_records/update_a_custom_table_record), or [delete](/api/resources/custom_table_records/delete_a_custom_table_record) them on the root custom table records resource.  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -314,9 +318,9 @@ export const CustomTableRecordsApiFp = function(configuration?: Configuration) {
          */
         async customObjectRecordsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomtablerecordsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customObjectRecordsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomTableRecordsApi.customObjectRecordsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomTableRecordsApi.customObjectRecordsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Updates the custom table record identified by the path. Pass `custom_object_links` to replace its custom table record links.  Resources that can be linked to records from a custom table (called custom objects in the API) can be manipulated in a bulk ID-list format. To use custom table record links you must first add a many-to-many custom field definition to the resource. When you pass the IDs of custom table records to link to the feature, the existing list of links will be replaced.  Examples of linking custom objects to resources with a many-to-many `customer` field:  - [Products](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_product) - [Releases](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_release) - [Features](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_feature) - [Ideas](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_idea) - [Initiatives](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_initiative) - [Goals](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_goal) - [Organizations](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_organization)  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -328,9 +332,9 @@ export const CustomTableRecordsApiFp = function(configuration?: Configuration) {
          */
         async customObjectRecordsByIdPut(id: string, customtablerecordsPutRequest: CustomtablerecordsPutRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomtablerecordsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customObjectRecordsByIdPut(id, customtablerecordsPutRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomTableRecordsApi.customObjectRecordsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomTableRecordsApi.customObjectRecordsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Custom tables have a different set of records for each product. This means that if you want to [create one](/api/resources/custom_table_records/create_a_custom_table_record) or [list them](/api/resources/custom_table_records/list_records_in_a_custom_table_for_a_product) you must scope them to a product.  Once you have the ID of a specific custom table record, you can [get](/api/resources/custom_table_records/get_a_specific_custom_table_record), [modify](/api/resources/custom_table_records/update_a_custom_table_record), or [delete](/api/resources/custom_table_records/delete_a_custom_table_record) them on the root custom table records resource.  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -344,9 +348,9 @@ export const CustomTableRecordsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCustomObjectsByKeyRecordsGet(productId: string, key: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomtablerecordsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCustomObjectsByKeyRecordsGet(productId, key, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomTableRecordsApi.productsByProductCustomObjectsByKeyRecordsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomTableRecordsApi.productsByProductCustomObjectsByKeyRecordsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Custom tables have a different set of records for each product. This means that if you want to [create one](/api/resources/custom_table_records/create_a_custom_table_record) or [list them](/api/resources/custom_table_records/list_records_in_a_custom_table_for_a_product) you must scope them to a product.  Once you have the ID of a specific custom table record, you can [get](/api/resources/custom_table_records/get_a_specific_custom_table_record), [modify](/api/resources/custom_table_records/update_a_custom_table_record), or [delete](/api/resources/custom_table_records/delete_a_custom_table_record) them on the root custom table records resource.  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -359,9 +363,9 @@ export const CustomTableRecordsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCustomObjectsByKeyRecordsPost(productId: string, key: string, customtablerecordsPostRequest: CustomtablerecordsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomtablerecordsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCustomObjectsByKeyRecordsPost(productId, key, customtablerecordsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomTableRecordsApi.productsByProductCustomObjectsByKeyRecordsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomTableRecordsApi.productsByProductCustomObjectsByKeyRecordsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -371,6 +375,8 @@ export const CustomTableRecordsApiFp = function(configuration?: Configuration) {
  */
 export const CustomTableRecordsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CustomTableRecordsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Custom tables have a different set of records for each product. This means that if you want to [create one](/api/resources/custom_table_records/create_a_custom_table_record) or [list them](/api/resources/custom_table_records/list_records_in_a_custom_table_for_a_product) you must scope them to a product.  Once you have the ID of a specific custom table record, you can [get](/api/resources/custom_table_records/get_a_specific_custom_table_record), [modify](/api/resources/custom_table_records/update_a_custom_table_record), or [delete](/api/resources/custom_table_records/delete_a_custom_table_record) them on the root custom table records resource.  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -380,7 +386,7 @@ export const CustomTableRecordsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         customObjectRecordsByIdDelete(requestParameters: CustomTableRecordsApiCustomObjectRecordsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.customObjectRecordsByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.customObjectRecordsByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Custom tables have a different set of records for each product. This means that if you want to [create one](/api/resources/custom_table_records/create_a_custom_table_record) or [list them](/api/resources/custom_table_records/list_records_in_a_custom_table_for_a_product) you must scope them to a product.  Once you have the ID of a specific custom table record, you can [get](/api/resources/custom_table_records/get_a_specific_custom_table_record), [modify](/api/resources/custom_table_records/update_a_custom_table_record), or [delete](/api/resources/custom_table_records/delete_a_custom_table_record) them on the root custom table records resource.  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -390,7 +396,7 @@ export const CustomTableRecordsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         customObjectRecordsByIdGet(requestParameters: CustomTableRecordsApiCustomObjectRecordsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomtablerecordsGetResponse> {
-            return localVarFp.customObjectRecordsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.customObjectRecordsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Updates the custom table record identified by the path. Pass `custom_object_links` to replace its custom table record links.  Resources that can be linked to records from a custom table (called custom objects in the API) can be manipulated in a bulk ID-list format. To use custom table record links you must first add a many-to-many custom field definition to the resource. When you pass the IDs of custom table records to link to the feature, the existing list of links will be replaced.  Examples of linking custom objects to resources with a many-to-many `customer` field:  - [Products](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_product) - [Releases](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_release) - [Features](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_feature) - [Ideas](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_idea) - [Initiatives](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_initiative) - [Goals](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_goal) - [Organizations](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_organization)  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -400,7 +406,7 @@ export const CustomTableRecordsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         customObjectRecordsByIdPut(requestParameters: CustomTableRecordsApiCustomObjectRecordsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomtablerecordsPutResponse> {
-            return localVarFp.customObjectRecordsByIdPut(requestParameters.id, requestParameters.customtablerecordsPutRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.customObjectRecordsByIdPut(requestParameters.id, requestParameters.customtablerecordsPutRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Custom tables have a different set of records for each product. This means that if you want to [create one](/api/resources/custom_table_records/create_a_custom_table_record) or [list them](/api/resources/custom_table_records/list_records_in_a_custom_table_for_a_product) you must scope them to a product.  Once you have the ID of a specific custom table record, you can [get](/api/resources/custom_table_records/get_a_specific_custom_table_record), [modify](/api/resources/custom_table_records/update_a_custom_table_record), or [delete](/api/resources/custom_table_records/delete_a_custom_table_record) them on the root custom table records resource.  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -410,7 +416,7 @@ export const CustomTableRecordsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         productsByProductCustomObjectsByKeyRecordsGet(requestParameters: CustomTableRecordsApiProductsByProductCustomObjectsByKeyRecordsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomtablerecordsGetResponse> {
-            return localVarFp.productsByProductCustomObjectsByKeyRecordsGet(requestParameters.productId, requestParameters.key, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCustomObjectsByKeyRecordsGet(requestParameters.productId, requestParameters.key, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Custom tables have a different set of records for each product. This means that if you want to [create one](/api/resources/custom_table_records/create_a_custom_table_record) or [list them](/api/resources/custom_table_records/list_records_in_a_custom_table_for_a_product) you must scope them to a product.  Once you have the ID of a specific custom table record, you can [get](/api/resources/custom_table_records/get_a_specific_custom_table_record), [modify](/api/resources/custom_table_records/update_a_custom_table_record), or [delete](/api/resources/custom_table_records/delete_a_custom_table_record) them on the root custom table records resource.  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -420,7 +426,7 @@ export const CustomTableRecordsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         productsByProductCustomObjectsByKeyRecordsPost(requestParameters: CustomTableRecordsApiProductsByProductCustomObjectsByKeyRecordsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomtablerecordsPostResponse> {
-            return localVarFp.productsByProductCustomObjectsByKeyRecordsPost(requestParameters.productId, requestParameters.key, requestParameters.customtablerecordsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCustomObjectsByKeyRecordsPost(requestParameters.productId, requestParameters.key, requestParameters.customtablerecordsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -555,7 +561,7 @@ export class CustomTableRecordsApi extends BaseAPI implements CustomTableRecords
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customObjectRecordsByIdDelete(requestParameters: CustomTableRecordsApiCustomObjectRecordsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public customObjectRecordsByIdDelete(requestParameters: CustomTableRecordsApiCustomObjectRecordsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return CustomTableRecordsApiFp(this.configuration).customObjectRecordsByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -566,7 +572,7 @@ export class CustomTableRecordsApi extends BaseAPI implements CustomTableRecords
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customObjectRecordsByIdGet(requestParameters: CustomTableRecordsApiCustomObjectRecordsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public customObjectRecordsByIdGet(requestParameters: CustomTableRecordsApiCustomObjectRecordsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomtablerecordsGetResponse> {
         return CustomTableRecordsApiFp(this.configuration).customObjectRecordsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -577,7 +583,7 @@ export class CustomTableRecordsApi extends BaseAPI implements CustomTableRecords
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customObjectRecordsByIdPut(requestParameters: CustomTableRecordsApiCustomObjectRecordsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public customObjectRecordsByIdPut(requestParameters: CustomTableRecordsApiCustomObjectRecordsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomtablerecordsPutResponse> {
         return CustomTableRecordsApiFp(this.configuration).customObjectRecordsByIdPut(requestParameters.id, requestParameters.customtablerecordsPutRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -588,7 +594,7 @@ export class CustomTableRecordsApi extends BaseAPI implements CustomTableRecords
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCustomObjectsByKeyRecordsGet(requestParameters: CustomTableRecordsApiProductsByProductCustomObjectsByKeyRecordsGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCustomObjectsByKeyRecordsGet(requestParameters: CustomTableRecordsApiProductsByProductCustomObjectsByKeyRecordsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomtablerecordsGetResponse> {
         return CustomTableRecordsApiFp(this.configuration).productsByProductCustomObjectsByKeyRecordsGet(requestParameters.productId, requestParameters.key, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -599,7 +605,7 @@ export class CustomTableRecordsApi extends BaseAPI implements CustomTableRecords
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCustomObjectsByKeyRecordsPost(requestParameters: CustomTableRecordsApiProductsByProductCustomObjectsByKeyRecordsPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCustomObjectsByKeyRecordsPost(requestParameters: CustomTableRecordsApiProductsByProductCustomObjectsByKeyRecordsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomtablerecordsPostResponse> {
         return CustomTableRecordsApiFp(this.configuration).productsByProductCustomObjectsByKeyRecordsPost(requestParameters.productId, requestParameters.key, requestParameters.customtablerecordsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

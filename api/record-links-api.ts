@@ -29,6 +29,7 @@ import type { RecordlinksPostRequest } from '../model';
  * RecordLinksApi - axios parameter creator
  */
 export const RecordLinksApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -51,12 +52,12 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -64,18 +65,18 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(recordlinksPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(recordlinksPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -97,12 +98,12 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -110,11 +111,11 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (parentAndChildLinks !== undefined) {
                 localVarQueryParameter['parent_and_child_links'] = parentAndChildLinks;
@@ -123,8 +124,8 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -145,12 +146,12 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -158,16 +159,16 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -188,12 +189,12 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -201,17 +202,17 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -226,6 +227,9 @@ export const RecordLinksApiAxiosParamCreator = function (configuration?: Configu
  */
 export const RecordLinksApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = RecordLinksApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -238,9 +242,9 @@ export const RecordLinksApiFp = function(configuration?: Configuration) {
          */
         async byRecordTypeByIdRecordLinksPost(recordType: string, id: string, recordlinksPostRequest: RecordlinksPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.byRecordTypeByIdRecordLinksPost(recordType, id, recordlinksPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RecordLinksApi.byRecordTypeByIdRecordLinksPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['RecordLinksApi.byRecordTypeByIdRecordLinksPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -252,9 +256,9 @@ export const RecordLinksApiFp = function(configuration?: Configuration) {
          */
         async featuresByIdRecordLinksGet(id: string, parentAndChildLinks?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RecordlinksGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByIdRecordLinksGet(id, parentAndChildLinks, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RecordLinksApi.featuresByIdRecordLinksGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['RecordLinksApi.featuresByIdRecordLinksGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -265,9 +269,9 @@ export const RecordLinksApiFp = function(configuration?: Configuration) {
          */
         async recordLinksByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.recordLinksByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RecordLinksApi.recordLinksByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['RecordLinksApi.recordLinksByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -278,9 +282,9 @@ export const RecordLinksApiFp = function(configuration?: Configuration) {
          */
         async recordLinksByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RecordlinksGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.recordLinksByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RecordLinksApi.recordLinksByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['RecordLinksApi.recordLinksByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -290,6 +294,8 @@ export const RecordLinksApiFp = function(configuration?: Configuration) {
  */
 export const RecordLinksApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = RecordLinksApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -299,7 +305,7 @@ export const RecordLinksApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         byRecordTypeByIdRecordLinksPost(requestParameters: RecordLinksApiByRecordTypeByIdRecordLinksPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.byRecordTypeByIdRecordLinksPost(requestParameters.recordType, requestParameters.id, requestParameters.recordlinksPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.byRecordTypeByIdRecordLinksPost(requestParameters.recordType, requestParameters.id, requestParameters.recordlinksPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -309,7 +315,7 @@ export const RecordLinksApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         featuresByIdRecordLinksGet(requestParameters: RecordLinksApiFeaturesByIdRecordLinksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<RecordlinksGetResponse> {
-            return localVarFp.featuresByIdRecordLinksGet(requestParameters.id, requestParameters.parentAndChildLinks, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByIdRecordLinksGet(requestParameters.id, requestParameters.parentAndChildLinks, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -319,7 +325,7 @@ export const RecordLinksApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         recordLinksByIdDelete(requestParameters: RecordLinksApiRecordLinksByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.recordLinksByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.recordLinksByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -329,7 +335,7 @@ export const RecordLinksApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         recordLinksByIdGet(requestParameters: RecordLinksApiRecordLinksByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<RecordlinksGetResponse> {
-            return localVarFp.recordLinksByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.recordLinksByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -436,7 +442,7 @@ export class RecordLinksApi extends BaseAPI implements RecordLinksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public byRecordTypeByIdRecordLinksPost(requestParameters: RecordLinksApiByRecordTypeByIdRecordLinksPostRequest, options?: RawAxiosRequestConfig) {
+    public byRecordTypeByIdRecordLinksPost(requestParameters: RecordLinksApiByRecordTypeByIdRecordLinksPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return RecordLinksApiFp(this.configuration).byRecordTypeByIdRecordLinksPost(requestParameters.recordType, requestParameters.id, requestParameters.recordlinksPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -447,7 +453,7 @@ export class RecordLinksApi extends BaseAPI implements RecordLinksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByIdRecordLinksGet(requestParameters: RecordLinksApiFeaturesByIdRecordLinksGetRequest, options?: RawAxiosRequestConfig) {
+    public featuresByIdRecordLinksGet(requestParameters: RecordLinksApiFeaturesByIdRecordLinksGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<RecordlinksGetResponse> {
         return RecordLinksApiFp(this.configuration).featuresByIdRecordLinksGet(requestParameters.id, requestParameters.parentAndChildLinks, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -458,7 +464,7 @@ export class RecordLinksApi extends BaseAPI implements RecordLinksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public recordLinksByIdDelete(requestParameters: RecordLinksApiRecordLinksByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public recordLinksByIdDelete(requestParameters: RecordLinksApiRecordLinksByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return RecordLinksApiFp(this.configuration).recordLinksByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -469,7 +475,7 @@ export class RecordLinksApi extends BaseAPI implements RecordLinksApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public recordLinksByIdGet(requestParameters: RecordLinksApiRecordLinksByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public recordLinksByIdGet(requestParameters: RecordLinksApiRecordLinksByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<RecordlinksGetResponse> {
         return RecordLinksApiFp(this.configuration).recordLinksByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 }

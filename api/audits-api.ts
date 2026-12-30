@@ -27,6 +27,7 @@ import type { AuditsGetResponse } from '../model';
  * AuditsApi - axios parameter creator
  */
 export const AuditsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Audit records describe historical changes to records in Aha! and are created automatically when a record is created, updated, or deleted. Audits are immutable and cannot be modified or deleted.  Audits are stored not only for first-class objects such as Features or Release, but also for secondary objects attached to those records such as custom field values, equation field values, descriptions, and record links.  Audit records are only available for the last 12 calendar months. After that, they must be accessed using the [Historical Audits](/api/resources/historical_audits/create_an_audit_search/) endpoint.  The performance of the Audits API can be improved by judicious use of the `created_since` and `created_before` parameters. Since this is high-volume timeseries data, these parameters should be used when attempting to scan through record activity, and the `after_id` parameter should be used in lieu of pagination.
@@ -45,12 +46,12 @@ export const AuditsApiAxiosParamCreator = function (configuration?: Configuratio
             const localVarPath = `/audits`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -58,11 +59,11 @@ export const AuditsApiAxiosParamCreator = function (configuration?: Configuratio
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -95,8 +96,8 @@ export const AuditsApiAxiosParamCreator = function (configuration?: Configuratio
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -111,6 +112,9 @@ export const AuditsApiAxiosParamCreator = function (configuration?: Configuratio
  */
 export const AuditsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AuditsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Audit records describe historical changes to records in Aha! and are created automatically when a record is created, updated, or deleted. Audits are immutable and cannot be modified or deleted.  Audits are stored not only for first-class objects such as Features or Release, but also for secondary objects attached to those records such as custom field values, equation field values, descriptions, and record links.  Audit records are only available for the last 12 calendar months. After that, they must be accessed using the [Historical Audits](/api/resources/historical_audits/create_an_audit_search/) endpoint.  The performance of the Audits API can be improved by judicious use of the `created_since` and `created_before` parameters. Since this is high-volume timeseries data, these parameters should be used when attempting to scan through record activity, and the `after_id` parameter should be used in lieu of pagination.
@@ -127,9 +131,9 @@ export const AuditsApiFp = function(configuration?: Configuration) {
          */
         async auditsGet(page?: string, perPage?: string, auditableId?: string, auditableType?: string, fields?: string, associatedId?: string, associatedType?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuditsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.auditsGet(page, perPage, auditableId, auditableType, fields, associatedId, associatedType, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AuditsApi.auditsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AuditsApi.auditsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -139,6 +143,8 @@ export const AuditsApiFp = function(configuration?: Configuration) {
  */
 export const AuditsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = AuditsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Audit records describe historical changes to records in Aha! and are created automatically when a record is created, updated, or deleted. Audits are immutable and cannot be modified or deleted.  Audits are stored not only for first-class objects such as Features or Release, but also for secondary objects attached to those records such as custom field values, equation field values, descriptions, and record links.  Audit records are only available for the last 12 calendar months. After that, they must be accessed using the [Historical Audits](/api/resources/historical_audits/create_an_audit_search/) endpoint.  The performance of the Audits API can be improved by judicious use of the `created_since` and `created_before` parameters. Since this is high-volume timeseries data, these parameters should be used when attempting to scan through record activity, and the `after_id` parameter should be used in lieu of pagination.
@@ -148,7 +154,7 @@ export const AuditsApiFactory = function (configuration?: Configuration, basePat
          * @throws {RequiredError}
          */
         auditsGet(requestParameters: AuditsApiAuditsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AuditsGetResponse> {
-            return localVarFp.auditsGet(requestParameters.page, requestParameters.perPage, requestParameters.auditableId, requestParameters.auditableType, requestParameters.fields, requestParameters.associatedId, requestParameters.associatedType, options).then((request) => request(axios, basePath));
+            return localVarFp.auditsGet(requestParameters.page, requestParameters.perPage, requestParameters.auditableId, requestParameters.auditableType, requestParameters.fields, requestParameters.associatedId, requestParameters.associatedType, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -198,7 +204,7 @@ export class AuditsApi extends BaseAPI implements AuditsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public auditsGet(requestParameters: AuditsApiAuditsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public auditsGet(requestParameters: AuditsApiAuditsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AuditsGetResponse> {
         return AuditsApiFp(this.configuration).auditsGet(requestParameters.page, requestParameters.perPage, requestParameters.auditableId, requestParameters.auditableType, requestParameters.fields, requestParameters.associatedId, requestParameters.associatedType, options).then((request) => request(this.axios, this.basePath));
     }
 }

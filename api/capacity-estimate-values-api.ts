@@ -35,6 +35,7 @@ import type { CapacityestimatevaluesPutResponse } from '../model';
  * CapacityEstimateValuesApi - axios parameter creator
  */
 export const CapacityEstimateValuesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -52,12 +53,12 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -65,11 +66,11 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -82,8 +83,8 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -107,12 +108,12 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -120,19 +121,19 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(capacityestimatevaluesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(capacityestimatevaluesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -156,12 +157,12 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -169,19 +170,19 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(capacityestimatevaluesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(capacityestimatevaluesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -205,12 +206,12 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -218,19 +219,19 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(capacityestimatevaluesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(capacityestimatevaluesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -245,6 +246,9 @@ export const CapacityEstimateValuesApiAxiosParamCreator = function (configuratio
  */
 export const CapacityEstimateValuesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CapacityEstimateValuesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -257,9 +261,9 @@ export const CapacityEstimateValuesApiFp = function(configuration?: Configuratio
          */
         async capacityInvestmentsByIdEstimateValuesGet(id: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityestimatevaluesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.capacityInvestmentsByIdEstimateValuesGet(id, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityEstimateValuesApi.capacityInvestmentsByIdEstimateValuesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityEstimateValuesApi.capacityInvestmentsByIdEstimateValuesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Estimate value objects should include the following keys: `team_id`, `period_start`, and `total`. This endpoint uses an \"upsert\" flow, updating existing records, or creating new ones if they do not exist. Returns all updated and destroyed estimate values, including computed sums and ignored values.
@@ -271,9 +275,9 @@ export const CapacityEstimateValuesApiFp = function(configuration?: Configuratio
          */
         async capacityInvestmentsByIdEstimateValuesPost(id: string, capacityestimatevaluesPostRequest: CapacityestimatevaluesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityestimatevaluesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.capacityInvestmentsByIdEstimateValuesPost(id, capacityestimatevaluesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityEstimateValuesApi.capacityInvestmentsByIdEstimateValuesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityEstimateValuesApi.capacityInvestmentsByIdEstimateValuesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Returns all updated and destroyed estimate values, including computed sums and ignored values.
@@ -285,9 +289,9 @@ export const CapacityEstimateValuesApiFp = function(configuration?: Configuratio
          */
         async estimateValuesByIdDelete(id: string, capacityestimatevaluesPostRequest: CapacityestimatevaluesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityestimatevaluesDeleteResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.estimateValuesByIdDelete(id, capacityestimatevaluesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityEstimateValuesApi.estimateValuesByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityEstimateValuesApi.estimateValuesByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Returns all updated estimate values, including computed sums and ignored values.
@@ -299,9 +303,9 @@ export const CapacityEstimateValuesApiFp = function(configuration?: Configuratio
          */
         async estimateValuesByIdPut(id: string, capacityestimatevaluesPostRequest: CapacityestimatevaluesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityestimatevaluesPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.estimateValuesByIdPut(id, capacityestimatevaluesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityEstimateValuesApi.estimateValuesByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityEstimateValuesApi.estimateValuesByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -311,6 +315,8 @@ export const CapacityEstimateValuesApiFp = function(configuration?: Configuratio
  */
 export const CapacityEstimateValuesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CapacityEstimateValuesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -320,7 +326,7 @@ export const CapacityEstimateValuesApiFactory = function (configuration?: Config
          * @throws {RequiredError}
          */
         capacityInvestmentsByIdEstimateValuesGet(requestParameters: CapacityEstimateValuesApiCapacityInvestmentsByIdEstimateValuesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityestimatevaluesGetResponse> {
-            return localVarFp.capacityInvestmentsByIdEstimateValuesGet(requestParameters.id, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.capacityInvestmentsByIdEstimateValuesGet(requestParameters.id, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Estimate value objects should include the following keys: `team_id`, `period_start`, and `total`. This endpoint uses an \"upsert\" flow, updating existing records, or creating new ones if they do not exist. Returns all updated and destroyed estimate values, including computed sums and ignored values.
@@ -330,7 +336,7 @@ export const CapacityEstimateValuesApiFactory = function (configuration?: Config
          * @throws {RequiredError}
          */
         capacityInvestmentsByIdEstimateValuesPost(requestParameters: CapacityEstimateValuesApiCapacityInvestmentsByIdEstimateValuesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityestimatevaluesPostResponse> {
-            return localVarFp.capacityInvestmentsByIdEstimateValuesPost(requestParameters.id, requestParameters.capacityestimatevaluesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.capacityInvestmentsByIdEstimateValuesPost(requestParameters.id, requestParameters.capacityestimatevaluesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Returns all updated and destroyed estimate values, including computed sums and ignored values.
@@ -340,7 +346,7 @@ export const CapacityEstimateValuesApiFactory = function (configuration?: Config
          * @throws {RequiredError}
          */
         estimateValuesByIdDelete(requestParameters: CapacityEstimateValuesApiEstimateValuesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityestimatevaluesDeleteResponse> {
-            return localVarFp.estimateValuesByIdDelete(requestParameters.id, requestParameters.capacityestimatevaluesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.estimateValuesByIdDelete(requestParameters.id, requestParameters.capacityestimatevaluesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Returns all updated estimate values, including computed sums and ignored values.
@@ -350,7 +356,7 @@ export const CapacityEstimateValuesApiFactory = function (configuration?: Config
          * @throws {RequiredError}
          */
         estimateValuesByIdPut(requestParameters: CapacityEstimateValuesApiEstimateValuesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityestimatevaluesPutResponse> {
-            return localVarFp.estimateValuesByIdPut(requestParameters.id, requestParameters.capacityestimatevaluesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.estimateValuesByIdPut(requestParameters.id, requestParameters.capacityestimatevaluesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -458,7 +464,7 @@ export class CapacityEstimateValuesApi extends BaseAPI implements CapacityEstima
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public capacityInvestmentsByIdEstimateValuesGet(requestParameters: CapacityEstimateValuesApiCapacityInvestmentsByIdEstimateValuesGetRequest, options?: RawAxiosRequestConfig) {
+    public capacityInvestmentsByIdEstimateValuesGet(requestParameters: CapacityEstimateValuesApiCapacityInvestmentsByIdEstimateValuesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityestimatevaluesGetResponse> {
         return CapacityEstimateValuesApiFp(this.configuration).capacityInvestmentsByIdEstimateValuesGet(requestParameters.id, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -469,7 +475,7 @@ export class CapacityEstimateValuesApi extends BaseAPI implements CapacityEstima
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public capacityInvestmentsByIdEstimateValuesPost(requestParameters: CapacityEstimateValuesApiCapacityInvestmentsByIdEstimateValuesPostRequest, options?: RawAxiosRequestConfig) {
+    public capacityInvestmentsByIdEstimateValuesPost(requestParameters: CapacityEstimateValuesApiCapacityInvestmentsByIdEstimateValuesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityestimatevaluesPostResponse> {
         return CapacityEstimateValuesApiFp(this.configuration).capacityInvestmentsByIdEstimateValuesPost(requestParameters.id, requestParameters.capacityestimatevaluesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -480,7 +486,7 @@ export class CapacityEstimateValuesApi extends BaseAPI implements CapacityEstima
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public estimateValuesByIdDelete(requestParameters: CapacityEstimateValuesApiEstimateValuesByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public estimateValuesByIdDelete(requestParameters: CapacityEstimateValuesApiEstimateValuesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityestimatevaluesDeleteResponse> {
         return CapacityEstimateValuesApiFp(this.configuration).estimateValuesByIdDelete(requestParameters.id, requestParameters.capacityestimatevaluesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -491,7 +497,7 @@ export class CapacityEstimateValuesApi extends BaseAPI implements CapacityEstima
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public estimateValuesByIdPut(requestParameters: CapacityEstimateValuesApiEstimateValuesByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public estimateValuesByIdPut(requestParameters: CapacityEstimateValuesApiEstimateValuesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityestimatevaluesPutResponse> {
         return CapacityEstimateValuesApiFp(this.configuration).estimateValuesByIdPut(requestParameters.id, requestParameters.capacityestimatevaluesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

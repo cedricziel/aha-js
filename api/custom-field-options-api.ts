@@ -35,6 +35,7 @@ import type { CustomfieldoptionsPutResponse } from '../model';
  * CustomFieldOptionsApi - axios parameter creator
  */
 export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -57,12 +58,12 @@ export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: 
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -70,19 +71,19 @@ export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(customfieldoptionsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(customfieldoptionsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -110,12 +111,12 @@ export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: 
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -123,19 +124,19 @@ export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(customfieldoptionsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(customfieldoptionsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -156,12 +157,12 @@ export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: 
                 .replace('{custom_field_definition_id}', encodeURIComponent(String(customFieldDefinitionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -169,17 +170,17 @@ export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -203,12 +204,12 @@ export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: 
                 .replace('{custom_field_definition_id}', encodeURIComponent(String(customFieldDefinitionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -216,19 +217,19 @@ export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(customfieldoptionsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(customfieldoptionsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -243,6 +244,9 @@ export const CustomFieldOptionsApiAxiosParamCreator = function (configuration?: 
  */
 export const CustomFieldOptionsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CustomFieldOptionsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -255,9 +259,9 @@ export const CustomFieldOptionsApiFp = function(configuration?: Configuration) {
          */
         async customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete(customFieldDefinitionId: string, id: string, customfieldoptionsPostRequest: CustomfieldoptionsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomfieldoptionsDeleteResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete(customFieldDefinitionId, id, customfieldoptionsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomFieldOptionsApi.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomFieldOptionsApi.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -270,9 +274,9 @@ export const CustomFieldOptionsApiFp = function(configuration?: Configuration) {
          */
         async customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut(customFieldDefinitionId: string, id: string, customfieldoptionsPostRequest: CustomfieldoptionsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomfieldoptionsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut(customFieldDefinitionId, id, customfieldoptionsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomFieldOptionsApi.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomFieldOptionsApi.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -283,9 +287,9 @@ export const CustomFieldOptionsApiFp = function(configuration?: Configuration) {
          */
         async customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet(customFieldDefinitionId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomfieldoptionsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet(customFieldDefinitionId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomFieldOptionsApi.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomFieldOptionsApi.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -297,9 +301,9 @@ export const CustomFieldOptionsApiFp = function(configuration?: Configuration) {
          */
         async customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost(customFieldDefinitionId: string, customfieldoptionsPostRequest: CustomfieldoptionsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomfieldoptionsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost(customFieldDefinitionId, customfieldoptionsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomFieldOptionsApi.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomFieldOptionsApi.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -309,6 +313,8 @@ export const CustomFieldOptionsApiFp = function(configuration?: Configuration) {
  */
 export const CustomFieldOptionsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CustomFieldOptionsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -318,7 +324,7 @@ export const CustomFieldOptionsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldoptionsDeleteResponse> {
-            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete(requestParameters.customFieldDefinitionId, requestParameters.id, requestParameters.customfieldoptionsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete(requestParameters.customFieldDefinitionId, requestParameters.id, requestParameters.customfieldoptionsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -328,7 +334,7 @@ export const CustomFieldOptionsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldoptionsPutResponse> {
-            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut(requestParameters.customFieldDefinitionId, requestParameters.id, requestParameters.customfieldoptionsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut(requestParameters.customFieldDefinitionId, requestParameters.id, requestParameters.customfieldoptionsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -338,7 +344,7 @@ export const CustomFieldOptionsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldoptionsGetResponse> {
-            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet(requestParameters.customFieldDefinitionId, options).then((request) => request(axios, basePath));
+            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet(requestParameters.customFieldDefinitionId, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -348,7 +354,7 @@ export const CustomFieldOptionsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldoptionsPostResponse> {
-            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost(requestParameters.customFieldDefinitionId, requestParameters.customfieldoptionsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost(requestParameters.customFieldDefinitionId, requestParameters.customfieldoptionsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -462,7 +468,7 @@ export class CustomFieldOptionsApi extends BaseAPI implements CustomFieldOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldoptionsDeleteResponse> {
         return CustomFieldOptionsApiFp(this.configuration).customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdDelete(requestParameters.customFieldDefinitionId, requestParameters.id, requestParameters.customfieldoptionsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -473,7 +479,7 @@ export class CustomFieldOptionsApi extends BaseAPI implements CustomFieldOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldoptionsPutResponse> {
         return CustomFieldOptionsApiFp(this.configuration).customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsByIdPut(requestParameters.customFieldDefinitionId, requestParameters.id, requestParameters.customfieldoptionsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -484,7 +490,7 @@ export class CustomFieldOptionsApi extends BaseAPI implements CustomFieldOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGetRequest, options?: RawAxiosRequestConfig) {
+    public customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldoptionsGetResponse> {
         return CustomFieldOptionsApiFp(this.configuration).customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsGet(requestParameters.customFieldDefinitionId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -495,7 +501,7 @@ export class CustomFieldOptionsApi extends BaseAPI implements CustomFieldOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPostRequest, options?: RawAxiosRequestConfig) {
+    public customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost(requestParameters: CustomFieldOptionsApiCustomFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomfieldoptionsPostResponse> {
         return CustomFieldOptionsApiFp(this.configuration).customFieldDefinitionsByCustomFieldDefinitionCustomFieldOptionsPost(requestParameters.customFieldDefinitionId, requestParameters.customfieldoptionsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

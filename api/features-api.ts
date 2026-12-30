@@ -35,6 +35,7 @@ import type { FeaturesPutResponse } from '../model';
  * FeaturesApi - axios parameter creator
  */
 export const FeaturesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -52,12 +53,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{epic_id}', encodeURIComponent(String(epicId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -65,11 +66,11 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -82,8 +83,8 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -104,12 +105,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -117,17 +118,17 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -148,12 +149,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -161,16 +162,16 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -192,12 +193,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -205,11 +206,11 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (fields !== undefined) {
                 localVarQueryParameter['fields'] = fields;
@@ -218,8 +219,8 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -243,12 +244,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -256,19 +257,19 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(featuresPutRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(featuresPutRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -290,12 +291,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
             const localVarPath = `/features`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -303,11 +304,11 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -332,8 +333,8 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -356,12 +357,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{goal_id}', encodeURIComponent(String(goalId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -369,11 +370,11 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -386,8 +387,8 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -410,12 +411,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{initiative_id}', encodeURIComponent(String(initiativeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -423,11 +424,11 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -440,8 +441,8 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -464,12 +465,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -477,11 +478,11 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -494,8 +495,8 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -518,12 +519,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{release_id}', encodeURIComponent(String(releaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -531,11 +532,11 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -548,8 +549,8 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -573,12 +574,12 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{release_id}', encodeURIComponent(String(releaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -586,19 +587,19 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(featuresPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(featuresPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -613,6 +614,9 @@ export const FeaturesApiAxiosParamCreator = function (configuration?: Configurat
  */
 export const FeaturesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = FeaturesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -625,9 +629,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async epicsByEpicFeaturesGet(epicId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByEpicFeaturesGet(epicId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.epicsByEpicFeaturesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.epicsByEpicFeaturesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Converts an existing feature into an epic, maintaining all relationships and data
@@ -638,9 +642,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async featuresByIdConvertToEpicPost(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByIdConvertToEpicPost(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.featuresByIdConvertToEpicPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.featuresByIdConvertToEpicPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -651,9 +655,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async featuresByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.featuresByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.featuresByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -665,9 +669,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async featuresByIdGet(id: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByIdGet(id, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.featuresByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.featuresByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Updates the feature identified by the path. Pass `custom_object_links` to replace its custom table record links.  Resources that can be linked to records from a custom table (called custom objects in the API) can be manipulated in a bulk ID-list format. To use custom table record links you must first add a many-to-many custom field definition to the resource. When you pass the IDs of custom table records to link to the feature, the existing list of links will be replaced.  Examples of linking custom objects to resources with a many-to-many `customer` field:  - [Products](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_product) - [Releases](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_release) - [Features](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_feature) - [Ideas](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_idea) - [Initiatives](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_initiative) - [Goals](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_goal) - [Organizations](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_organization)  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -679,9 +683,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async featuresByIdPut(id: string, featuresPutRequest: FeaturesPutRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByIdPut(id, featuresPutRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.featuresByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.featuresByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Retrieves a paginated list of all features across the account with optional filtering and field selection
@@ -696,9 +700,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async featuresGet(page?: string, perPage?: string, customFields?: string, fields?: string, workflowStatus?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresGet(page, perPage, customFields, fields, workflowStatus, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.featuresGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.featuresGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -711,9 +715,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async goalsByGoalFeaturesGet(goalId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.goalsByGoalFeaturesGet(goalId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.goalsByGoalFeaturesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.goalsByGoalFeaturesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -726,9 +730,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async initiativesByInitiativeFeaturesGet(initiativeId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesByInitiativeFeaturesGet(initiativeId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.initiativesByInitiativeFeaturesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.initiativesByInitiativeFeaturesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -741,9 +745,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async productsByProductFeaturesGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductFeaturesGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.productsByProductFeaturesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.productsByProductFeaturesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -756,9 +760,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async releasesByReleaseFeaturesGet(releaseId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesByReleaseFeaturesGet(releaseId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.releasesByReleaseFeaturesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.releasesByReleaseFeaturesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Creates a new feature in a release with full details including assignee and description
@@ -770,9 +774,9 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
          */
         async releasesByReleaseFeaturesPost(releaseId: string, featuresPostRequest: FeaturesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesByReleaseFeaturesPost(releaseId, featuresPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FeaturesApi.releasesByReleaseFeaturesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['FeaturesApi.releasesByReleaseFeaturesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -782,6 +786,8 @@ export const FeaturesApiFp = function(configuration?: Configuration) {
  */
 export const FeaturesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = FeaturesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -791,7 +797,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         epicsByEpicFeaturesGet(requestParameters: FeaturesApiEpicsByEpicFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
-            return localVarFp.epicsByEpicFeaturesGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByEpicFeaturesGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Converts an existing feature into an epic, maintaining all relationships and data
@@ -801,7 +807,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         featuresByIdConvertToEpicPost(requestParameters: FeaturesApiFeaturesByIdConvertToEpicPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesPostResponse> {
-            return localVarFp.featuresByIdConvertToEpicPost(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByIdConvertToEpicPost(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -811,7 +817,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         featuresByIdDelete(requestParameters: FeaturesApiFeaturesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.featuresByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -821,7 +827,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         featuresByIdGet(requestParameters: FeaturesApiFeaturesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
-            return localVarFp.featuresByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Updates the feature identified by the path. Pass `custom_object_links` to replace its custom table record links.  Resources that can be linked to records from a custom table (called custom objects in the API) can be manipulated in a bulk ID-list format. To use custom table record links you must first add a many-to-many custom field definition to the resource. When you pass the IDs of custom table records to link to the feature, the existing list of links will be replaced.  Examples of linking custom objects to resources with a many-to-many `customer` field:  - [Products](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_product) - [Releases](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_release) - [Features](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_feature) - [Ideas](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_idea) - [Initiatives](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_initiative) - [Goals](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_goal) - [Organizations](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_organization)  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -831,7 +837,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         featuresByIdPut(requestParameters: FeaturesApiFeaturesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesPutResponse> {
-            return localVarFp.featuresByIdPut(requestParameters.id, requestParameters.featuresPutRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByIdPut(requestParameters.id, requestParameters.featuresPutRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Retrieves a paginated list of all features across the account with optional filtering and field selection
@@ -841,7 +847,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         featuresGet(requestParameters: FeaturesApiFeaturesGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
-            return localVarFp.featuresGet(requestParameters.page, requestParameters.perPage, requestParameters.customFields, requestParameters.fields, requestParameters.workflowStatus, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresGet(requestParameters.page, requestParameters.perPage, requestParameters.customFields, requestParameters.fields, requestParameters.workflowStatus, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -851,7 +857,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         goalsByGoalFeaturesGet(requestParameters: FeaturesApiGoalsByGoalFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
-            return localVarFp.goalsByGoalFeaturesGet(requestParameters.goalId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.goalsByGoalFeaturesGet(requestParameters.goalId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -861,7 +867,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         initiativesByInitiativeFeaturesGet(requestParameters: FeaturesApiInitiativesByInitiativeFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
-            return localVarFp.initiativesByInitiativeFeaturesGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesByInitiativeFeaturesGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -871,7 +877,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         productsByProductFeaturesGet(requestParameters: FeaturesApiProductsByProductFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
-            return localVarFp.productsByProductFeaturesGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductFeaturesGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Features belong to releases. This means that if you want to [create one](/api/resources/features/create_a_feature) then you must scope it to a release.  You can return a result set which is unfiltered, or filter by [release](/api/resources/features/list_features_in_a_release) , [product](/api/resources/features/list_features_in_a_product) , or [epic](/api/resources/features/list_features_in_an_epic). All these means of listing features can be further filtered by specific criteria like name, modification date, tag, or assignee.  Once you have the id of a specific feature, you can [inspect](/api/resources/features/get_a_specific_feature), [modify](/api/resources/features/update_a_feature), or [delete](/api/resources/features/delete_a_feature) them on the root features resource.
@@ -881,7 +887,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         releasesByReleaseFeaturesGet(requestParameters: FeaturesApiReleasesByReleaseFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
-            return localVarFp.releasesByReleaseFeaturesGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesByReleaseFeaturesGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Creates a new feature in a release with full details including assignee and description
@@ -891,7 +897,7 @@ export const FeaturesApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         releasesByReleaseFeaturesPost(requestParameters: FeaturesApiReleasesByReleaseFeaturesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesPostResponse> {
-            return localVarFp.releasesByReleaseFeaturesPost(requestParameters.releaseId, requestParameters.featuresPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesByReleaseFeaturesPost(requestParameters.releaseId, requestParameters.featuresPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -1153,7 +1159,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByEpicFeaturesGet(requestParameters: FeaturesApiEpicsByEpicFeaturesGetRequest, options?: RawAxiosRequestConfig) {
+    public epicsByEpicFeaturesGet(requestParameters: FeaturesApiEpicsByEpicFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
         return FeaturesApiFp(this.configuration).epicsByEpicFeaturesGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1164,7 +1170,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByIdConvertToEpicPost(requestParameters: FeaturesApiFeaturesByIdConvertToEpicPostRequest, options?: RawAxiosRequestConfig) {
+    public featuresByIdConvertToEpicPost(requestParameters: FeaturesApiFeaturesByIdConvertToEpicPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesPostResponse> {
         return FeaturesApiFp(this.configuration).featuresByIdConvertToEpicPost(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1175,7 +1181,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByIdDelete(requestParameters: FeaturesApiFeaturesByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public featuresByIdDelete(requestParameters: FeaturesApiFeaturesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return FeaturesApiFp(this.configuration).featuresByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1186,7 +1192,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByIdGet(requestParameters: FeaturesApiFeaturesByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public featuresByIdGet(requestParameters: FeaturesApiFeaturesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
         return FeaturesApiFp(this.configuration).featuresByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1197,7 +1203,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByIdPut(requestParameters: FeaturesApiFeaturesByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public featuresByIdPut(requestParameters: FeaturesApiFeaturesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesPutResponse> {
         return FeaturesApiFp(this.configuration).featuresByIdPut(requestParameters.id, requestParameters.featuresPutRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1208,7 +1214,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresGet(requestParameters: FeaturesApiFeaturesGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public featuresGet(requestParameters: FeaturesApiFeaturesGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
         return FeaturesApiFp(this.configuration).featuresGet(requestParameters.page, requestParameters.perPage, requestParameters.customFields, requestParameters.fields, requestParameters.workflowStatus, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1219,7 +1225,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public goalsByGoalFeaturesGet(requestParameters: FeaturesApiGoalsByGoalFeaturesGetRequest, options?: RawAxiosRequestConfig) {
+    public goalsByGoalFeaturesGet(requestParameters: FeaturesApiGoalsByGoalFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
         return FeaturesApiFp(this.configuration).goalsByGoalFeaturesGet(requestParameters.goalId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1230,7 +1236,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesByInitiativeFeaturesGet(requestParameters: FeaturesApiInitiativesByInitiativeFeaturesGetRequest, options?: RawAxiosRequestConfig) {
+    public initiativesByInitiativeFeaturesGet(requestParameters: FeaturesApiInitiativesByInitiativeFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
         return FeaturesApiFp(this.configuration).initiativesByInitiativeFeaturesGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1241,7 +1247,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductFeaturesGet(requestParameters: FeaturesApiProductsByProductFeaturesGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductFeaturesGet(requestParameters: FeaturesApiProductsByProductFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
         return FeaturesApiFp(this.configuration).productsByProductFeaturesGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1252,7 +1258,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesByReleaseFeaturesGet(requestParameters: FeaturesApiReleasesByReleaseFeaturesGetRequest, options?: RawAxiosRequestConfig) {
+    public releasesByReleaseFeaturesGet(requestParameters: FeaturesApiReleasesByReleaseFeaturesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesGetResponse> {
         return FeaturesApiFp(this.configuration).releasesByReleaseFeaturesGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1263,7 +1269,7 @@ export class FeaturesApi extends BaseAPI implements FeaturesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesByReleaseFeaturesPost(requestParameters: FeaturesApiReleasesByReleaseFeaturesPostRequest, options?: RawAxiosRequestConfig) {
+    public releasesByReleaseFeaturesPost(requestParameters: FeaturesApiReleasesByReleaseFeaturesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturesPostResponse> {
         return FeaturesApiFp(this.configuration).releasesByReleaseFeaturesPost(requestParameters.releaseId, requestParameters.featuresPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

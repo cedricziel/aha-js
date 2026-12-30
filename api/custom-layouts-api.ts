@@ -27,6 +27,7 @@ import type { CustomLayoutsGetResponse } from '../model';
  * CustomLayoutsApi - axios parameter creator
  */
 export const CustomLayoutsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Custom layouts in Aha! Roadmaps help you define the information that you want your teammates to see at two important times: when they create a record and when they view a record\'s details. You must be a configuration administrator to view custom layouts on your account through the API.  For more information about custom layouts, consult our support documentation: https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-layouts
@@ -42,12 +43,12 @@ export const CustomLayoutsApiAxiosParamCreator = function (configuration?: Confi
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -55,17 +56,17 @@ export const CustomLayoutsApiAxiosParamCreator = function (configuration?: Confi
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -84,12 +85,12 @@ export const CustomLayoutsApiAxiosParamCreator = function (configuration?: Confi
             const localVarPath = `/screen_definitions`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -97,11 +98,11 @@ export const CustomLayoutsApiAxiosParamCreator = function (configuration?: Confi
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -114,8 +115,8 @@ export const CustomLayoutsApiAxiosParamCreator = function (configuration?: Confi
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -130,6 +131,9 @@ export const CustomLayoutsApiAxiosParamCreator = function (configuration?: Confi
  */
 export const CustomLayoutsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CustomLayoutsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Custom layouts in Aha! Roadmaps help you define the information that you want your teammates to see at two important times: when they create a record and when they view a record\'s details. You must be a configuration administrator to view custom layouts on your account through the API.  For more information about custom layouts, consult our support documentation: https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-layouts
@@ -140,9 +144,9 @@ export const CustomLayoutsApiFp = function(configuration?: Configuration) {
          */
         async screenDefinitionsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomLayoutsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.screenDefinitionsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomLayoutsApi.screenDefinitionsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomLayoutsApi.screenDefinitionsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Custom layouts in Aha! Roadmaps help you define the information that you want your teammates to see at two important times: when they create a record and when they view a record\'s details. You must be a configuration administrator to view custom layouts on your account through the API.  For more information about custom layouts, consult our support documentation: https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-layouts
@@ -154,9 +158,9 @@ export const CustomLayoutsApiFp = function(configuration?: Configuration) {
          */
         async screenDefinitionsGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomLayoutsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.screenDefinitionsGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomLayoutsApi.screenDefinitionsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomLayoutsApi.screenDefinitionsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -166,6 +170,8 @@ export const CustomLayoutsApiFp = function(configuration?: Configuration) {
  */
 export const CustomLayoutsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CustomLayoutsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Custom layouts in Aha! Roadmaps help you define the information that you want your teammates to see at two important times: when they create a record and when they view a record\'s details. You must be a configuration administrator to view custom layouts on your account through the API.  For more information about custom layouts, consult our support documentation: https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-layouts
@@ -175,7 +181,7 @@ export const CustomLayoutsApiFactory = function (configuration?: Configuration, 
          * @throws {RequiredError}
          */
         screenDefinitionsByIdGet(requestParameters: CustomLayoutsApiScreenDefinitionsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomLayoutsGetResponse> {
-            return localVarFp.screenDefinitionsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.screenDefinitionsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Custom layouts in Aha! Roadmaps help you define the information that you want your teammates to see at two important times: when they create a record and when they view a record\'s details. You must be a configuration administrator to view custom layouts on your account through the API.  For more information about custom layouts, consult our support documentation: https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-layouts
@@ -185,7 +191,7 @@ export const CustomLayoutsApiFactory = function (configuration?: Configuration, 
          * @throws {RequiredError}
          */
         screenDefinitionsGet(requestParameters: CustomLayoutsApiScreenDefinitionsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CustomLayoutsGetResponse> {
-            return localVarFp.screenDefinitionsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.screenDefinitionsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -244,7 +250,7 @@ export class CustomLayoutsApi extends BaseAPI implements CustomLayoutsApiInterfa
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public screenDefinitionsByIdGet(requestParameters: CustomLayoutsApiScreenDefinitionsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public screenDefinitionsByIdGet(requestParameters: CustomLayoutsApiScreenDefinitionsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomLayoutsGetResponse> {
         return CustomLayoutsApiFp(this.configuration).screenDefinitionsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -255,7 +261,7 @@ export class CustomLayoutsApi extends BaseAPI implements CustomLayoutsApiInterfa
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public screenDefinitionsGet(requestParameters: CustomLayoutsApiScreenDefinitionsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public screenDefinitionsGet(requestParameters: CustomLayoutsApiScreenDefinitionsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CustomLayoutsGetResponse> {
         return CustomLayoutsApiFp(this.configuration).screenDefinitionsGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

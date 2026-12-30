@@ -33,6 +33,7 @@ import type { EpicsPutResponse } from '../model';
  * EpicsApi - axios parameter creator
  */
 export const EpicsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -48,12 +49,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -61,16 +62,16 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -91,12 +92,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -104,17 +105,17 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -138,12 +139,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -151,19 +152,19 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(epicsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(epicsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -185,12 +186,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
             const localVarPath = `/epics`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -198,11 +199,11 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -227,8 +228,8 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -251,12 +252,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{goal_id}', encodeURIComponent(String(goalId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -264,11 +265,11 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -281,8 +282,8 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -305,12 +306,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{initiative_id}', encodeURIComponent(String(initiativeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -318,11 +319,11 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -335,8 +336,8 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -359,12 +360,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -372,11 +373,11 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -389,8 +390,8 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -414,12 +415,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -427,19 +428,19 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(epicsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(epicsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -462,12 +463,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{release_id}', encodeURIComponent(String(releaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -475,11 +476,11 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -492,8 +493,8 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -517,12 +518,12 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{release_id}', encodeURIComponent(String(releaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -530,19 +531,19 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(epicsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(epicsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -557,6 +558,9 @@ export const EpicsApiAxiosParamCreator = function (configuration?: Configuration
  */
 export const EpicsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = EpicsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -567,9 +571,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async epicsByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.epicsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.epicsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -580,9 +584,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async epicsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EpicsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.epicsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.epicsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -594,9 +598,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async epicsByIdPut(id: string, epicsPostRequest: EpicsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EpicsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByIdPut(id, epicsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.epicsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.epicsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -611,9 +615,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async epicsGet(page?: string, perPage?: string, customFields?: string, fields?: string, workflowStatus?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EpicsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsGet(page, perPage, customFields, fields, workflowStatus, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.epicsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.epicsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -626,9 +630,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async goalsByGoalEpicsGet(goalId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EpicsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.goalsByGoalEpicsGet(goalId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.goalsByGoalEpicsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.goalsByGoalEpicsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -641,9 +645,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async initiativesByInitiativeEpicsGet(initiativeId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EpicsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesByInitiativeEpicsGet(initiativeId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.initiativesByInitiativeEpicsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.initiativesByInitiativeEpicsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -656,9 +660,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductEpicsGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EpicsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductEpicsGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.productsByProductEpicsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.productsByProductEpicsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -670,9 +674,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductEpicsPost(productId: string, epicsPostRequest: EpicsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EpicsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductEpicsPost(productId, epicsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.productsByProductEpicsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.productsByProductEpicsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -685,9 +689,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async releasesByReleaseEpicsGet(releaseId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EpicsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesByReleaseEpicsGet(releaseId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.releasesByReleaseEpicsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.releasesByReleaseEpicsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -699,9 +703,9 @@ export const EpicsApiFp = function(configuration?: Configuration) {
          */
         async releasesByReleaseEpicsPost(releaseId: string, epicsPostRequest: EpicsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EpicsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesByReleaseEpicsPost(releaseId, epicsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EpicsApi.releasesByReleaseEpicsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['EpicsApi.releasesByReleaseEpicsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -711,6 +715,8 @@ export const EpicsApiFp = function(configuration?: Configuration) {
  */
 export const EpicsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = EpicsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -720,7 +726,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         epicsByIdDelete(requestParameters: EpicsApiEpicsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.epicsByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -730,7 +736,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         epicsByIdGet(requestParameters: EpicsApiEpicsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
-            return localVarFp.epicsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -740,7 +746,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         epicsByIdPut(requestParameters: EpicsApiEpicsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsPutResponse> {
-            return localVarFp.epicsByIdPut(requestParameters.id, requestParameters.epicsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByIdPut(requestParameters.id, requestParameters.epicsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -750,7 +756,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         epicsGet(requestParameters: EpicsApiEpicsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
-            return localVarFp.epicsGet(requestParameters.page, requestParameters.perPage, requestParameters.customFields, requestParameters.fields, requestParameters.workflowStatus, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsGet(requestParameters.page, requestParameters.perPage, requestParameters.customFields, requestParameters.fields, requestParameters.workflowStatus, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -760,7 +766,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         goalsByGoalEpicsGet(requestParameters: EpicsApiGoalsByGoalEpicsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
-            return localVarFp.goalsByGoalEpicsGet(requestParameters.goalId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.goalsByGoalEpicsGet(requestParameters.goalId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -770,7 +776,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         initiativesByInitiativeEpicsGet(requestParameters: EpicsApiInitiativesByInitiativeEpicsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
-            return localVarFp.initiativesByInitiativeEpicsGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesByInitiativeEpicsGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -780,7 +786,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         productsByProductEpicsGet(requestParameters: EpicsApiProductsByProductEpicsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
-            return localVarFp.productsByProductEpicsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductEpicsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -790,7 +796,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         productsByProductEpicsPost(requestParameters: EpicsApiProductsByProductEpicsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsPostResponse> {
-            return localVarFp.productsByProductEpicsPost(requestParameters.productId, requestParameters.epicsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductEpicsPost(requestParameters.productId, requestParameters.epicsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -800,7 +806,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         releasesByReleaseEpicsGet(requestParameters: EpicsApiReleasesByReleaseEpicsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
-            return localVarFp.releasesByReleaseEpicsGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesByReleaseEpicsGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Epics belong to releases. This means that if you want to create one then you must scope it to a release.  You can [list them all](/api/resources/epics/list_epics) at once, or filter by [release](/api/resources/epics/list_epics_in_a_release) or [product](/api/resources/epics/list_epics_in_a_product). All these means of listing epics can be further filtered by specific critera like name, modification date, tag, or assignee.  Once you have the id of a specific epic, you can [inspect](/api/resources/epics/get_a_specific_epic), [modify](/api/resources/epics/update_an_epic), or [delete](/api/resources/epics/delete_an_epic) them on the root epics resource.
@@ -810,7 +816,7 @@ export const EpicsApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         releasesByReleaseEpicsPost(requestParameters: EpicsApiReleasesByReleaseEpicsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsPostResponse> {
-            return localVarFp.releasesByReleaseEpicsPost(requestParameters.releaseId, requestParameters.epicsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesByReleaseEpicsPost(requestParameters.releaseId, requestParameters.epicsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -1049,7 +1055,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByIdDelete(requestParameters: EpicsApiEpicsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public epicsByIdDelete(requestParameters: EpicsApiEpicsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return EpicsApiFp(this.configuration).epicsByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1060,7 +1066,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByIdGet(requestParameters: EpicsApiEpicsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public epicsByIdGet(requestParameters: EpicsApiEpicsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
         return EpicsApiFp(this.configuration).epicsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1071,7 +1077,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByIdPut(requestParameters: EpicsApiEpicsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public epicsByIdPut(requestParameters: EpicsApiEpicsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsPutResponse> {
         return EpicsApiFp(this.configuration).epicsByIdPut(requestParameters.id, requestParameters.epicsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1082,7 +1088,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsGet(requestParameters: EpicsApiEpicsGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public epicsGet(requestParameters: EpicsApiEpicsGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
         return EpicsApiFp(this.configuration).epicsGet(requestParameters.page, requestParameters.perPage, requestParameters.customFields, requestParameters.fields, requestParameters.workflowStatus, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1093,7 +1099,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public goalsByGoalEpicsGet(requestParameters: EpicsApiGoalsByGoalEpicsGetRequest, options?: RawAxiosRequestConfig) {
+    public goalsByGoalEpicsGet(requestParameters: EpicsApiGoalsByGoalEpicsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
         return EpicsApiFp(this.configuration).goalsByGoalEpicsGet(requestParameters.goalId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1104,7 +1110,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesByInitiativeEpicsGet(requestParameters: EpicsApiInitiativesByInitiativeEpicsGetRequest, options?: RawAxiosRequestConfig) {
+    public initiativesByInitiativeEpicsGet(requestParameters: EpicsApiInitiativesByInitiativeEpicsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
         return EpicsApiFp(this.configuration).initiativesByInitiativeEpicsGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1115,7 +1121,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductEpicsGet(requestParameters: EpicsApiProductsByProductEpicsGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductEpicsGet(requestParameters: EpicsApiProductsByProductEpicsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
         return EpicsApiFp(this.configuration).productsByProductEpicsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1126,7 +1132,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductEpicsPost(requestParameters: EpicsApiProductsByProductEpicsPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductEpicsPost(requestParameters: EpicsApiProductsByProductEpicsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsPostResponse> {
         return EpicsApiFp(this.configuration).productsByProductEpicsPost(requestParameters.productId, requestParameters.epicsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1137,7 +1143,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesByReleaseEpicsGet(requestParameters: EpicsApiReleasesByReleaseEpicsGetRequest, options?: RawAxiosRequestConfig) {
+    public releasesByReleaseEpicsGet(requestParameters: EpicsApiReleasesByReleaseEpicsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsGetResponse> {
         return EpicsApiFp(this.configuration).releasesByReleaseEpicsGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1148,7 +1154,7 @@ export class EpicsApi extends BaseAPI implements EpicsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesByReleaseEpicsPost(requestParameters: EpicsApiReleasesByReleaseEpicsPostRequest, options?: RawAxiosRequestConfig) {
+    public releasesByReleaseEpicsPost(requestParameters: EpicsApiReleasesByReleaseEpicsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<EpicsPostResponse> {
         return EpicsApiFp(this.configuration).releasesByReleaseEpicsPost(requestParameters.releaseId, requestParameters.epicsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

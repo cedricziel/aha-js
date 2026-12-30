@@ -33,6 +33,7 @@ import type { SchedulablechangesPutResponse } from '../model';
  * SchedulableChangesApi - axios parameter creator
  */
 export const SchedulableChangesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -51,12 +52,12 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -64,18 +65,18 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(schedulablechangesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(schedulablechangesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -99,12 +100,12 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -112,19 +113,19 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(schedulablechangesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(schedulablechangesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -148,12 +149,12 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
                 .replace('{schedulable_change_id}', encodeURIComponent(String(schedulableChangeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -161,19 +162,19 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(schedulablechangesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(schedulablechangesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -192,12 +193,12 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
             const localVarPath = `/schedulable_changes`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -205,11 +206,11 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -222,8 +223,8 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -243,12 +244,12 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
             const localVarPath = `/schedulable_changes`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -256,19 +257,19 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(schedulablechangesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(schedulablechangesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -283,6 +284,9 @@ export const SchedulableChangesApiAxiosParamCreator = function (configuration?: 
  */
 export const SchedulableChangesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SchedulableChangesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -294,9 +298,9 @@ export const SchedulableChangesApiFp = function(configuration?: Configuration) {
          */
         async schedulableChangesByIdDelete(id: string, schedulablechangesPostRequest: SchedulablechangesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schedulableChangesByIdDelete(id, schedulablechangesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SchedulableChangesApi.schedulableChangesByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['SchedulableChangesApi.schedulableChangesByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -308,9 +312,9 @@ export const SchedulableChangesApiFp = function(configuration?: Configuration) {
          */
         async schedulableChangesByIdPut(id: string, schedulablechangesPostRequest: SchedulablechangesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchedulablechangesPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schedulableChangesByIdPut(id, schedulablechangesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SchedulableChangesApi.schedulableChangesByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['SchedulableChangesApi.schedulableChangesByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Adds, updates, or removes users via a scheduled change using the Team Membership relation. The schedulable change must be in the future
@@ -322,9 +326,9 @@ export const SchedulableChangesApiFp = function(configuration?: Configuration) {
          */
         async schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut(schedulableChangeId: string, schedulablechangesPostRequest: SchedulablechangesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchedulablechangesPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut(schedulableChangeId, schedulablechangesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SchedulableChangesApi.schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['SchedulableChangesApi.schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -336,9 +340,9 @@ export const SchedulableChangesApiFp = function(configuration?: Configuration) {
          */
         async schedulableChangesGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchedulablechangesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schedulableChangesGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SchedulableChangesApi.schedulableChangesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['SchedulableChangesApi.schedulableChangesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -349,9 +353,9 @@ export const SchedulableChangesApiFp = function(configuration?: Configuration) {
          */
         async schedulableChangesPost(schedulablechangesPostRequest: SchedulablechangesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchedulablechangesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schedulableChangesPost(schedulablechangesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SchedulableChangesApi.schedulableChangesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['SchedulableChangesApi.schedulableChangesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -361,6 +365,8 @@ export const SchedulableChangesApiFp = function(configuration?: Configuration) {
  */
 export const SchedulableChangesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SchedulableChangesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -370,7 +376,7 @@ export const SchedulableChangesApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         schedulableChangesByIdDelete(requestParameters: SchedulableChangesApiSchedulableChangesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.schedulableChangesByIdDelete(requestParameters.id, requestParameters.schedulablechangesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.schedulableChangesByIdDelete(requestParameters.id, requestParameters.schedulablechangesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -380,7 +386,7 @@ export const SchedulableChangesApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         schedulableChangesByIdPut(requestParameters: SchedulableChangesApiSchedulableChangesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<SchedulablechangesPutResponse> {
-            return localVarFp.schedulableChangesByIdPut(requestParameters.id, requestParameters.schedulablechangesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.schedulableChangesByIdPut(requestParameters.id, requestParameters.schedulablechangesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Adds, updates, or removes users via a scheduled change using the Team Membership relation. The schedulable change must be in the future
@@ -390,7 +396,7 @@ export const SchedulableChangesApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut(requestParameters: SchedulableChangesApiSchedulableChangesBySchedulableChangeUpdateTeamMembershipsPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<SchedulablechangesPutResponse> {
-            return localVarFp.schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut(requestParameters.schedulableChangeId, requestParameters.schedulablechangesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut(requestParameters.schedulableChangeId, requestParameters.schedulablechangesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -400,7 +406,7 @@ export const SchedulableChangesApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         schedulableChangesGet(requestParameters: SchedulableChangesApiSchedulableChangesGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SchedulablechangesGetResponse> {
-            return localVarFp.schedulableChangesGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.schedulableChangesGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -410,7 +416,7 @@ export const SchedulableChangesApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         schedulableChangesPost(requestParameters: SchedulableChangesApiSchedulableChangesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<SchedulablechangesPostResponse> {
-            return localVarFp.schedulableChangesPost(requestParameters.schedulablechangesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.schedulableChangesPost(requestParameters.schedulablechangesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -529,7 +535,7 @@ export class SchedulableChangesApi extends BaseAPI implements SchedulableChanges
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public schedulableChangesByIdDelete(requestParameters: SchedulableChangesApiSchedulableChangesByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public schedulableChangesByIdDelete(requestParameters: SchedulableChangesApiSchedulableChangesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return SchedulableChangesApiFp(this.configuration).schedulableChangesByIdDelete(requestParameters.id, requestParameters.schedulablechangesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -540,7 +546,7 @@ export class SchedulableChangesApi extends BaseAPI implements SchedulableChanges
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public schedulableChangesByIdPut(requestParameters: SchedulableChangesApiSchedulableChangesByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public schedulableChangesByIdPut(requestParameters: SchedulableChangesApiSchedulableChangesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<SchedulablechangesPutResponse> {
         return SchedulableChangesApiFp(this.configuration).schedulableChangesByIdPut(requestParameters.id, requestParameters.schedulablechangesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -551,7 +557,7 @@ export class SchedulableChangesApi extends BaseAPI implements SchedulableChanges
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut(requestParameters: SchedulableChangesApiSchedulableChangesBySchedulableChangeUpdateTeamMembershipsPutRequest, options?: RawAxiosRequestConfig) {
+    public schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut(requestParameters: SchedulableChangesApiSchedulableChangesBySchedulableChangeUpdateTeamMembershipsPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<SchedulablechangesPutResponse> {
         return SchedulableChangesApiFp(this.configuration).schedulableChangesBySchedulableChangeUpdateTeamMembershipsPut(requestParameters.schedulableChangeId, requestParameters.schedulablechangesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -562,7 +568,7 @@ export class SchedulableChangesApi extends BaseAPI implements SchedulableChanges
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public schedulableChangesGet(requestParameters: SchedulableChangesApiSchedulableChangesGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public schedulableChangesGet(requestParameters: SchedulableChangesApiSchedulableChangesGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SchedulablechangesGetResponse> {
         return SchedulableChangesApiFp(this.configuration).schedulableChangesGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -573,7 +579,7 @@ export class SchedulableChangesApi extends BaseAPI implements SchedulableChanges
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public schedulableChangesPost(requestParameters: SchedulableChangesApiSchedulableChangesPostRequest, options?: RawAxiosRequestConfig) {
+    public schedulableChangesPost(requestParameters: SchedulableChangesApiSchedulableChangesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<SchedulablechangesPostResponse> {
         return SchedulableChangesApiFp(this.configuration).schedulableChangesPost(requestParameters.schedulablechangesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -29,6 +29,7 @@ import type { AccountbackupsPostResponse } from '../model';
  * AccountBackupsApi - axios parameter creator
  */
 export const AccountBackupsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * The status field indicates whether the backup is ready. The possible values are: 0 (queued), 1 (in progress), 2 (completed), 3 (error).
@@ -44,12 +45,12 @@ export const AccountBackupsApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -57,17 +58,17 @@ export const AccountBackupsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -88,12 +89,12 @@ export const AccountBackupsApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -101,16 +102,16 @@ export const AccountBackupsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -127,12 +128,12 @@ export const AccountBackupsApiAxiosParamCreator = function (configuration?: Conf
             const localVarPath = `/account_backups`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -140,17 +141,17 @@ export const AccountBackupsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -167,12 +168,12 @@ export const AccountBackupsApiAxiosParamCreator = function (configuration?: Conf
             const localVarPath = `/account_backups`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -180,17 +181,17 @@ export const AccountBackupsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -205,6 +206,9 @@ export const AccountBackupsApiAxiosParamCreator = function (configuration?: Conf
  */
 export const AccountBackupsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AccountBackupsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * The status field indicates whether the backup is ready. The possible values are: 0 (queued), 1 (in progress), 2 (completed), 3 (error).
@@ -215,9 +219,9 @@ export const AccountBackupsApiFp = function(configuration?: Configuration) {
          */
         async accountBackupsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AccountbackupsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.accountBackupsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AccountBackupsApi.accountBackupsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AccountBackupsApi.accountBackupsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Account backups let you create a complete off-site backup of your Aha! account. They can be [created](/api/resources/account_backups/create_an_account_backup), [listed](/api/resources/account_backups/list_account_backups), and [downloaded](/api/resources/account_backups/download_an_account_backup) via the API.  An account backup may only be created once every 24 hours.  The backup file contains a representation of all of the data in the Aha! account, including all relationships.  It does not contain user authentication data or integration secrets. The backup does not include any uploaded files.  **[Account backups](https://www.aha.io/support/roadmaps/account/security-and-system-requirements/export-backup-aha-data) are an Enterprise+ exclusive feature.**
@@ -228,9 +232,9 @@ export const AccountBackupsApiFp = function(configuration?: Configuration) {
          */
         async accountBackupsByIdTgGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.accountBackupsByIdTgGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AccountBackupsApi.accountBackupsByIdTgGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AccountBackupsApi.accountBackupsByIdTgGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Account backups let you create a complete off-site backup of your Aha! account. They can be [created](/api/resources/account_backups/create_an_account_backup), [listed](/api/resources/account_backups/list_account_backups), and [downloaded](/api/resources/account_backups/download_an_account_backup) via the API.  An account backup may only be created once every 24 hours.  The backup file contains a representation of all of the data in the Aha! account, including all relationships.  It does not contain user authentication data or integration secrets. The backup does not include any uploaded files.  **[Account backups](https://www.aha.io/support/roadmaps/account/security-and-system-requirements/export-backup-aha-data) are an Enterprise+ exclusive feature.**
@@ -240,9 +244,9 @@ export const AccountBackupsApiFp = function(configuration?: Configuration) {
          */
         async accountBackupsGet(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AccountbackupsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.accountBackupsGet(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AccountBackupsApi.accountBackupsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AccountBackupsApi.accountBackupsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * The backup may take some time to generate (as long as ten minutes in a  large account). You should poll the GET endpoint to see when the backup  is complete. You should not poll more frequently than once every twenty  seconds. Returns an HTTP status of 429 if a backup was already created within the last 24 hours.
@@ -252,9 +256,9 @@ export const AccountBackupsApiFp = function(configuration?: Configuration) {
          */
         async accountBackupsPost(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AccountbackupsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.accountBackupsPost(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AccountBackupsApi.accountBackupsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AccountBackupsApi.accountBackupsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -264,6 +268,8 @@ export const AccountBackupsApiFp = function(configuration?: Configuration) {
  */
 export const AccountBackupsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = AccountBackupsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * The status field indicates whether the backup is ready. The possible values are: 0 (queued), 1 (in progress), 2 (completed), 3 (error).
@@ -273,7 +279,7 @@ export const AccountBackupsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         accountBackupsByIdGet(requestParameters: AccountBackupsApiAccountBackupsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<AccountbackupsGetResponse> {
-            return localVarFp.accountBackupsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.accountBackupsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Account backups let you create a complete off-site backup of your Aha! account. They can be [created](/api/resources/account_backups/create_an_account_backup), [listed](/api/resources/account_backups/list_account_backups), and [downloaded](/api/resources/account_backups/download_an_account_backup) via the API.  An account backup may only be created once every 24 hours.  The backup file contains a representation of all of the data in the Aha! account, including all relationships.  It does not contain user authentication data or integration secrets. The backup does not include any uploaded files.  **[Account backups](https://www.aha.io/support/roadmaps/account/security-and-system-requirements/export-backup-aha-data) are an Enterprise+ exclusive feature.**
@@ -283,7 +289,7 @@ export const AccountBackupsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         accountBackupsByIdTgGet(requestParameters: AccountBackupsApiAccountBackupsByIdTgGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.accountBackupsByIdTgGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.accountBackupsByIdTgGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Account backups let you create a complete off-site backup of your Aha! account. They can be [created](/api/resources/account_backups/create_an_account_backup), [listed](/api/resources/account_backups/list_account_backups), and [downloaded](/api/resources/account_backups/download_an_account_backup) via the API.  An account backup may only be created once every 24 hours.  The backup file contains a representation of all of the data in the Aha! account, including all relationships.  It does not contain user authentication data or integration secrets. The backup does not include any uploaded files.  **[Account backups](https://www.aha.io/support/roadmaps/account/security-and-system-requirements/export-backup-aha-data) are an Enterprise+ exclusive feature.**
@@ -292,7 +298,7 @@ export const AccountBackupsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         accountBackupsGet(options?: RawAxiosRequestConfig): AxiosPromise<AccountbackupsGetResponse> {
-            return localVarFp.accountBackupsGet(options).then((request) => request(axios, basePath));
+            return localVarFp.accountBackupsGet(options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * The backup may take some time to generate (as long as ten minutes in a  large account). You should poll the GET endpoint to see when the backup  is complete. You should not poll more frequently than once every twenty  seconds. Returns an HTTP status of 429 if a backup was already created within the last 24 hours.
@@ -301,7 +307,7 @@ export const AccountBackupsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         accountBackupsPost(options?: RawAxiosRequestConfig): AxiosPromise<AccountbackupsPostResponse> {
-            return localVarFp.accountBackupsPost(options).then((request) => request(axios, basePath));
+            return localVarFp.accountBackupsPost(options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -377,7 +383,7 @@ export class AccountBackupsApi extends BaseAPI implements AccountBackupsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public accountBackupsByIdGet(requestParameters: AccountBackupsApiAccountBackupsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public accountBackupsByIdGet(requestParameters: AccountBackupsApiAccountBackupsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<AccountbackupsGetResponse> {
         return AccountBackupsApiFp(this.configuration).accountBackupsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -388,7 +394,7 @@ export class AccountBackupsApi extends BaseAPI implements AccountBackupsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public accountBackupsByIdTgGet(requestParameters: AccountBackupsApiAccountBackupsByIdTgGetRequest, options?: RawAxiosRequestConfig) {
+    public accountBackupsByIdTgGet(requestParameters: AccountBackupsApiAccountBackupsByIdTgGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return AccountBackupsApiFp(this.configuration).accountBackupsByIdTgGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -398,7 +404,7 @@ export class AccountBackupsApi extends BaseAPI implements AccountBackupsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public accountBackupsGet(options?: RawAxiosRequestConfig) {
+    public accountBackupsGet(options?: RawAxiosRequestConfig): AxiosPromise<AccountbackupsGetResponse> {
         return AccountBackupsApiFp(this.configuration).accountBackupsGet(options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -408,7 +414,7 @@ export class AccountBackupsApi extends BaseAPI implements AccountBackupsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public accountBackupsPost(options?: RawAxiosRequestConfig) {
+    public accountBackupsPost(options?: RawAxiosRequestConfig): AxiosPromise<AccountbackupsPostResponse> {
         return AccountBackupsApiFp(this.configuration).accountBackupsPost(options).then((request) => request(this.axios, this.basePath));
     }
 }

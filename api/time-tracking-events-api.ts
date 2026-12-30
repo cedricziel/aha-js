@@ -29,6 +29,7 @@ import type { TimetrackingeventsPostResponse } from '../model';
  * TimeTrackingEventsApi - axios parameter creator
  */
 export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -47,12 +48,12 @@ export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: 
                 .replace('{feature_id}', encodeURIComponent(String(featureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -60,19 +61,19 @@ export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(timetrackingeventsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(timetrackingeventsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -96,12 +97,12 @@ export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: 
                 .replace('{initiative_id}', encodeURIComponent(String(initiativeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -109,19 +110,19 @@ export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(timetrackingeventsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(timetrackingeventsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -145,12 +146,12 @@ export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: 
                 .replace('{requirement_id}', encodeURIComponent(String(requirementId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -158,19 +159,19 @@ export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(timetrackingeventsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(timetrackingeventsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -191,12 +192,12 @@ export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: 
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -204,16 +205,16 @@ export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -228,6 +229,9 @@ export const TimeTrackingEventsApiAxiosParamCreator = function (configuration?: 
  */
 export const TimeTrackingEventsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TimeTrackingEventsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -239,9 +243,9 @@ export const TimeTrackingEventsApiFp = function(configuration?: Configuration) {
          */
         async featuresByFeatureTimeTrackingEventsPost(featureId: string, timetrackingeventsPostRequest: TimetrackingeventsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetrackingeventsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureTimeTrackingEventsPost(featureId, timetrackingeventsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TimeTrackingEventsApi.featuresByFeatureTimeTrackingEventsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['TimeTrackingEventsApi.featuresByFeatureTimeTrackingEventsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -253,9 +257,9 @@ export const TimeTrackingEventsApiFp = function(configuration?: Configuration) {
          */
         async initiativesByInitiativeTimeTrackingEventsPost(initiativeId: string, timetrackingeventsPostRequest: TimetrackingeventsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetrackingeventsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesByInitiativeTimeTrackingEventsPost(initiativeId, timetrackingeventsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TimeTrackingEventsApi.initiativesByInitiativeTimeTrackingEventsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['TimeTrackingEventsApi.initiativesByInitiativeTimeTrackingEventsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -267,9 +271,9 @@ export const TimeTrackingEventsApiFp = function(configuration?: Configuration) {
          */
         async requirementsByRequirementTimeTrackingEventsPost(requirementId: string, timetrackingeventsPostRequest: TimetrackingeventsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetrackingeventsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.requirementsByRequirementTimeTrackingEventsPost(requirementId, timetrackingeventsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TimeTrackingEventsApi.requirementsByRequirementTimeTrackingEventsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['TimeTrackingEventsApi.requirementsByRequirementTimeTrackingEventsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -280,9 +284,9 @@ export const TimeTrackingEventsApiFp = function(configuration?: Configuration) {
          */
         async timeTrackingEventsByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.timeTrackingEventsByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TimeTrackingEventsApi.timeTrackingEventsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['TimeTrackingEventsApi.timeTrackingEventsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -292,6 +296,8 @@ export const TimeTrackingEventsApiFp = function(configuration?: Configuration) {
  */
 export const TimeTrackingEventsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TimeTrackingEventsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -301,7 +307,7 @@ export const TimeTrackingEventsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         featuresByFeatureTimeTrackingEventsPost(requestParameters: TimeTrackingEventsApiFeaturesByFeatureTimeTrackingEventsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetrackingeventsPostResponse> {
-            return localVarFp.featuresByFeatureTimeTrackingEventsPost(requestParameters.featureId, requestParameters.timetrackingeventsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureTimeTrackingEventsPost(requestParameters.featureId, requestParameters.timetrackingeventsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -311,7 +317,7 @@ export const TimeTrackingEventsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         initiativesByInitiativeTimeTrackingEventsPost(requestParameters: TimeTrackingEventsApiInitiativesByInitiativeTimeTrackingEventsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetrackingeventsPostResponse> {
-            return localVarFp.initiativesByInitiativeTimeTrackingEventsPost(requestParameters.initiativeId, requestParameters.timetrackingeventsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesByInitiativeTimeTrackingEventsPost(requestParameters.initiativeId, requestParameters.timetrackingeventsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -321,7 +327,7 @@ export const TimeTrackingEventsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         requirementsByRequirementTimeTrackingEventsPost(requestParameters: TimeTrackingEventsApiRequirementsByRequirementTimeTrackingEventsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetrackingeventsPostResponse> {
-            return localVarFp.requirementsByRequirementTimeTrackingEventsPost(requestParameters.requirementId, requestParameters.timetrackingeventsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.requirementsByRequirementTimeTrackingEventsPost(requestParameters.requirementId, requestParameters.timetrackingeventsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -331,7 +337,7 @@ export const TimeTrackingEventsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         timeTrackingEventsByIdDelete(requestParameters: TimeTrackingEventsApiTimeTrackingEventsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.timeTrackingEventsByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.timeTrackingEventsByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -435,7 +441,7 @@ export class TimeTrackingEventsApi extends BaseAPI implements TimeTrackingEvents
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureTimeTrackingEventsPost(requestParameters: TimeTrackingEventsApiFeaturesByFeatureTimeTrackingEventsPostRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureTimeTrackingEventsPost(requestParameters: TimeTrackingEventsApiFeaturesByFeatureTimeTrackingEventsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetrackingeventsPostResponse> {
         return TimeTrackingEventsApiFp(this.configuration).featuresByFeatureTimeTrackingEventsPost(requestParameters.featureId, requestParameters.timetrackingeventsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -446,7 +452,7 @@ export class TimeTrackingEventsApi extends BaseAPI implements TimeTrackingEvents
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesByInitiativeTimeTrackingEventsPost(requestParameters: TimeTrackingEventsApiInitiativesByInitiativeTimeTrackingEventsPostRequest, options?: RawAxiosRequestConfig) {
+    public initiativesByInitiativeTimeTrackingEventsPost(requestParameters: TimeTrackingEventsApiInitiativesByInitiativeTimeTrackingEventsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetrackingeventsPostResponse> {
         return TimeTrackingEventsApiFp(this.configuration).initiativesByInitiativeTimeTrackingEventsPost(requestParameters.initiativeId, requestParameters.timetrackingeventsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -457,7 +463,7 @@ export class TimeTrackingEventsApi extends BaseAPI implements TimeTrackingEvents
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public requirementsByRequirementTimeTrackingEventsPost(requestParameters: TimeTrackingEventsApiRequirementsByRequirementTimeTrackingEventsPostRequest, options?: RawAxiosRequestConfig) {
+    public requirementsByRequirementTimeTrackingEventsPost(requestParameters: TimeTrackingEventsApiRequirementsByRequirementTimeTrackingEventsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetrackingeventsPostResponse> {
         return TimeTrackingEventsApiFp(this.configuration).requirementsByRequirementTimeTrackingEventsPost(requestParameters.requirementId, requestParameters.timetrackingeventsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -468,7 +474,7 @@ export class TimeTrackingEventsApi extends BaseAPI implements TimeTrackingEvents
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public timeTrackingEventsByIdDelete(requestParameters: TimeTrackingEventsApiTimeTrackingEventsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public timeTrackingEventsByIdDelete(requestParameters: TimeTrackingEventsApiTimeTrackingEventsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return TimeTrackingEventsApiFp(this.configuration).timeTrackingEventsByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 }

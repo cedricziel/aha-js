@@ -33,6 +33,7 @@ import type { NotesPutResponse } from '../model';
  * NotesApi - axios parameter creator
  */
 export const NotesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -48,12 +49,12 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -61,16 +62,16 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -91,12 +92,12 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -104,17 +105,17 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -135,12 +136,12 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -148,17 +149,17 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -182,12 +183,12 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -195,19 +196,19 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(notesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -228,12 +229,12 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -241,16 +242,16 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -273,12 +274,12 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -286,11 +287,11 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -303,8 +304,8 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -328,12 +329,12 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -341,19 +342,19 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(notesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -368,6 +369,9 @@ export const NotesApiAxiosParamCreator = function (configuration?: Configuration
  */
 export const NotesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = NotesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -378,9 +382,9 @@ export const NotesApiFp = function(configuration?: Configuration) {
          */
         async pagesByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.pagesByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['NotesApi.pagesByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['NotesApi.pagesByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -391,9 +395,9 @@ export const NotesApiFp = function(configuration?: Configuration) {
          */
         async pagesByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.pagesByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['NotesApi.pagesByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['NotesApi.pagesByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Publishes the note to every knowledge base that contains it. Publishing occurs asynchronously, so the published status will not update immediately.
@@ -404,9 +408,9 @@ export const NotesApiFp = function(configuration?: Configuration) {
          */
         async pagesByIdPublishPost(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.pagesByIdPublishPost(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['NotesApi.pagesByIdPublishPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['NotesApi.pagesByIdPublishPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -418,9 +422,9 @@ export const NotesApiFp = function(configuration?: Configuration) {
          */
         async pagesByIdPut(id: string, notesPostRequest: NotesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotesPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.pagesByIdPut(id, notesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['NotesApi.pagesByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['NotesApi.pagesByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Unpublishes the note from every knowledge base that contains it. Unpublishing is immediate, but is not recursive.
@@ -431,9 +435,9 @@ export const NotesApiFp = function(configuration?: Configuration) {
          */
         async pagesByIdUnpublishPost(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.pagesByIdUnpublishPost(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['NotesApi.pagesByIdUnpublishPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['NotesApi.pagesByIdUnpublishPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -446,9 +450,9 @@ export const NotesApiFp = function(configuration?: Configuration) {
          */
         async productsByProductPagesGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductPagesGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['NotesApi.productsByProductPagesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['NotesApi.productsByProductPagesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -460,9 +464,9 @@ export const NotesApiFp = function(configuration?: Configuration) {
          */
         async productsByProductPagesPost(productId: string, notesPostRequest: NotesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductPagesPost(productId, notesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['NotesApi.productsByProductPagesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['NotesApi.productsByProductPagesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -472,6 +476,8 @@ export const NotesApiFp = function(configuration?: Configuration) {
  */
 export const NotesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = NotesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -481,7 +487,7 @@ export const NotesApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         pagesByIdDelete(requestParameters: NotesApiPagesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.pagesByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.pagesByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -491,7 +497,7 @@ export const NotesApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         pagesByIdGet(requestParameters: NotesApiPagesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesGetResponse> {
-            return localVarFp.pagesByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.pagesByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Publishes the note to every knowledge base that contains it. Publishing occurs asynchronously, so the published status will not update immediately.
@@ -501,7 +507,7 @@ export const NotesApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         pagesByIdPublishPost(requestParameters: NotesApiPagesByIdPublishPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesPostResponse> {
-            return localVarFp.pagesByIdPublishPost(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.pagesByIdPublishPost(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -511,7 +517,7 @@ export const NotesApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         pagesByIdPut(requestParameters: NotesApiPagesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesPutResponse> {
-            return localVarFp.pagesByIdPut(requestParameters.id, requestParameters.notesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.pagesByIdPut(requestParameters.id, requestParameters.notesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Unpublishes the note from every knowledge base that contains it. Unpublishing is immediate, but is not recursive.
@@ -521,7 +527,7 @@ export const NotesApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         pagesByIdUnpublishPost(requestParameters: NotesApiPagesByIdUnpublishPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.pagesByIdUnpublishPost(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.pagesByIdUnpublishPost(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -531,7 +537,7 @@ export const NotesApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         productsByProductPagesGet(requestParameters: NotesApiProductsByProductPagesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesGetResponse> {
-            return localVarFp.productsByProductPagesGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductPagesGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * \"Notes\" in the web interface are referenced as \"pages\" from API endpoints.
@@ -541,7 +547,7 @@ export const NotesApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         productsByProductPagesPost(requestParameters: NotesApiProductsByProductPagesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesPostResponse> {
-            return localVarFp.productsByProductPagesPost(requestParameters.productId, requestParameters.notesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductPagesPost(requestParameters.productId, requestParameters.notesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -704,7 +710,7 @@ export class NotesApi extends BaseAPI implements NotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public pagesByIdDelete(requestParameters: NotesApiPagesByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public pagesByIdDelete(requestParameters: NotesApiPagesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return NotesApiFp(this.configuration).pagesByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -715,7 +721,7 @@ export class NotesApi extends BaseAPI implements NotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public pagesByIdGet(requestParameters: NotesApiPagesByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public pagesByIdGet(requestParameters: NotesApiPagesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesGetResponse> {
         return NotesApiFp(this.configuration).pagesByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -726,7 +732,7 @@ export class NotesApi extends BaseAPI implements NotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public pagesByIdPublishPost(requestParameters: NotesApiPagesByIdPublishPostRequest, options?: RawAxiosRequestConfig) {
+    public pagesByIdPublishPost(requestParameters: NotesApiPagesByIdPublishPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesPostResponse> {
         return NotesApiFp(this.configuration).pagesByIdPublishPost(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -737,7 +743,7 @@ export class NotesApi extends BaseAPI implements NotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public pagesByIdPut(requestParameters: NotesApiPagesByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public pagesByIdPut(requestParameters: NotesApiPagesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesPutResponse> {
         return NotesApiFp(this.configuration).pagesByIdPut(requestParameters.id, requestParameters.notesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -748,7 +754,7 @@ export class NotesApi extends BaseAPI implements NotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public pagesByIdUnpublishPost(requestParameters: NotesApiPagesByIdUnpublishPostRequest, options?: RawAxiosRequestConfig) {
+    public pagesByIdUnpublishPost(requestParameters: NotesApiPagesByIdUnpublishPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return NotesApiFp(this.configuration).pagesByIdUnpublishPost(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -759,7 +765,7 @@ export class NotesApi extends BaseAPI implements NotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductPagesGet(requestParameters: NotesApiProductsByProductPagesGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductPagesGet(requestParameters: NotesApiProductsByProductPagesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesGetResponse> {
         return NotesApiFp(this.configuration).productsByProductPagesGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -770,7 +776,7 @@ export class NotesApi extends BaseAPI implements NotesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductPagesPost(requestParameters: NotesApiProductsByProductPagesPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductPagesPost(requestParameters: NotesApiProductsByProductPagesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotesPostResponse> {
         return NotesApiFp(this.configuration).productsByProductPagesPost(requestParameters.productId, requestParameters.notesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

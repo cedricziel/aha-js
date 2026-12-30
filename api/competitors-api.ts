@@ -33,6 +33,7 @@ import type { CompetitorsPutResponse } from '../model';
  * CompetitorsApi - axios parameter creator
  */
 export const CompetitorsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -48,12 +49,12 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -61,17 +62,17 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -96,12 +97,12 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -109,16 +110,16 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -146,12 +147,12 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -159,19 +160,19 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(competitorsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(competitorsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -194,12 +195,12 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -207,11 +208,11 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -224,8 +225,8 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -249,12 +250,12 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -262,19 +263,19 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(competitorsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(competitorsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -289,6 +290,9 @@ export const CompetitorsApiAxiosParamCreator = function (configuration?: Configu
  */
 export const CompetitorsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CompetitorsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -299,9 +303,9 @@ export const CompetitorsApiFp = function(configuration?: Configuration) {
          */
         async competitorsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompetitorsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.competitorsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CompetitorsApi.competitorsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CompetitorsApi.competitorsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -313,9 +317,9 @@ export const CompetitorsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCompetitorsByIdDelete(productId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCompetitorsByIdDelete(productId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CompetitorsApi.productsByProductCompetitorsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CompetitorsApi.productsByProductCompetitorsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -328,9 +332,9 @@ export const CompetitorsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCompetitorsByIdPut(productId: string, id: string, competitorsPostRequest: CompetitorsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompetitorsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCompetitorsByIdPut(productId, id, competitorsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CompetitorsApi.productsByProductCompetitorsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CompetitorsApi.productsByProductCompetitorsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -343,9 +347,9 @@ export const CompetitorsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCompetitorsGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompetitorsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCompetitorsGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CompetitorsApi.productsByProductCompetitorsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CompetitorsApi.productsByProductCompetitorsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -357,9 +361,9 @@ export const CompetitorsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCompetitorsPost(productId: string, competitorsPostRequest: CompetitorsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompetitorsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCompetitorsPost(productId, competitorsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CompetitorsApi.productsByProductCompetitorsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CompetitorsApi.productsByProductCompetitorsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -369,6 +373,8 @@ export const CompetitorsApiFp = function(configuration?: Configuration) {
  */
 export const CompetitorsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CompetitorsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -378,7 +384,7 @@ export const CompetitorsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         competitorsByIdGet(requestParameters: CompetitorsApiCompetitorsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CompetitorsGetResponse> {
-            return localVarFp.competitorsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.competitorsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -388,7 +394,7 @@ export const CompetitorsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         productsByProductCompetitorsByIdDelete(requestParameters: CompetitorsApiProductsByProductCompetitorsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.productsByProductCompetitorsByIdDelete(requestParameters.productId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCompetitorsByIdDelete(requestParameters.productId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -398,7 +404,7 @@ export const CompetitorsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         productsByProductCompetitorsByIdPut(requestParameters: CompetitorsApiProductsByProductCompetitorsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CompetitorsPutResponse> {
-            return localVarFp.productsByProductCompetitorsByIdPut(requestParameters.productId, requestParameters.id, requestParameters.competitorsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCompetitorsByIdPut(requestParameters.productId, requestParameters.id, requestParameters.competitorsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -408,7 +414,7 @@ export const CompetitorsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         productsByProductCompetitorsGet(requestParameters: CompetitorsApiProductsByProductCompetitorsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CompetitorsGetResponse> {
-            return localVarFp.productsByProductCompetitorsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCompetitorsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -418,7 +424,7 @@ export const CompetitorsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         productsByProductCompetitorsPost(requestParameters: CompetitorsApiProductsByProductCompetitorsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CompetitorsPostResponse> {
-            return localVarFp.productsByProductCompetitorsPost(requestParameters.productId, requestParameters.competitorsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCompetitorsPost(requestParameters.productId, requestParameters.competitorsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -553,7 +559,7 @@ export class CompetitorsApi extends BaseAPI implements CompetitorsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public competitorsByIdGet(requestParameters: CompetitorsApiCompetitorsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public competitorsByIdGet(requestParameters: CompetitorsApiCompetitorsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CompetitorsGetResponse> {
         return CompetitorsApiFp(this.configuration).competitorsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -564,7 +570,7 @@ export class CompetitorsApi extends BaseAPI implements CompetitorsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCompetitorsByIdDelete(requestParameters: CompetitorsApiProductsByProductCompetitorsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCompetitorsByIdDelete(requestParameters: CompetitorsApiProductsByProductCompetitorsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return CompetitorsApiFp(this.configuration).productsByProductCompetitorsByIdDelete(requestParameters.productId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -575,7 +581,7 @@ export class CompetitorsApi extends BaseAPI implements CompetitorsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCompetitorsByIdPut(requestParameters: CompetitorsApiProductsByProductCompetitorsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCompetitorsByIdPut(requestParameters: CompetitorsApiProductsByProductCompetitorsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CompetitorsPutResponse> {
         return CompetitorsApiFp(this.configuration).productsByProductCompetitorsByIdPut(requestParameters.productId, requestParameters.id, requestParameters.competitorsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -586,7 +592,7 @@ export class CompetitorsApi extends BaseAPI implements CompetitorsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCompetitorsGet(requestParameters: CompetitorsApiProductsByProductCompetitorsGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCompetitorsGet(requestParameters: CompetitorsApiProductsByProductCompetitorsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CompetitorsGetResponse> {
         return CompetitorsApiFp(this.configuration).productsByProductCompetitorsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -597,7 +603,7 @@ export class CompetitorsApi extends BaseAPI implements CompetitorsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCompetitorsPost(requestParameters: CompetitorsApiProductsByProductCompetitorsPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCompetitorsPost(requestParameters: CompetitorsApiProductsByProductCompetitorsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CompetitorsPostResponse> {
         return CompetitorsApiFp(this.configuration).productsByProductCompetitorsPost(requestParameters.productId, requestParameters.competitorsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

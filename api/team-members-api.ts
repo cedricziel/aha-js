@@ -31,6 +31,7 @@ import type { TeammembersPostResponse } from '../model';
  * TeamMembersApi - axios parameter creator
  */
 export const TeamMembersApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Manage virtual users used in capacity planning
@@ -49,12 +50,12 @@ export const TeamMembersApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -62,18 +63,18 @@ export const TeamMembersApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(teammembersPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(teammembersPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -92,12 +93,12 @@ export const TeamMembersApiAxiosParamCreator = function (configuration?: Configu
             const localVarPath = `/team_members`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -105,11 +106,11 @@ export const TeamMembersApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -122,8 +123,8 @@ export const TeamMembersApiAxiosParamCreator = function (configuration?: Configu
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -143,12 +144,12 @@ export const TeamMembersApiAxiosParamCreator = function (configuration?: Configu
             const localVarPath = `/team_members`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -156,19 +157,19 @@ export const TeamMembersApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(teammembersPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(teammembersPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -183,6 +184,9 @@ export const TeamMembersApiAxiosParamCreator = function (configuration?: Configu
  */
 export const TeamMembersApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TeamMembersApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Manage virtual users used in capacity planning
@@ -194,9 +198,9 @@ export const TeamMembersApiFp = function(configuration?: Configuration) {
          */
         async teamMembersByIdDelete(id: string, teammembersPostRequest: TeammembersPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.teamMembersByIdDelete(id, teammembersPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TeamMembersApi.teamMembersByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['TeamMembersApi.teamMembersByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Manage virtual users used in capacity planning
@@ -208,9 +212,9 @@ export const TeamMembersApiFp = function(configuration?: Configuration) {
          */
         async teamMembersGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeammembersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.teamMembersGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TeamMembersApi.teamMembersGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['TeamMembersApi.teamMembersGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Manage virtual users used in capacity planning
@@ -221,9 +225,9 @@ export const TeamMembersApiFp = function(configuration?: Configuration) {
          */
         async teamMembersPost(teammembersPostRequest: TeammembersPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeammembersPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.teamMembersPost(teammembersPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TeamMembersApi.teamMembersPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['TeamMembersApi.teamMembersPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -233,6 +237,8 @@ export const TeamMembersApiFp = function(configuration?: Configuration) {
  */
 export const TeamMembersApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TeamMembersApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Manage virtual users used in capacity planning
@@ -242,7 +248,7 @@ export const TeamMembersApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         teamMembersByIdDelete(requestParameters: TeamMembersApiTeamMembersByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.teamMembersByIdDelete(requestParameters.id, requestParameters.teammembersPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.teamMembersByIdDelete(requestParameters.id, requestParameters.teammembersPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Manage virtual users used in capacity planning
@@ -252,7 +258,7 @@ export const TeamMembersApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         teamMembersGet(requestParameters: TeamMembersApiTeamMembersGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<TeammembersGetResponse> {
-            return localVarFp.teamMembersGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.teamMembersGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Manage virtual users used in capacity planning
@@ -262,7 +268,7 @@ export const TeamMembersApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         teamMembersPost(requestParameters: TeamMembersApiTeamMembersPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeammembersPostResponse> {
-            return localVarFp.teamMembersPost(requestParameters.teammembersPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.teamMembersPost(requestParameters.teammembersPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -339,7 +345,7 @@ export class TeamMembersApi extends BaseAPI implements TeamMembersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public teamMembersByIdDelete(requestParameters: TeamMembersApiTeamMembersByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public teamMembersByIdDelete(requestParameters: TeamMembersApiTeamMembersByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return TeamMembersApiFp(this.configuration).teamMembersByIdDelete(requestParameters.id, requestParameters.teammembersPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -350,7 +356,7 @@ export class TeamMembersApi extends BaseAPI implements TeamMembersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public teamMembersGet(requestParameters: TeamMembersApiTeamMembersGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public teamMembersGet(requestParameters: TeamMembersApiTeamMembersGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<TeammembersGetResponse> {
         return TeamMembersApiFp(this.configuration).teamMembersGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -361,7 +367,7 @@ export class TeamMembersApi extends BaseAPI implements TeamMembersApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public teamMembersPost(requestParameters: TeamMembersApiTeamMembersPostRequest, options?: RawAxiosRequestConfig) {
+    public teamMembersPost(requestParameters: TeamMembersApiTeamMembersPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeammembersPostResponse> {
         return TeamMembersApiFp(this.configuration).teamMembersPost(requestParameters.teammembersPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

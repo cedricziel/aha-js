@@ -35,6 +35,7 @@ import type { IdeasPutResponse } from '../model';
  * IdeasApi - axios parameter creator
  */
 export const IdeasApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -50,12 +51,12 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -63,16 +64,16 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -94,12 +95,12 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -107,11 +108,11 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (fields !== undefined) {
                 localVarQueryParameter['fields'] = fields;
@@ -120,8 +121,8 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -145,12 +146,12 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -158,19 +159,19 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideasPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideasPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -194,12 +195,12 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -207,19 +208,19 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideasPutRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideasPutRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -249,12 +250,12 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
             const localVarPath = `/ideas`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -262,11 +263,11 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -323,8 +324,8 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -344,12 +345,12 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
             const localVarPath = `/ideas/related`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -357,11 +358,11 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -378,8 +379,8 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -413,12 +414,12 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -426,11 +427,11 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -487,8 +488,8 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -512,12 +513,12 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -525,19 +526,19 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideasPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideasPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -552,6 +553,9 @@ export const IdeasApiAxiosParamCreator = function (configuration?: Configuration
  */
 export const IdeasApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IdeasApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -562,9 +566,9 @@ export const IdeasApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasApi.ideasByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasApi.ideasByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -576,9 +580,9 @@ export const IdeasApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdGet(id: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdGet(id, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasApi.ideasByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasApi.ideasByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -590,9 +594,9 @@ export const IdeasApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdPromotePut(id: string, ideasPostRequest: IdeasPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdPromotePut(id, ideasPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasApi.ideasByIdPromotePut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasApi.ideasByIdPromotePut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Updates the idea identified by the path. Pass `custom_object_links` to replace its custom table record links.  Resources that can be linked to records from a custom table (called custom objects in the API) can be manipulated in a bulk ID-list format. To use custom table record links you must first add a many-to-many custom field definition to the resource. When you pass the IDs of custom table records to link to the feature, the existing list of links will be replaced.  Examples of linking custom objects to resources with a many-to-many `customer` field:  - [Products](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_product) - [Releases](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_release) - [Features](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_feature) - [Ideas](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_idea) - [Initiatives](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_initiative) - [Goals](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_goal) - [Organizations](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_organization)  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -604,9 +608,9 @@ export const IdeasApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdPut(id: string, ideasPutRequest: IdeasPutRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdPut(id, ideasPutRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasApi.ideasByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasApi.ideasByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -629,9 +633,9 @@ export const IdeasApiFp = function(configuration?: Configuration) {
          */
         async ideasGet(page?: string, perPage?: string, q?: string, workflowStatus?: string, assignedToUser?: string, tag?: string, userId?: string, spam?: string, createdSince?: string, createdBefore?: string, updatedSince?: string, sort?: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasGet(page, perPage, q, workflowStatus, assignedToUser, tag, userId, spam, createdSince, createdBefore, updatedSince, sort, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasApi.ideasGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasApi.ideasGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -644,9 +648,9 @@ export const IdeasApiFp = function(configuration?: Configuration) {
          */
         async ideasRelatedGet(page?: string, q?: string, ideaPortalId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasRelatedGet(page, q, ideaPortalId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasApi.ideasRelatedGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasApi.ideasRelatedGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -670,9 +674,9 @@ export const IdeasApiFp = function(configuration?: Configuration) {
          */
         async productsByProductIdeasGet(productId: string, page?: string, perPage?: string, q?: string, workflowStatus?: string, assignedToUser?: string, tag?: string, userId?: string, spam?: string, createdSince?: string, createdBefore?: string, updatedSince?: string, sort?: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductIdeasGet(productId, page, perPage, q, workflowStatus, assignedToUser, tag, userId, spam, createdSince, createdBefore, updatedSince, sort, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasApi.productsByProductIdeasGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasApi.productsByProductIdeasGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Creates a new idea with basic details including initial vote count
@@ -684,9 +688,9 @@ export const IdeasApiFp = function(configuration?: Configuration) {
          */
         async productsByProductIdeasPost(productId: string, ideasPostRequest: IdeasPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductIdeasPost(productId, ideasPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasApi.productsByProductIdeasPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasApi.productsByProductIdeasPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -696,6 +700,8 @@ export const IdeasApiFp = function(configuration?: Configuration) {
  */
 export const IdeasApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IdeasApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -705,7 +711,7 @@ export const IdeasApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         ideasByIdDelete(requestParameters: IdeasApiIdeasByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.ideasByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -715,7 +721,7 @@ export const IdeasApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         ideasByIdGet(requestParameters: IdeasApiIdeasByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasGetResponse> {
-            return localVarFp.ideasByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -725,7 +731,7 @@ export const IdeasApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         ideasByIdPromotePut(requestParameters: IdeasApiIdeasByIdPromotePutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasPutResponse> {
-            return localVarFp.ideasByIdPromotePut(requestParameters.id, requestParameters.ideasPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdPromotePut(requestParameters.id, requestParameters.ideasPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Updates the idea identified by the path. Pass `custom_object_links` to replace its custom table record links.  Resources that can be linked to records from a custom table (called custom objects in the API) can be manipulated in a bulk ID-list format. To use custom table record links you must first add a many-to-many custom field definition to the resource. When you pass the IDs of custom table records to link to the feature, the existing list of links will be replaced.  Examples of linking custom objects to resources with a many-to-many `customer` field:  - [Products](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_product) - [Releases](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_release) - [Features](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_feature) - [Ideas](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_idea) - [Initiatives](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_initiative) - [Goals](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_a_goal) - [Organizations](/api/resources/custom_table_record_links/create_a_custom_table_record_link_associated_with_an_organization)  **[Custom tables](https://www.aha.io/support/roadmaps/strategic-roadmaps/customizations/custom-tables) are an Enterprise+ exclusive feature.**
@@ -735,7 +741,7 @@ export const IdeasApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         ideasByIdPut(requestParameters: IdeasApiIdeasByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasPutResponse> {
-            return localVarFp.ideasByIdPut(requestParameters.id, requestParameters.ideasPutRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdPut(requestParameters.id, requestParameters.ideasPutRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -745,7 +751,7 @@ export const IdeasApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         ideasGet(requestParameters: IdeasApiIdeasGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeasGetResponse> {
-            return localVarFp.ideasGet(requestParameters.page, requestParameters.perPage, requestParameters.q, requestParameters.workflowStatus, requestParameters.assignedToUser, requestParameters.tag, requestParameters.userId, requestParameters.spam, requestParameters.createdSince, requestParameters.createdBefore, requestParameters.updatedSince, requestParameters.sort, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasGet(requestParameters.page, requestParameters.perPage, requestParameters.q, requestParameters.workflowStatus, requestParameters.assignedToUser, requestParameters.tag, requestParameters.userId, requestParameters.spam, requestParameters.createdSince, requestParameters.createdBefore, requestParameters.updatedSince, requestParameters.sort, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -755,7 +761,7 @@ export const IdeasApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         ideasRelatedGet(requestParameters: IdeasApiIdeasRelatedGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeasGetResponse> {
-            return localVarFp.ideasRelatedGet(requestParameters.page, requestParameters.q, requestParameters.ideaPortalId, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasRelatedGet(requestParameters.page, requestParameters.q, requestParameters.ideaPortalId, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * When creating an idea where the creator is an idea user we strongly suggest to provide the `submitted_idea_portal_id` attribute to the idea to ensure that the idea is created in the correct ideas portal and the user gets access to the portal.  If you don\'t want the idea to be submitted to any portal, you can skip this by setting `skip_portal: true` in the request body.
@@ -765,7 +771,7 @@ export const IdeasApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         productsByProductIdeasGet(requestParameters: IdeasApiProductsByProductIdeasGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasGetResponse> {
-            return localVarFp.productsByProductIdeasGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, requestParameters.q, requestParameters.workflowStatus, requestParameters.assignedToUser, requestParameters.tag, requestParameters.userId, requestParameters.spam, requestParameters.createdSince, requestParameters.createdBefore, requestParameters.updatedSince, requestParameters.sort, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductIdeasGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, requestParameters.q, requestParameters.workflowStatus, requestParameters.assignedToUser, requestParameters.tag, requestParameters.userId, requestParameters.spam, requestParameters.createdSince, requestParameters.createdBefore, requestParameters.updatedSince, requestParameters.sort, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Creates a new idea with basic details including initial vote count
@@ -775,7 +781,7 @@ export const IdeasApiFactory = function (configuration?: Configuration, basePath
          * @throws {RequiredError}
          */
         productsByProductIdeasPost(requestParameters: IdeasApiProductsByProductIdeasPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasPostResponse> {
-            return localVarFp.productsByProductIdeasPost(requestParameters.productId, requestParameters.ideasPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductIdeasPost(requestParameters.productId, requestParameters.ideasPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -1005,7 +1011,7 @@ export class IdeasApi extends BaseAPI implements IdeasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdDelete(requestParameters: IdeasApiIdeasByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdDelete(requestParameters: IdeasApiIdeasByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return IdeasApiFp(this.configuration).ideasByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1016,7 +1022,7 @@ export class IdeasApi extends BaseAPI implements IdeasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdGet(requestParameters: IdeasApiIdeasByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdGet(requestParameters: IdeasApiIdeasByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasGetResponse> {
         return IdeasApiFp(this.configuration).ideasByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1027,7 +1033,7 @@ export class IdeasApi extends BaseAPI implements IdeasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdPromotePut(requestParameters: IdeasApiIdeasByIdPromotePutRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdPromotePut(requestParameters: IdeasApiIdeasByIdPromotePutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasPutResponse> {
         return IdeasApiFp(this.configuration).ideasByIdPromotePut(requestParameters.id, requestParameters.ideasPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1038,7 +1044,7 @@ export class IdeasApi extends BaseAPI implements IdeasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdPut(requestParameters: IdeasApiIdeasByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdPut(requestParameters: IdeasApiIdeasByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasPutResponse> {
         return IdeasApiFp(this.configuration).ideasByIdPut(requestParameters.id, requestParameters.ideasPutRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1049,7 +1055,7 @@ export class IdeasApi extends BaseAPI implements IdeasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasGet(requestParameters: IdeasApiIdeasGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public ideasGet(requestParameters: IdeasApiIdeasGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeasGetResponse> {
         return IdeasApiFp(this.configuration).ideasGet(requestParameters.page, requestParameters.perPage, requestParameters.q, requestParameters.workflowStatus, requestParameters.assignedToUser, requestParameters.tag, requestParameters.userId, requestParameters.spam, requestParameters.createdSince, requestParameters.createdBefore, requestParameters.updatedSince, requestParameters.sort, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1060,7 +1066,7 @@ export class IdeasApi extends BaseAPI implements IdeasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasRelatedGet(requestParameters: IdeasApiIdeasRelatedGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public ideasRelatedGet(requestParameters: IdeasApiIdeasRelatedGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeasGetResponse> {
         return IdeasApiFp(this.configuration).ideasRelatedGet(requestParameters.page, requestParameters.q, requestParameters.ideaPortalId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1071,7 +1077,7 @@ export class IdeasApi extends BaseAPI implements IdeasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductIdeasGet(requestParameters: IdeasApiProductsByProductIdeasGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductIdeasGet(requestParameters: IdeasApiProductsByProductIdeasGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasGetResponse> {
         return IdeasApiFp(this.configuration).productsByProductIdeasGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, requestParameters.q, requestParameters.workflowStatus, requestParameters.assignedToUser, requestParameters.tag, requestParameters.userId, requestParameters.spam, requestParameters.createdSince, requestParameters.createdBefore, requestParameters.updatedSince, requestParameters.sort, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1082,7 +1088,7 @@ export class IdeasApi extends BaseAPI implements IdeasApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductIdeasPost(requestParameters: IdeasApiProductsByProductIdeasPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductIdeasPost(requestParameters: IdeasApiProductsByProductIdeasPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasPostResponse> {
         return IdeasApiFp(this.configuration).productsByProductIdeasPost(requestParameters.productId, requestParameters.ideasPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

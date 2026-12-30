@@ -29,6 +29,7 @@ import type { AssistantusageGetResponse } from '../model';
  * AssistantUsageApi - axios parameter creator
  */
 export const AssistantUsageApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Retrieve per-user AI assistant activity to monitor adoption trends and export daily usage snapshots.
@@ -44,12 +45,12 @@ export const AssistantUsageApiAxiosParamCreator = function (configuration?: Conf
             const localVarPath = `/usage/assistant_users`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -57,11 +58,11 @@ export const AssistantUsageApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -82,8 +83,8 @@ export const AssistantUsageApiAxiosParamCreator = function (configuration?: Conf
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -98,6 +99,9 @@ export const AssistantUsageApiAxiosParamCreator = function (configuration?: Conf
  */
 export const AssistantUsageApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AssistantUsageApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Retrieve per-user AI assistant activity to monitor adoption trends and export daily usage snapshots.
@@ -111,9 +115,9 @@ export const AssistantUsageApiFp = function(configuration?: Configuration) {
          */
         async usageAssistantUsersGet(page?: string, perPage?: string, startAt?: string, endAt?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AssistantusageGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usageAssistantUsersGet(page, perPage, startAt, endAt, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AssistantUsageApi.usageAssistantUsersGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AssistantUsageApi.usageAssistantUsersGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -123,6 +127,8 @@ export const AssistantUsageApiFp = function(configuration?: Configuration) {
  */
 export const AssistantUsageApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = AssistantUsageApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Retrieve per-user AI assistant activity to monitor adoption trends and export daily usage snapshots.
@@ -132,7 +138,7 @@ export const AssistantUsageApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         usageAssistantUsersGet(requestParameters: AssistantUsageApiUsageAssistantUsersGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AssistantusageGetResponse> {
-            return localVarFp.usageAssistantUsersGet(requestParameters.page, requestParameters.perPage, requestParameters.startAt, requestParameters.endAt, options).then((request) => request(axios, basePath));
+            return localVarFp.usageAssistantUsersGet(requestParameters.page, requestParameters.perPage, requestParameters.startAt, requestParameters.endAt, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -176,7 +182,7 @@ export class AssistantUsageApi extends BaseAPI implements AssistantUsageApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public usageAssistantUsersGet(requestParameters: AssistantUsageApiUsageAssistantUsersGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public usageAssistantUsersGet(requestParameters: AssistantUsageApiUsageAssistantUsersGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AssistantusageGetResponse> {
         return AssistantUsageApiFp(this.configuration).usageAssistantUsersGet(requestParameters.page, requestParameters.perPage, requestParameters.startAt, requestParameters.endAt, options).then((request) => request(this.axios, this.basePath));
     }
 }

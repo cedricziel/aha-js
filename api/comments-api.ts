@@ -33,6 +33,7 @@ import type { CommentsPutResponse } from '../model';
  * CommentsApi - axios parameter creator
  */
 export const CommentsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -48,12 +49,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -61,16 +62,16 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -92,12 +93,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -105,11 +106,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (fields !== undefined) {
                 localVarQueryParameter['fields'] = fields;
@@ -118,8 +119,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -143,12 +144,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -156,19 +157,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -191,12 +192,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{epic_id}', encodeURIComponent(String(epicId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -204,11 +205,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -221,8 +222,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -246,12 +247,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{epic_id}', encodeURIComponent(String(epicId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -259,19 +260,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -294,12 +295,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{feature_id}', encodeURIComponent(String(featureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -307,11 +308,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -324,8 +325,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -349,12 +350,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{feature_id}', encodeURIComponent(String(featureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -362,19 +363,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -397,12 +398,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{goal_id}', encodeURIComponent(String(goalId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -410,11 +411,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -427,8 +428,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -452,12 +453,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{goal_id}', encodeURIComponent(String(goalId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -465,19 +466,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -500,12 +501,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -513,11 +514,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -530,8 +531,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -555,12 +556,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -568,19 +569,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -603,12 +604,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{initiative_id}', encodeURIComponent(String(initiativeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -616,11 +617,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -633,8 +634,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -658,12 +659,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{initiative_id}', encodeURIComponent(String(initiativeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -671,19 +672,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -706,12 +707,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{page_id}', encodeURIComponent(String(pageId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -719,11 +720,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -736,8 +737,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -761,12 +762,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{page_id}', encodeURIComponent(String(pageId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -774,19 +775,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -810,12 +811,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{project_id}', encodeURIComponent(String(projectId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -823,11 +824,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -844,8 +845,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -868,12 +869,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{release_phase_id}', encodeURIComponent(String(releasePhaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -881,11 +882,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -898,8 +899,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -923,12 +924,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{release_phase_id}', encodeURIComponent(String(releasePhaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -936,19 +937,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -971,12 +972,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{release_id}', encodeURIComponent(String(releaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -984,11 +985,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -1001,8 +1002,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1026,12 +1027,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{release_id}', encodeURIComponent(String(releaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -1039,19 +1040,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1074,12 +1075,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{requirement_id}', encodeURIComponent(String(requirementId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -1087,11 +1088,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -1104,8 +1105,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1129,12 +1130,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{requirement_id}', encodeURIComponent(String(requirementId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -1142,19 +1143,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1177,12 +1178,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{task_id}', encodeURIComponent(String(taskId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -1190,11 +1191,11 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -1207,8 +1208,8 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1232,12 +1233,12 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
                 .replace('{task_id}', encodeURIComponent(String(taskId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -1245,19 +1246,19 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(commentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1272,6 +1273,9 @@ export const CommentsApiAxiosParamCreator = function (configuration?: Configurat
  */
 export const CommentsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CommentsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1282,9 +1286,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async commentsByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.commentsByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.commentsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.commentsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1296,9 +1300,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async commentsByIdGet(id: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.commentsByIdGet(id, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.commentsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.commentsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1310,9 +1314,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async commentsByIdPut(id: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.commentsByIdPut(id, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.commentsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.commentsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1325,9 +1329,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async epicsByEpicCommentsGet(epicId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByEpicCommentsGet(epicId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.epicsByEpicCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.epicsByEpicCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1339,9 +1343,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async epicsByEpicCommentsPost(epicId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByEpicCommentsPost(epicId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.epicsByEpicCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.epicsByEpicCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1354,9 +1358,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async featuresByFeatureCommentsGet(featureId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureCommentsGet(featureId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.featuresByFeatureCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.featuresByFeatureCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1368,9 +1372,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async featuresByFeatureCommentsPost(featureId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureCommentsPost(featureId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.featuresByFeatureCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.featuresByFeatureCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1383,9 +1387,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async goalsByGoalCommentsGet(goalId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.goalsByGoalCommentsGet(goalId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.goalsByGoalCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.goalsByGoalCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1397,9 +1401,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async goalsByGoalCommentsPost(goalId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.goalsByGoalCommentsPost(goalId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.goalsByGoalCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.goalsByGoalCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1412,9 +1416,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaCommentsGet(ideaId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaCommentsGet(ideaId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.ideasByIdeaCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.ideasByIdeaCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1426,9 +1430,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaCommentsPost(ideaId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaCommentsPost(ideaId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.ideasByIdeaCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.ideasByIdeaCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1441,9 +1445,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async initiativesByInitiativeCommentsGet(initiativeId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesByInitiativeCommentsGet(initiativeId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.initiativesByInitiativeCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.initiativesByInitiativeCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1455,9 +1459,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async initiativesByInitiativeCommentsPost(initiativeId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesByInitiativeCommentsPost(initiativeId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.initiativesByInitiativeCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.initiativesByInitiativeCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1470,9 +1474,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async pagesByPageCommentsGet(pageId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.pagesByPageCommentsGet(pageId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.pagesByPageCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.pagesByPageCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1484,9 +1488,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async pagesByPageCommentsPost(pageId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.pagesByPageCommentsPost(pageId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.pagesByPageCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.pagesByPageCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1500,9 +1504,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async productsByProjectCommentsGet(projectId: string, page?: string, perPage?: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProjectCommentsGet(projectId, page, perPage, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.productsByProjectCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.productsByProjectCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1515,9 +1519,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async releasePhasesByReleasePhaseCommentsGet(releasePhaseId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasePhasesByReleasePhaseCommentsGet(releasePhaseId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.releasePhasesByReleasePhaseCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.releasePhasesByReleasePhaseCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1529,9 +1533,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async releasePhasesByReleasePhaseCommentsPost(releasePhaseId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasePhasesByReleasePhaseCommentsPost(releasePhaseId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.releasePhasesByReleasePhaseCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.releasePhasesByReleasePhaseCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1544,9 +1548,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async releasesByReleaseCommentsGet(releaseId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesByReleaseCommentsGet(releaseId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.releasesByReleaseCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.releasesByReleaseCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1558,9 +1562,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async releasesByReleaseCommentsPost(releaseId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesByReleaseCommentsPost(releaseId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.releasesByReleaseCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.releasesByReleaseCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1573,9 +1577,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async requirementsByRequirementCommentsGet(requirementId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.requirementsByRequirementCommentsGet(requirementId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.requirementsByRequirementCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.requirementsByRequirementCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1587,9 +1591,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async requirementsByRequirementCommentsPost(requirementId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.requirementsByRequirementCommentsPost(requirementId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.requirementsByRequirementCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.requirementsByRequirementCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1602,9 +1606,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async tasksByTaskCommentsGet(taskId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tasksByTaskCommentsGet(taskId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.tasksByTaskCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.tasksByTaskCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1616,9 +1620,9 @@ export const CommentsApiFp = function(configuration?: Configuration) {
          */
         async tasksByTaskCommentsPost(taskId: string, commentsPostRequest: CommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tasksByTaskCommentsPost(taskId, commentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CommentsApi.tasksByTaskCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CommentsApi.tasksByTaskCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -1628,6 +1632,8 @@ export const CommentsApiFp = function(configuration?: Configuration) {
  */
 export const CommentsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CommentsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1637,7 +1643,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         commentsByIdDelete(requestParameters: CommentsApiCommentsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.commentsByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.commentsByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1647,7 +1653,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         commentsByIdGet(requestParameters: CommentsApiCommentsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.commentsByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.commentsByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1657,7 +1663,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         commentsByIdPut(requestParameters: CommentsApiCommentsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPutResponse> {
-            return localVarFp.commentsByIdPut(requestParameters.id, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.commentsByIdPut(requestParameters.id, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1667,7 +1673,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         epicsByEpicCommentsGet(requestParameters: CommentsApiEpicsByEpicCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.epicsByEpicCommentsGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByEpicCommentsGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1677,7 +1683,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         epicsByEpicCommentsPost(requestParameters: CommentsApiEpicsByEpicCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.epicsByEpicCommentsPost(requestParameters.epicId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByEpicCommentsPost(requestParameters.epicId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1687,7 +1693,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         featuresByFeatureCommentsGet(requestParameters: CommentsApiFeaturesByFeatureCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.featuresByFeatureCommentsGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureCommentsGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1697,7 +1703,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         featuresByFeatureCommentsPost(requestParameters: CommentsApiFeaturesByFeatureCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.featuresByFeatureCommentsPost(requestParameters.featureId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureCommentsPost(requestParameters.featureId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1707,7 +1713,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         goalsByGoalCommentsGet(requestParameters: CommentsApiGoalsByGoalCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.goalsByGoalCommentsGet(requestParameters.goalId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.goalsByGoalCommentsGet(requestParameters.goalId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1717,7 +1723,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         goalsByGoalCommentsPost(requestParameters: CommentsApiGoalsByGoalCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.goalsByGoalCommentsPost(requestParameters.goalId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.goalsByGoalCommentsPost(requestParameters.goalId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1727,7 +1733,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         ideasByIdeaCommentsGet(requestParameters: CommentsApiIdeasByIdeaCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.ideasByIdeaCommentsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaCommentsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1737,7 +1743,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         ideasByIdeaCommentsPost(requestParameters: CommentsApiIdeasByIdeaCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.ideasByIdeaCommentsPost(requestParameters.ideaId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaCommentsPost(requestParameters.ideaId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1747,7 +1753,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         initiativesByInitiativeCommentsGet(requestParameters: CommentsApiInitiativesByInitiativeCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.initiativesByInitiativeCommentsGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesByInitiativeCommentsGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1757,7 +1763,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         initiativesByInitiativeCommentsPost(requestParameters: CommentsApiInitiativesByInitiativeCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.initiativesByInitiativeCommentsPost(requestParameters.initiativeId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesByInitiativeCommentsPost(requestParameters.initiativeId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1767,7 +1773,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         pagesByPageCommentsGet(requestParameters: CommentsApiPagesByPageCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.pagesByPageCommentsGet(requestParameters.pageId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.pagesByPageCommentsGet(requestParameters.pageId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1777,7 +1783,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         pagesByPageCommentsPost(requestParameters: CommentsApiPagesByPageCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.pagesByPageCommentsPost(requestParameters.pageId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.pagesByPageCommentsPost(requestParameters.pageId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1787,7 +1793,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         productsByProjectCommentsGet(requestParameters: CommentsApiProductsByProjectCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.productsByProjectCommentsGet(requestParameters.projectId, requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProjectCommentsGet(requestParameters.projectId, requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1797,7 +1803,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         releasePhasesByReleasePhaseCommentsGet(requestParameters: CommentsApiReleasePhasesByReleasePhaseCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.releasePhasesByReleasePhaseCommentsGet(requestParameters.releasePhaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.releasePhasesByReleasePhaseCommentsGet(requestParameters.releasePhaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1807,7 +1813,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         releasePhasesByReleasePhaseCommentsPost(requestParameters: CommentsApiReleasePhasesByReleasePhaseCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.releasePhasesByReleasePhaseCommentsPost(requestParameters.releasePhaseId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.releasePhasesByReleasePhaseCommentsPost(requestParameters.releasePhaseId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1817,7 +1823,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         releasesByReleaseCommentsGet(requestParameters: CommentsApiReleasesByReleaseCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.releasesByReleaseCommentsGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesByReleaseCommentsGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1827,7 +1833,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         releasesByReleaseCommentsPost(requestParameters: CommentsApiReleasesByReleaseCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.releasesByReleaseCommentsPost(requestParameters.releaseId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesByReleaseCommentsPost(requestParameters.releaseId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1837,7 +1843,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         requirementsByRequirementCommentsGet(requestParameters: CommentsApiRequirementsByRequirementCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.requirementsByRequirementCommentsGet(requestParameters.requirementId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.requirementsByRequirementCommentsGet(requestParameters.requirementId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1847,7 +1853,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         requirementsByRequirementCommentsPost(requestParameters: CommentsApiRequirementsByRequirementCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.requirementsByRequirementCommentsPost(requestParameters.requirementId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.requirementsByRequirementCommentsPost(requestParameters.requirementId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1857,7 +1863,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         tasksByTaskCommentsGet(requestParameters: CommentsApiTasksByTaskCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
-            return localVarFp.tasksByTaskCommentsGet(requestParameters.taskId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.tasksByTaskCommentsGet(requestParameters.taskId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Comments can be added to and listed as a sub-resource on any resource that supports them. These resources support comments:  - [Features](/api/resources/comments/list_comments_on_a_feature) - [Epics](/api/resources/comments/list_comments_on_an_epic) - [Requirements](/api/resources/comments/list_comments_on_a_requirement) - [Ideas](/api/resources/comments/list_comments_on_an_idea) - [Initiatives](/api/resources/comments/list_comments_on_an_initiative) - [Goals](/api/resources/comments/list_comments_on_a_goal) - [Releases](/api/resources/comments/list_comments_on_a_release) - [Release phases](/api/resources/comments/list_comments_on_a_release_phase) - [To-dos](/api/resources/comments/list_comments_on_a_to-do)  They can be listed [product-wide](/api/resources/comments/list_comments_in_a_product), or retrieved from anywhere in the system using the root [comments resource](/api/resources/comments/get_a_specific_comment).  To reply to a comment, specify the parent_comment_id when creating a comment. The parent must be a top-level comment on the same resource; replies to replies are not supported.
@@ -1867,7 +1873,7 @@ export const CommentsApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         tasksByTaskCommentsPost(requestParameters: CommentsApiTasksByTaskCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
-            return localVarFp.tasksByTaskCommentsPost(requestParameters.taskId, requestParameters.commentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.tasksByTaskCommentsPost(requestParameters.taskId, requestParameters.commentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -2415,7 +2421,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public commentsByIdDelete(requestParameters: CommentsApiCommentsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public commentsByIdDelete(requestParameters: CommentsApiCommentsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return CommentsApiFp(this.configuration).commentsByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2426,7 +2432,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public commentsByIdGet(requestParameters: CommentsApiCommentsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public commentsByIdGet(requestParameters: CommentsApiCommentsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).commentsByIdGet(requestParameters.id, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2437,7 +2443,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public commentsByIdPut(requestParameters: CommentsApiCommentsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public commentsByIdPut(requestParameters: CommentsApiCommentsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPutResponse> {
         return CommentsApiFp(this.configuration).commentsByIdPut(requestParameters.id, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2448,7 +2454,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByEpicCommentsGet(requestParameters: CommentsApiEpicsByEpicCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public epicsByEpicCommentsGet(requestParameters: CommentsApiEpicsByEpicCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).epicsByEpicCommentsGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2459,7 +2465,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByEpicCommentsPost(requestParameters: CommentsApiEpicsByEpicCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public epicsByEpicCommentsPost(requestParameters: CommentsApiEpicsByEpicCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).epicsByEpicCommentsPost(requestParameters.epicId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2470,7 +2476,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureCommentsGet(requestParameters: CommentsApiFeaturesByFeatureCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureCommentsGet(requestParameters: CommentsApiFeaturesByFeatureCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).featuresByFeatureCommentsGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2481,7 +2487,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureCommentsPost(requestParameters: CommentsApiFeaturesByFeatureCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureCommentsPost(requestParameters: CommentsApiFeaturesByFeatureCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).featuresByFeatureCommentsPost(requestParameters.featureId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2492,7 +2498,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public goalsByGoalCommentsGet(requestParameters: CommentsApiGoalsByGoalCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public goalsByGoalCommentsGet(requestParameters: CommentsApiGoalsByGoalCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).goalsByGoalCommentsGet(requestParameters.goalId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2503,7 +2509,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public goalsByGoalCommentsPost(requestParameters: CommentsApiGoalsByGoalCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public goalsByGoalCommentsPost(requestParameters: CommentsApiGoalsByGoalCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).goalsByGoalCommentsPost(requestParameters.goalId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2514,7 +2520,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaCommentsGet(requestParameters: CommentsApiIdeasByIdeaCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaCommentsGet(requestParameters: CommentsApiIdeasByIdeaCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).ideasByIdeaCommentsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2525,7 +2531,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaCommentsPost(requestParameters: CommentsApiIdeasByIdeaCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaCommentsPost(requestParameters: CommentsApiIdeasByIdeaCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).ideasByIdeaCommentsPost(requestParameters.ideaId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2536,7 +2542,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesByInitiativeCommentsGet(requestParameters: CommentsApiInitiativesByInitiativeCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public initiativesByInitiativeCommentsGet(requestParameters: CommentsApiInitiativesByInitiativeCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).initiativesByInitiativeCommentsGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2547,7 +2553,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesByInitiativeCommentsPost(requestParameters: CommentsApiInitiativesByInitiativeCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public initiativesByInitiativeCommentsPost(requestParameters: CommentsApiInitiativesByInitiativeCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).initiativesByInitiativeCommentsPost(requestParameters.initiativeId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2558,7 +2564,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public pagesByPageCommentsGet(requestParameters: CommentsApiPagesByPageCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public pagesByPageCommentsGet(requestParameters: CommentsApiPagesByPageCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).pagesByPageCommentsGet(requestParameters.pageId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2569,7 +2575,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public pagesByPageCommentsPost(requestParameters: CommentsApiPagesByPageCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public pagesByPageCommentsPost(requestParameters: CommentsApiPagesByPageCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).pagesByPageCommentsPost(requestParameters.pageId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2580,7 +2586,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProjectCommentsGet(requestParameters: CommentsApiProductsByProjectCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProjectCommentsGet(requestParameters: CommentsApiProductsByProjectCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).productsByProjectCommentsGet(requestParameters.projectId, requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2591,7 +2597,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasePhasesByReleasePhaseCommentsGet(requestParameters: CommentsApiReleasePhasesByReleasePhaseCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public releasePhasesByReleasePhaseCommentsGet(requestParameters: CommentsApiReleasePhasesByReleasePhaseCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).releasePhasesByReleasePhaseCommentsGet(requestParameters.releasePhaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2602,7 +2608,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasePhasesByReleasePhaseCommentsPost(requestParameters: CommentsApiReleasePhasesByReleasePhaseCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public releasePhasesByReleasePhaseCommentsPost(requestParameters: CommentsApiReleasePhasesByReleasePhaseCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).releasePhasesByReleasePhaseCommentsPost(requestParameters.releasePhaseId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2613,7 +2619,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesByReleaseCommentsGet(requestParameters: CommentsApiReleasesByReleaseCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public releasesByReleaseCommentsGet(requestParameters: CommentsApiReleasesByReleaseCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).releasesByReleaseCommentsGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2624,7 +2630,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesByReleaseCommentsPost(requestParameters: CommentsApiReleasesByReleaseCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public releasesByReleaseCommentsPost(requestParameters: CommentsApiReleasesByReleaseCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).releasesByReleaseCommentsPost(requestParameters.releaseId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2635,7 +2641,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public requirementsByRequirementCommentsGet(requestParameters: CommentsApiRequirementsByRequirementCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public requirementsByRequirementCommentsGet(requestParameters: CommentsApiRequirementsByRequirementCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).requirementsByRequirementCommentsGet(requestParameters.requirementId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2646,7 +2652,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public requirementsByRequirementCommentsPost(requestParameters: CommentsApiRequirementsByRequirementCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public requirementsByRequirementCommentsPost(requestParameters: CommentsApiRequirementsByRequirementCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).requirementsByRequirementCommentsPost(requestParameters.requirementId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2657,7 +2663,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public tasksByTaskCommentsGet(requestParameters: CommentsApiTasksByTaskCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public tasksByTaskCommentsGet(requestParameters: CommentsApiTasksByTaskCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsGetResponse> {
         return CommentsApiFp(this.configuration).tasksByTaskCommentsGet(requestParameters.taskId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2668,7 +2674,7 @@ export class CommentsApi extends BaseAPI implements CommentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public tasksByTaskCommentsPost(requestParameters: CommentsApiTasksByTaskCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public tasksByTaskCommentsPost(requestParameters: CommentsApiTasksByTaskCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CommentsPostResponse> {
         return CommentsApiFp(this.configuration).tasksByTaskCommentsPost(requestParameters.taskId, requestParameters.commentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

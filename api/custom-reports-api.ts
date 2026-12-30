@@ -27,6 +27,7 @@ import type { CustomreportsGetResponse } from '../model';
  * CustomReportsApi - axios parameter creator
  */
 export const CustomReportsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * The list view responds with a JSON object with three attributes: pagination, columns, and rows.  The columns attribute is an array of objects that give detailed information about the columns of the list. The objects include the name of the table, the field, and a human readable title attribute.  The rows attribute is an of array of arrays. Each object within the inner array contains the value of that for a specific column. Each object contains attributes for various representations of the data. The fields are:    - `id`: The unique id of the object   - `plain_value`: A string representation of the object   - `html_value`: An HTML representation of the object. This is the same HTML that   is used in Aha! to represent the value in our reports.   - `rich_value`: If the object is a reference to another object (such as a tag),   the, this will be the object representation. For instance, a tag would be   representated as:   ```   {     id: \"6013053275679792248\",     name: \"API\"   }   ```  The third attribute is pagination. This works like everywhere else in the Aha! API and is documented [here](/api#pagination).
@@ -45,12 +46,12 @@ export const CustomReportsApiAxiosParamCreator = function (configuration?: Confi
                 .replace('{report_id}', encodeURIComponent(String(reportId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -58,11 +59,11 @@ export const CustomReportsApiAxiosParamCreator = function (configuration?: Confi
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -79,8 +80,8 @@ export const CustomReportsApiAxiosParamCreator = function (configuration?: Confi
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -95,6 +96,9 @@ export const CustomReportsApiAxiosParamCreator = function (configuration?: Confi
  */
 export const CustomReportsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CustomReportsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * The list view responds with a JSON object with three attributes: pagination, columns, and rows.  The columns attribute is an array of objects that give detailed information about the columns of the list. The objects include the name of the table, the field, and a human readable title attribute.  The rows attribute is an of array of arrays. Each object within the inner array contains the value of that for a specific column. Each object contains attributes for various representations of the data. The fields are:    - `id`: The unique id of the object   - `plain_value`: A string representation of the object   - `html_value`: An HTML representation of the object. This is the same HTML that   is used in Aha! to represent the value in our reports.   - `rich_value`: If the object is a reference to another object (such as a tag),   the, this will be the object representation. For instance, a tag would be   representated as:   ```   {     id: \"6013053275679792248\",     name: \"API\"   }   ```  The third attribute is pagination. This works like everywhere else in the Aha! API and is documented [here](/api#pagination).
@@ -108,9 +112,9 @@ export const CustomReportsApiFp = function(configuration?: Configuration) {
          */
         async bookmarksCustomPivotsByReportGet(reportId: string, page?: string, perPage?: string, view?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CustomreportsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.bookmarksCustomPivotsByReportGet(reportId, page, perPage, view, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CustomReportsApi.bookmarksCustomPivotsByReportGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CustomReportsApi.bookmarksCustomPivotsByReportGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -120,6 +124,8 @@ export const CustomReportsApiFp = function(configuration?: Configuration) {
  */
 export const CustomReportsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CustomReportsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * The list view responds with a JSON object with three attributes: pagination, columns, and rows.  The columns attribute is an array of objects that give detailed information about the columns of the list. The objects include the name of the table, the field, and a human readable title attribute.  The rows attribute is an of array of arrays. Each object within the inner array contains the value of that for a specific column. Each object contains attributes for various representations of the data. The fields are:    - `id`: The unique id of the object   - `plain_value`: A string representation of the object   - `html_value`: An HTML representation of the object. This is the same HTML that   is used in Aha! to represent the value in our reports.   - `rich_value`: If the object is a reference to another object (such as a tag),   the, this will be the object representation. For instance, a tag would be   representated as:   ```   {     id: \"6013053275679792248\",     name: \"API\"   }   ```  The third attribute is pagination. This works like everywhere else in the Aha! API and is documented [here](/api#pagination).
@@ -129,7 +135,7 @@ export const CustomReportsApiFactory = function (configuration?: Configuration, 
          * @throws {RequiredError}
          */
         bookmarksCustomPivotsByReportGet(requestParameters: CustomReportsApiBookmarksCustomPivotsByReportGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomreportsGetResponse> {
-            return localVarFp.bookmarksCustomPivotsByReportGet(requestParameters.reportId, requestParameters.page, requestParameters.perPage, requestParameters.view, options).then((request) => request(axios, basePath));
+            return localVarFp.bookmarksCustomPivotsByReportGet(requestParameters.reportId, requestParameters.page, requestParameters.perPage, requestParameters.view, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -176,7 +182,7 @@ export class CustomReportsApi extends BaseAPI implements CustomReportsApiInterfa
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public bookmarksCustomPivotsByReportGet(requestParameters: CustomReportsApiBookmarksCustomPivotsByReportGetRequest, options?: RawAxiosRequestConfig) {
+    public bookmarksCustomPivotsByReportGet(requestParameters: CustomReportsApiBookmarksCustomPivotsByReportGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CustomreportsGetResponse> {
         return CustomReportsApiFp(this.configuration).bookmarksCustomPivotsByReportGet(requestParameters.reportId, requestParameters.page, requestParameters.perPage, requestParameters.view, options).then((request) => request(this.axios, this.basePath));
     }
 }

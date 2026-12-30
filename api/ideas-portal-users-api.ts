@@ -33,6 +33,7 @@ import type { IdeasportalusersPutResponse } from '../model';
  * IdeasPortalUsersApi - axios parameter creator
  */
 export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -52,12 +53,12 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -65,16 +66,16 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -99,12 +100,12 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -112,17 +113,17 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -150,12 +151,12 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -163,19 +164,19 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideasportalusersPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideasportalusersPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -201,12 +202,12 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
                 .replace('{idea_portal_id}', encodeURIComponent(String(ideaPortalId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -214,11 +215,11 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -243,8 +244,8 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -268,12 +269,12 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
                 .replace('{idea_portal_id}', encodeURIComponent(String(ideaPortalId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -281,19 +282,19 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideasportalusersPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideasportalusersPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -314,12 +315,12 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -327,17 +328,17 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -356,12 +357,12 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
             const localVarPath = `/portal_users`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -369,11 +370,11 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -386,8 +387,8 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -402,6 +403,9 @@ export const IdeasPortalUsersApiAxiosParamCreator = function (configuration?: Co
  */
 export const IdeasPortalUsersApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IdeasPortalUsersApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -413,9 +417,9 @@ export const IdeasPortalUsersApiFp = function(configuration?: Configuration) {
          */
         async ideaPortalsByIdeaPortalPortalUsersByIdDelete(ideaPortalId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaPortalsByIdeaPortalPortalUsersByIdDelete(ideaPortalId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -427,9 +431,9 @@ export const IdeasPortalUsersApiFp = function(configuration?: Configuration) {
          */
         async ideaPortalsByIdeaPortalPortalUsersByIdGet(ideaPortalId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasportalusersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaPortalsByIdeaPortalPortalUsersByIdGet(ideaPortalId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -442,9 +446,9 @@ export const IdeasPortalUsersApiFp = function(configuration?: Configuration) {
          */
         async ideaPortalsByIdeaPortalPortalUsersByIdPut(ideaPortalId: string, id: string, ideasportalusersPostRequest: IdeasportalusersPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasportalusersPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaPortalsByIdeaPortalPortalUsersByIdPut(ideaPortalId, id, ideasportalusersPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -460,9 +464,9 @@ export const IdeasPortalUsersApiFp = function(configuration?: Configuration) {
          */
         async ideaPortalsByIdeaPortalPortalUsersGet(ideaPortalId: string, page?: string, perPage?: string, ideaUserId?: string, hasPortalUserSubscriptions?: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasportalusersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaPortalsByIdeaPortalPortalUsersGet(ideaPortalId, page, perPage, ideaUserId, hasPortalUserSubscriptions, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -474,9 +478,9 @@ export const IdeasPortalUsersApiFp = function(configuration?: Configuration) {
          */
         async ideaPortalsByIdeaPortalPortalUsersPost(ideaPortalId: string, ideasportalusersPostRequest: IdeasportalusersPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasportalusersPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaPortalsByIdeaPortalPortalUsersPost(ideaPortalId, ideasportalusersPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasPortalUsersApi.ideaPortalsByIdeaPortalPortalUsersPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -487,9 +491,9 @@ export const IdeasPortalUsersApiFp = function(configuration?: Configuration) {
          */
         async portalUsersByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasportalusersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.portalUsersByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasPortalUsersApi.portalUsersByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasPortalUsersApi.portalUsersByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -501,9 +505,9 @@ export const IdeasPortalUsersApiFp = function(configuration?: Configuration) {
          */
         async portalUsersGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeasportalusersGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.portalUsersGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeasPortalUsersApi.portalUsersGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeasPortalUsersApi.portalUsersGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -513,6 +517,8 @@ export const IdeasPortalUsersApiFp = function(configuration?: Configuration) {
  */
 export const IdeasPortalUsersApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IdeasPortalUsersApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -522,7 +528,7 @@ export const IdeasPortalUsersApiFactory = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         ideaPortalsByIdeaPortalPortalUsersByIdDelete(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.ideaPortalsByIdeaPortalPortalUsersByIdDelete(requestParameters.ideaPortalId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaPortalsByIdeaPortalPortalUsersByIdDelete(requestParameters.ideaPortalId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -532,7 +538,7 @@ export const IdeasPortalUsersApiFactory = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         ideaPortalsByIdeaPortalPortalUsersByIdGet(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersGetResponse> {
-            return localVarFp.ideaPortalsByIdeaPortalPortalUsersByIdGet(requestParameters.ideaPortalId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaPortalsByIdeaPortalPortalUsersByIdGet(requestParameters.ideaPortalId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -542,7 +548,7 @@ export const IdeasPortalUsersApiFactory = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         ideaPortalsByIdeaPortalPortalUsersByIdPut(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersPutResponse> {
-            return localVarFp.ideaPortalsByIdeaPortalPortalUsersByIdPut(requestParameters.ideaPortalId, requestParameters.id, requestParameters.ideasportalusersPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaPortalsByIdeaPortalPortalUsersByIdPut(requestParameters.ideaPortalId, requestParameters.id, requestParameters.ideasportalusersPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -552,7 +558,7 @@ export const IdeasPortalUsersApiFactory = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         ideaPortalsByIdeaPortalPortalUsersGet(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersGetResponse> {
-            return localVarFp.ideaPortalsByIdeaPortalPortalUsersGet(requestParameters.ideaPortalId, requestParameters.page, requestParameters.perPage, requestParameters.ideaUserId, requestParameters.hasPortalUserSubscriptions, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaPortalsByIdeaPortalPortalUsersGet(requestParameters.ideaPortalId, requestParameters.page, requestParameters.perPage, requestParameters.ideaUserId, requestParameters.hasPortalUserSubscriptions, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -562,7 +568,7 @@ export const IdeasPortalUsersApiFactory = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         ideaPortalsByIdeaPortalPortalUsersPost(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersPostResponse> {
-            return localVarFp.ideaPortalsByIdeaPortalPortalUsersPost(requestParameters.ideaPortalId, requestParameters.ideasportalusersPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaPortalsByIdeaPortalPortalUsersPost(requestParameters.ideaPortalId, requestParameters.ideasportalusersPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -572,7 +578,7 @@ export const IdeasPortalUsersApiFactory = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         portalUsersByIdGet(requestParameters: IdeasPortalUsersApiPortalUsersByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersGetResponse> {
-            return localVarFp.portalUsersByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.portalUsersByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -582,7 +588,7 @@ export const IdeasPortalUsersApiFactory = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         portalUsersGet(requestParameters: IdeasPortalUsersApiPortalUsersGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersGetResponse> {
-            return localVarFp.portalUsersGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.portalUsersGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -765,7 +771,7 @@ export class IdeasPortalUsersApi extends BaseAPI implements IdeasPortalUsersApiI
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaPortalsByIdeaPortalPortalUsersByIdDelete(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public ideaPortalsByIdeaPortalPortalUsersByIdDelete(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return IdeasPortalUsersApiFp(this.configuration).ideaPortalsByIdeaPortalPortalUsersByIdDelete(requestParameters.ideaPortalId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -776,7 +782,7 @@ export class IdeasPortalUsersApi extends BaseAPI implements IdeasPortalUsersApiI
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaPortalsByIdeaPortalPortalUsersByIdGet(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public ideaPortalsByIdeaPortalPortalUsersByIdGet(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersGetResponse> {
         return IdeasPortalUsersApiFp(this.configuration).ideaPortalsByIdeaPortalPortalUsersByIdGet(requestParameters.ideaPortalId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -787,7 +793,7 @@ export class IdeasPortalUsersApi extends BaseAPI implements IdeasPortalUsersApiI
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaPortalsByIdeaPortalPortalUsersByIdPut(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public ideaPortalsByIdeaPortalPortalUsersByIdPut(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersPutResponse> {
         return IdeasPortalUsersApiFp(this.configuration).ideaPortalsByIdeaPortalPortalUsersByIdPut(requestParameters.ideaPortalId, requestParameters.id, requestParameters.ideasportalusersPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -798,7 +804,7 @@ export class IdeasPortalUsersApi extends BaseAPI implements IdeasPortalUsersApiI
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaPortalsByIdeaPortalPortalUsersGet(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersGetRequest, options?: RawAxiosRequestConfig) {
+    public ideaPortalsByIdeaPortalPortalUsersGet(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersGetResponse> {
         return IdeasPortalUsersApiFp(this.configuration).ideaPortalsByIdeaPortalPortalUsersGet(requestParameters.ideaPortalId, requestParameters.page, requestParameters.perPage, requestParameters.ideaUserId, requestParameters.hasPortalUserSubscriptions, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -809,7 +815,7 @@ export class IdeasPortalUsersApi extends BaseAPI implements IdeasPortalUsersApiI
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaPortalsByIdeaPortalPortalUsersPost(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersPostRequest, options?: RawAxiosRequestConfig) {
+    public ideaPortalsByIdeaPortalPortalUsersPost(requestParameters: IdeasPortalUsersApiIdeaPortalsByIdeaPortalPortalUsersPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersPostResponse> {
         return IdeasPortalUsersApiFp(this.configuration).ideaPortalsByIdeaPortalPortalUsersPost(requestParameters.ideaPortalId, requestParameters.ideasportalusersPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -820,7 +826,7 @@ export class IdeasPortalUsersApi extends BaseAPI implements IdeasPortalUsersApiI
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public portalUsersByIdGet(requestParameters: IdeasPortalUsersApiPortalUsersByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public portalUsersByIdGet(requestParameters: IdeasPortalUsersApiPortalUsersByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersGetResponse> {
         return IdeasPortalUsersApiFp(this.configuration).portalUsersByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -831,7 +837,7 @@ export class IdeasPortalUsersApi extends BaseAPI implements IdeasPortalUsersApiI
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public portalUsersGet(requestParameters: IdeasPortalUsersApiPortalUsersGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public portalUsersGet(requestParameters: IdeasPortalUsersApiPortalUsersGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeasportalusersGetResponse> {
         return IdeasPortalUsersApiFp(this.configuration).portalUsersGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

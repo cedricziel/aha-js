@@ -33,6 +33,7 @@ import type { WorkflowstatustimesPutResponse } from '../model';
  * WorkflowStatusTimesApi - axios parameter creator
  */
 export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -50,12 +51,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{epic_id}', encodeURIComponent(String(epicId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -63,11 +64,11 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -80,8 +81,8 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -105,12 +106,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{epic_id}', encodeURIComponent(String(epicId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -118,19 +119,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -153,12 +154,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{feature_id}', encodeURIComponent(String(featureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -166,11 +167,11 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -183,8 +184,8 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -208,12 +209,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{feature_id}', encodeURIComponent(String(featureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -221,19 +222,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -256,12 +257,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -269,11 +270,11 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -286,8 +287,8 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -311,12 +312,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -324,19 +325,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -359,12 +360,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{initiative_id}', encodeURIComponent(String(initiativeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -372,11 +373,11 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -389,8 +390,8 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -414,12 +415,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{initiative_id}', encodeURIComponent(String(initiativeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -427,19 +428,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -462,12 +463,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{key_result_id}', encodeURIComponent(String(keyResultId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -475,11 +476,11 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -492,8 +493,8 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -517,12 +518,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{key_result_id}', encodeURIComponent(String(keyResultId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -530,19 +531,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -565,12 +566,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{master_feature_id}', encodeURIComponent(String(masterFeatureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -578,11 +579,11 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -595,8 +596,8 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -620,12 +621,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{master_feature_id}', encodeURIComponent(String(masterFeatureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -633,19 +634,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -668,12 +669,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{page_id}', encodeURIComponent(String(pageId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -681,11 +682,11 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -698,8 +699,8 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -723,12 +724,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{page_id}', encodeURIComponent(String(pageId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -736,19 +737,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -771,12 +772,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{release_id}', encodeURIComponent(String(releaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -784,11 +785,11 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -801,8 +802,8 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -826,12 +827,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{release_id}', encodeURIComponent(String(releaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -839,19 +840,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -874,12 +875,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{requirement_id}', encodeURIComponent(String(requirementId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -887,11 +888,11 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -904,8 +905,8 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -929,12 +930,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{requirement_id}', encodeURIComponent(String(requirementId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -942,19 +943,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -975,12 +976,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -988,16 +989,16 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1018,12 +1019,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -1031,17 +1032,17 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1065,12 +1066,12 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -1078,19 +1079,19 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowstatustimesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1105,6 +1106,9 @@ export const WorkflowStatusTimesApiAxiosParamCreator = function (configuration?:
  */
 export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WorkflowStatusTimesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1117,9 +1121,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async epicsByEpicWorkflowStatusTimesGet(epicId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByEpicWorkflowStatusTimesGet(epicId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.epicsByEpicWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.epicsByEpicWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1131,9 +1135,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async epicsByEpicWorkflowStatusTimesPost(epicId: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByEpicWorkflowStatusTimesPost(epicId, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.epicsByEpicWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.epicsByEpicWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1146,9 +1150,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async featuresByFeatureWorkflowStatusTimesGet(featureId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureWorkflowStatusTimesGet(featureId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.featuresByFeatureWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.featuresByFeatureWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1160,9 +1164,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async featuresByFeatureWorkflowStatusTimesPost(featureId: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureWorkflowStatusTimesPost(featureId, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.featuresByFeatureWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.featuresByFeatureWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1175,9 +1179,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async ideasByIdeaWorkflowStatusTimesGet(ideaId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaWorkflowStatusTimesGet(ideaId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.ideasByIdeaWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.ideasByIdeaWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1189,9 +1193,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async ideasByIdeaWorkflowStatusTimesPost(ideaId: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaWorkflowStatusTimesPost(ideaId, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.ideasByIdeaWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.ideasByIdeaWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1204,9 +1208,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async initiativesByInitiativeWorkflowStatusTimesGet(initiativeId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesByInitiativeWorkflowStatusTimesGet(initiativeId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.initiativesByInitiativeWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.initiativesByInitiativeWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1218,9 +1222,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async initiativesByInitiativeWorkflowStatusTimesPost(initiativeId: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesByInitiativeWorkflowStatusTimesPost(initiativeId, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.initiativesByInitiativeWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.initiativesByInitiativeWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1233,9 +1237,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async keyResultsByKeyResultWorkflowStatusTimesGet(keyResultId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.keyResultsByKeyResultWorkflowStatusTimesGet(keyResultId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.keyResultsByKeyResultWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.keyResultsByKeyResultWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1247,9 +1251,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async keyResultsByKeyResultWorkflowStatusTimesPost(keyResultId: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.keyResultsByKeyResultWorkflowStatusTimesPost(keyResultId, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.keyResultsByKeyResultWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.keyResultsByKeyResultWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1262,9 +1266,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async masterFeaturesByMasterFeatureWorkflowStatusTimesGet(masterFeatureId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.masterFeaturesByMasterFeatureWorkflowStatusTimesGet(masterFeatureId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.masterFeaturesByMasterFeatureWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.masterFeaturesByMasterFeatureWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1276,9 +1280,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async masterFeaturesByMasterFeatureWorkflowStatusTimesPost(masterFeatureId: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.masterFeaturesByMasterFeatureWorkflowStatusTimesPost(masterFeatureId, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.masterFeaturesByMasterFeatureWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.masterFeaturesByMasterFeatureWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1291,9 +1295,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async pagesByPageWorkflowStatusTimesGet(pageId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.pagesByPageWorkflowStatusTimesGet(pageId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.pagesByPageWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.pagesByPageWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1305,9 +1309,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async pagesByPageWorkflowStatusTimesPost(pageId: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.pagesByPageWorkflowStatusTimesPost(pageId, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.pagesByPageWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.pagesByPageWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1320,9 +1324,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async releasesByReleaseWorkflowStatusTimesGet(releaseId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesByReleaseWorkflowStatusTimesGet(releaseId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.releasesByReleaseWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.releasesByReleaseWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1334,9 +1338,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async releasesByReleaseWorkflowStatusTimesPost(releaseId: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.releasesByReleaseWorkflowStatusTimesPost(releaseId, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.releasesByReleaseWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.releasesByReleaseWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1349,9 +1353,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async requirementsByRequirementWorkflowStatusTimesGet(requirementId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.requirementsByRequirementWorkflowStatusTimesGet(requirementId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.requirementsByRequirementWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.requirementsByRequirementWorkflowStatusTimesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1363,9 +1367,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async requirementsByRequirementWorkflowStatusTimesPost(requirementId: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.requirementsByRequirementWorkflowStatusTimesPost(requirementId, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.requirementsByRequirementWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.requirementsByRequirementWorkflowStatusTimesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1376,9 +1380,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async workflowStatusTimesByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.workflowStatusTimesByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.workflowStatusTimesByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.workflowStatusTimesByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1389,9 +1393,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async workflowStatusTimesByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.workflowStatusTimesByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.workflowStatusTimesByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.workflowStatusTimesByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1403,9 +1407,9 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
          */
         async workflowStatusTimesByIdPut(id: string, workflowstatustimesPostRequest: WorkflowstatustimesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowstatustimesPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.workflowStatusTimesByIdPut(id, workflowstatustimesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['WorkflowStatusTimesApi.workflowStatusTimesByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['WorkflowStatusTimesApi.workflowStatusTimesByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -1415,6 +1419,8 @@ export const WorkflowStatusTimesApiFp = function(configuration?: Configuration) 
  */
 export const WorkflowStatusTimesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = WorkflowStatusTimesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1424,7 +1430,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         epicsByEpicWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiEpicsByEpicWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.epicsByEpicWorkflowStatusTimesGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByEpicWorkflowStatusTimesGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1434,7 +1440,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         epicsByEpicWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiEpicsByEpicWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
-            return localVarFp.epicsByEpicWorkflowStatusTimesPost(requestParameters.epicId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByEpicWorkflowStatusTimesPost(requestParameters.epicId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1444,7 +1450,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         featuresByFeatureWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiFeaturesByFeatureWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.featuresByFeatureWorkflowStatusTimesGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureWorkflowStatusTimesGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1454,7 +1460,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         featuresByFeatureWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiFeaturesByFeatureWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
-            return localVarFp.featuresByFeatureWorkflowStatusTimesPost(requestParameters.featureId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureWorkflowStatusTimesPost(requestParameters.featureId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1464,7 +1470,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         ideasByIdeaWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiIdeasByIdeaWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.ideasByIdeaWorkflowStatusTimesGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaWorkflowStatusTimesGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1474,7 +1480,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         ideasByIdeaWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiIdeasByIdeaWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
-            return localVarFp.ideasByIdeaWorkflowStatusTimesPost(requestParameters.ideaId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaWorkflowStatusTimesPost(requestParameters.ideaId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1484,7 +1490,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         initiativesByInitiativeWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiInitiativesByInitiativeWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.initiativesByInitiativeWorkflowStatusTimesGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesByInitiativeWorkflowStatusTimesGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1494,7 +1500,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         initiativesByInitiativeWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiInitiativesByInitiativeWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
-            return localVarFp.initiativesByInitiativeWorkflowStatusTimesPost(requestParameters.initiativeId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesByInitiativeWorkflowStatusTimesPost(requestParameters.initiativeId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1504,7 +1510,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         keyResultsByKeyResultWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiKeyResultsByKeyResultWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.keyResultsByKeyResultWorkflowStatusTimesGet(requestParameters.keyResultId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.keyResultsByKeyResultWorkflowStatusTimesGet(requestParameters.keyResultId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1514,7 +1520,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         keyResultsByKeyResultWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiKeyResultsByKeyResultWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
-            return localVarFp.keyResultsByKeyResultWorkflowStatusTimesPost(requestParameters.keyResultId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.keyResultsByKeyResultWorkflowStatusTimesPost(requestParameters.keyResultId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1524,7 +1530,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         masterFeaturesByMasterFeatureWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiMasterFeaturesByMasterFeatureWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.masterFeaturesByMasterFeatureWorkflowStatusTimesGet(requestParameters.masterFeatureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.masterFeaturesByMasterFeatureWorkflowStatusTimesGet(requestParameters.masterFeatureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1534,7 +1540,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         masterFeaturesByMasterFeatureWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiMasterFeaturesByMasterFeatureWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
-            return localVarFp.masterFeaturesByMasterFeatureWorkflowStatusTimesPost(requestParameters.masterFeatureId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.masterFeaturesByMasterFeatureWorkflowStatusTimesPost(requestParameters.masterFeatureId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1544,7 +1550,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         pagesByPageWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiPagesByPageWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.pagesByPageWorkflowStatusTimesGet(requestParameters.pageId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.pagesByPageWorkflowStatusTimesGet(requestParameters.pageId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1554,7 +1560,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         pagesByPageWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiPagesByPageWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
-            return localVarFp.pagesByPageWorkflowStatusTimesPost(requestParameters.pageId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.pagesByPageWorkflowStatusTimesPost(requestParameters.pageId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1564,7 +1570,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         releasesByReleaseWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiReleasesByReleaseWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.releasesByReleaseWorkflowStatusTimesGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesByReleaseWorkflowStatusTimesGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1574,7 +1580,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         releasesByReleaseWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiReleasesByReleaseWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
-            return localVarFp.releasesByReleaseWorkflowStatusTimesPost(requestParameters.releaseId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.releasesByReleaseWorkflowStatusTimesPost(requestParameters.releaseId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1584,7 +1590,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         requirementsByRequirementWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiRequirementsByRequirementWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.requirementsByRequirementWorkflowStatusTimesGet(requestParameters.requirementId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.requirementsByRequirementWorkflowStatusTimesGet(requestParameters.requirementId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1594,7 +1600,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         requirementsByRequirementWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiRequirementsByRequirementWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
-            return localVarFp.requirementsByRequirementWorkflowStatusTimesPost(requestParameters.requirementId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.requirementsByRequirementWorkflowStatusTimesPost(requestParameters.requirementId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1604,7 +1610,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         workflowStatusTimesByIdDelete(requestParameters: WorkflowStatusTimesApiWorkflowStatusTimesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.workflowStatusTimesByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.workflowStatusTimesByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1614,7 +1620,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         workflowStatusTimesByIdGet(requestParameters: WorkflowStatusTimesApiWorkflowStatusTimesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
-            return localVarFp.workflowStatusTimesByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.workflowStatusTimesByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * This API endpoint should be treated carefully as it could allow you to create invalid status transition times.     It requires activation on the account. Please contact support@aha.io to request access.       If you are looking to only list the workflow status history on a record, you can do so like this:     `/api/v1/<your-record-type>?fields=reference_num,workflow_status_times`
@@ -1624,7 +1630,7 @@ export const WorkflowStatusTimesApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         workflowStatusTimesByIdPut(requestParameters: WorkflowStatusTimesApiWorkflowStatusTimesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPutResponse> {
-            return localVarFp.workflowStatusTimesByIdPut(requestParameters.id, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.workflowStatusTimesByIdPut(requestParameters.id, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -2101,7 +2107,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByEpicWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiEpicsByEpicWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig) {
+    public epicsByEpicWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiEpicsByEpicWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).epicsByEpicWorkflowStatusTimesGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2112,7 +2118,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByEpicWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiEpicsByEpicWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig) {
+    public epicsByEpicWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiEpicsByEpicWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).epicsByEpicWorkflowStatusTimesPost(requestParameters.epicId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2123,7 +2129,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiFeaturesByFeatureWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiFeaturesByFeatureWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).featuresByFeatureWorkflowStatusTimesGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2134,7 +2140,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiFeaturesByFeatureWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiFeaturesByFeatureWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).featuresByFeatureWorkflowStatusTimesPost(requestParameters.featureId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2145,7 +2151,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiIdeasByIdeaWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiIdeasByIdeaWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).ideasByIdeaWorkflowStatusTimesGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2156,7 +2162,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiIdeasByIdeaWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiIdeasByIdeaWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).ideasByIdeaWorkflowStatusTimesPost(requestParameters.ideaId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2167,7 +2173,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesByInitiativeWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiInitiativesByInitiativeWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig) {
+    public initiativesByInitiativeWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiInitiativesByInitiativeWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).initiativesByInitiativeWorkflowStatusTimesGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2178,7 +2184,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesByInitiativeWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiInitiativesByInitiativeWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig) {
+    public initiativesByInitiativeWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiInitiativesByInitiativeWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).initiativesByInitiativeWorkflowStatusTimesPost(requestParameters.initiativeId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2189,7 +2195,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public keyResultsByKeyResultWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiKeyResultsByKeyResultWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig) {
+    public keyResultsByKeyResultWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiKeyResultsByKeyResultWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).keyResultsByKeyResultWorkflowStatusTimesGet(requestParameters.keyResultId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2200,7 +2206,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public keyResultsByKeyResultWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiKeyResultsByKeyResultWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig) {
+    public keyResultsByKeyResultWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiKeyResultsByKeyResultWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).keyResultsByKeyResultWorkflowStatusTimesPost(requestParameters.keyResultId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2211,7 +2217,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public masterFeaturesByMasterFeatureWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiMasterFeaturesByMasterFeatureWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig) {
+    public masterFeaturesByMasterFeatureWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiMasterFeaturesByMasterFeatureWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).masterFeaturesByMasterFeatureWorkflowStatusTimesGet(requestParameters.masterFeatureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2222,7 +2228,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public masterFeaturesByMasterFeatureWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiMasterFeaturesByMasterFeatureWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig) {
+    public masterFeaturesByMasterFeatureWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiMasterFeaturesByMasterFeatureWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).masterFeaturesByMasterFeatureWorkflowStatusTimesPost(requestParameters.masterFeatureId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2233,7 +2239,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public pagesByPageWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiPagesByPageWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig) {
+    public pagesByPageWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiPagesByPageWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).pagesByPageWorkflowStatusTimesGet(requestParameters.pageId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2244,7 +2250,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public pagesByPageWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiPagesByPageWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig) {
+    public pagesByPageWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiPagesByPageWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).pagesByPageWorkflowStatusTimesPost(requestParameters.pageId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2255,7 +2261,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesByReleaseWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiReleasesByReleaseWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig) {
+    public releasesByReleaseWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiReleasesByReleaseWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).releasesByReleaseWorkflowStatusTimesGet(requestParameters.releaseId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2266,7 +2272,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public releasesByReleaseWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiReleasesByReleaseWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig) {
+    public releasesByReleaseWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiReleasesByReleaseWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).releasesByReleaseWorkflowStatusTimesPost(requestParameters.releaseId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2277,7 +2283,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public requirementsByRequirementWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiRequirementsByRequirementWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig) {
+    public requirementsByRequirementWorkflowStatusTimesGet(requestParameters: WorkflowStatusTimesApiRequirementsByRequirementWorkflowStatusTimesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).requirementsByRequirementWorkflowStatusTimesGet(requestParameters.requirementId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2288,7 +2294,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public requirementsByRequirementWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiRequirementsByRequirementWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig) {
+    public requirementsByRequirementWorkflowStatusTimesPost(requestParameters: WorkflowStatusTimesApiRequirementsByRequirementWorkflowStatusTimesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPostResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).requirementsByRequirementWorkflowStatusTimesPost(requestParameters.requirementId, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2299,7 +2305,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public workflowStatusTimesByIdDelete(requestParameters: WorkflowStatusTimesApiWorkflowStatusTimesByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public workflowStatusTimesByIdDelete(requestParameters: WorkflowStatusTimesApiWorkflowStatusTimesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return WorkflowStatusTimesApiFp(this.configuration).workflowStatusTimesByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2310,7 +2316,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public workflowStatusTimesByIdGet(requestParameters: WorkflowStatusTimesApiWorkflowStatusTimesByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public workflowStatusTimesByIdGet(requestParameters: WorkflowStatusTimesApiWorkflowStatusTimesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesGetResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).workflowStatusTimesByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -2321,7 +2327,7 @@ export class WorkflowStatusTimesApi extends BaseAPI implements WorkflowStatusTim
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public workflowStatusTimesByIdPut(requestParameters: WorkflowStatusTimesApiWorkflowStatusTimesByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public workflowStatusTimesByIdPut(requestParameters: WorkflowStatusTimesApiWorkflowStatusTimesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowstatustimesPutResponse> {
         return WorkflowStatusTimesApiFp(this.configuration).workflowStatusTimesByIdPut(requestParameters.id, requestParameters.workflowstatustimesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

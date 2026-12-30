@@ -33,6 +33,7 @@ import type { IdeacommentsPutResponse } from '../model';
  * IdeaCommentsApi - axios parameter creator
  */
 export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Idea comments can appear in ideas portals. To reply to an idea_comment, specify the parent_idea_comment_id. Its visibility will come from its parent idea comment and cannot be overridden.
@@ -51,12 +52,12 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -64,19 +65,19 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideacommentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideacommentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -101,12 +102,12 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -114,16 +115,16 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -147,12 +148,12 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -160,11 +161,11 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -181,8 +182,8 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -206,12 +207,12 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
                 .replace('{idea_id}', encodeURIComponent(String(ideaId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -219,19 +220,19 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideacommentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideacommentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -246,6 +247,9 @@ export const IdeaCommentsApiAxiosParamCreator = function (configuration?: Config
  */
 export const IdeaCommentsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IdeaCommentsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Idea comments can appear in ideas portals. To reply to an idea_comment, specify the parent_idea_comment_id. Its visibility will come from its parent idea comment and cannot be overridden.
@@ -257,9 +261,9 @@ export const IdeaCommentsApiFp = function(configuration?: Configuration) {
          */
         async ideaCommentsByIdPut(id: string, ideacommentsPostRequest: IdeacommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeacommentsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaCommentsByIdPut(id, ideacommentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaCommentsApi.ideaCommentsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaCommentsApi.ideaCommentsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Idea comments can appear in ideas portals. To reply to an idea_comment, specify the parent_idea_comment_id. Its visibility will come from its parent idea comment and cannot be overridden.
@@ -271,9 +275,9 @@ export const IdeaCommentsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaIdeaCommentsByIdDelete(ideaId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaIdeaCommentsByIdDelete(ideaId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaCommentsApi.ideasByIdeaIdeaCommentsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaCommentsApi.ideasByIdeaIdeaCommentsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Idea comments can appear in ideas portals. To reply to an idea_comment, specify the parent_idea_comment_id. Its visibility will come from its parent idea comment and cannot be overridden.
@@ -287,9 +291,9 @@ export const IdeaCommentsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaIdeaCommentsGet(ideaId: string, page?: string, perPage?: string, fields?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeacommentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaIdeaCommentsGet(ideaId, page, perPage, fields, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaCommentsApi.ideasByIdeaIdeaCommentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaCommentsApi.ideasByIdeaIdeaCommentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Idea comments can appear in ideas portals. To reply to an idea_comment, specify the parent_idea_comment_id. Its visibility will come from its parent idea comment and cannot be overridden.
@@ -301,9 +305,9 @@ export const IdeaCommentsApiFp = function(configuration?: Configuration) {
          */
         async ideasByIdeaIdeaCommentsPost(ideaId: string, ideacommentsPostRequest: IdeacommentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeacommentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideasByIdeaIdeaCommentsPost(ideaId, ideacommentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaCommentsApi.ideasByIdeaIdeaCommentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaCommentsApi.ideasByIdeaIdeaCommentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -313,6 +317,8 @@ export const IdeaCommentsApiFp = function(configuration?: Configuration) {
  */
 export const IdeaCommentsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IdeaCommentsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Idea comments can appear in ideas portals. To reply to an idea_comment, specify the parent_idea_comment_id. Its visibility will come from its parent idea comment and cannot be overridden.
@@ -322,7 +328,7 @@ export const IdeaCommentsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         ideaCommentsByIdPut(requestParameters: IdeaCommentsApiIdeaCommentsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeacommentsPutResponse> {
-            return localVarFp.ideaCommentsByIdPut(requestParameters.id, requestParameters.ideacommentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaCommentsByIdPut(requestParameters.id, requestParameters.ideacommentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Idea comments can appear in ideas portals. To reply to an idea_comment, specify the parent_idea_comment_id. Its visibility will come from its parent idea comment and cannot be overridden.
@@ -332,7 +338,7 @@ export const IdeaCommentsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         ideasByIdeaIdeaCommentsByIdDelete(requestParameters: IdeaCommentsApiIdeasByIdeaIdeaCommentsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.ideasByIdeaIdeaCommentsByIdDelete(requestParameters.ideaId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaIdeaCommentsByIdDelete(requestParameters.ideaId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Idea comments can appear in ideas portals. To reply to an idea_comment, specify the parent_idea_comment_id. Its visibility will come from its parent idea comment and cannot be overridden.
@@ -342,7 +348,7 @@ export const IdeaCommentsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         ideasByIdeaIdeaCommentsGet(requestParameters: IdeaCommentsApiIdeasByIdeaIdeaCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeacommentsGetResponse> {
-            return localVarFp.ideasByIdeaIdeaCommentsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaIdeaCommentsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Idea comments can appear in ideas portals. To reply to an idea_comment, specify the parent_idea_comment_id. Its visibility will come from its parent idea comment and cannot be overridden.
@@ -352,7 +358,7 @@ export const IdeaCommentsApiFactory = function (configuration?: Configuration, b
          * @throws {RequiredError}
          */
         ideasByIdeaIdeaCommentsPost(requestParameters: IdeaCommentsApiIdeasByIdeaIdeaCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeacommentsPostResponse> {
-            return localVarFp.ideasByIdeaIdeaCommentsPost(requestParameters.ideaId, requestParameters.ideacommentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideasByIdeaIdeaCommentsPost(requestParameters.ideaId, requestParameters.ideacommentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -465,7 +471,7 @@ export class IdeaCommentsApi extends BaseAPI implements IdeaCommentsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaCommentsByIdPut(requestParameters: IdeaCommentsApiIdeaCommentsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public ideaCommentsByIdPut(requestParameters: IdeaCommentsApiIdeaCommentsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeacommentsPutResponse> {
         return IdeaCommentsApiFp(this.configuration).ideaCommentsByIdPut(requestParameters.id, requestParameters.ideacommentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -476,7 +482,7 @@ export class IdeaCommentsApi extends BaseAPI implements IdeaCommentsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaIdeaCommentsByIdDelete(requestParameters: IdeaCommentsApiIdeasByIdeaIdeaCommentsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaIdeaCommentsByIdDelete(requestParameters: IdeaCommentsApiIdeasByIdeaIdeaCommentsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return IdeaCommentsApiFp(this.configuration).ideasByIdeaIdeaCommentsByIdDelete(requestParameters.ideaId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -487,7 +493,7 @@ export class IdeaCommentsApi extends BaseAPI implements IdeaCommentsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaIdeaCommentsGet(requestParameters: IdeaCommentsApiIdeasByIdeaIdeaCommentsGetRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaIdeaCommentsGet(requestParameters: IdeaCommentsApiIdeasByIdeaIdeaCommentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeacommentsGetResponse> {
         return IdeaCommentsApiFp(this.configuration).ideasByIdeaIdeaCommentsGet(requestParameters.ideaId, requestParameters.page, requestParameters.perPage, requestParameters.fields, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -498,7 +504,7 @@ export class IdeaCommentsApi extends BaseAPI implements IdeaCommentsApiInterface
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideasByIdeaIdeaCommentsPost(requestParameters: IdeaCommentsApiIdeasByIdeaIdeaCommentsPostRequest, options?: RawAxiosRequestConfig) {
+    public ideasByIdeaIdeaCommentsPost(requestParameters: IdeaCommentsApiIdeasByIdeaIdeaCommentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeacommentsPostResponse> {
         return IdeaCommentsApiFp(this.configuration).ideasByIdeaIdeaCommentsPost(requestParameters.ideaId, requestParameters.ideacommentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -33,6 +33,7 @@ import type { IdeathemesPutResponse } from '../model';
  * IdeaThemesApi - axios parameter creator
  */
 export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -48,12 +49,12 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -61,16 +62,16 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -91,12 +92,12 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -104,17 +105,17 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -138,12 +139,12 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -151,19 +152,19 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideathemesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideathemesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -182,12 +183,12 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
             const localVarPath = `/idea_themes`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -195,11 +196,11 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -212,8 +213,8 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -233,12 +234,12 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
             const localVarPath = `/idea_themes`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -246,19 +247,19 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(ideathemesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ideathemesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -273,6 +274,9 @@ export const IdeaThemesApiAxiosParamCreator = function (configuration?: Configur
  */
 export const IdeaThemesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IdeaThemesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -283,9 +287,9 @@ export const IdeaThemesApiFp = function(configuration?: Configuration) {
          */
         async ideaThemesByIdDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaThemesByIdDelete(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaThemesApi.ideaThemesByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaThemesApi.ideaThemesByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -296,9 +300,9 @@ export const IdeaThemesApiFp = function(configuration?: Configuration) {
          */
         async ideaThemesByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeathemesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaThemesByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaThemesApi.ideaThemesByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaThemesApi.ideaThemesByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -310,9 +314,9 @@ export const IdeaThemesApiFp = function(configuration?: Configuration) {
          */
         async ideaThemesByIdPut(id: string, ideathemesPostRequest: IdeathemesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeathemesPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaThemesByIdPut(id, ideathemesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaThemesApi.ideaThemesByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaThemesApi.ideaThemesByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -324,9 +328,9 @@ export const IdeaThemesApiFp = function(configuration?: Configuration) {
          */
         async ideaThemesGet(page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeathemesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaThemesGet(page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaThemesApi.ideaThemesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaThemesApi.ideaThemesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -337,9 +341,9 @@ export const IdeaThemesApiFp = function(configuration?: Configuration) {
          */
         async ideaThemesPost(ideathemesPostRequest: IdeathemesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IdeathemesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaThemesPost(ideathemesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IdeaThemesApi.ideaThemesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IdeaThemesApi.ideaThemesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -349,6 +353,8 @@ export const IdeaThemesApiFp = function(configuration?: Configuration) {
  */
 export const IdeaThemesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IdeaThemesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -358,7 +364,7 @@ export const IdeaThemesApiFactory = function (configuration?: Configuration, bas
          * @throws {RequiredError}
          */
         ideaThemesByIdDelete(requestParameters: IdeaThemesApiIdeaThemesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.ideaThemesByIdDelete(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaThemesByIdDelete(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -368,7 +374,7 @@ export const IdeaThemesApiFactory = function (configuration?: Configuration, bas
          * @throws {RequiredError}
          */
         ideaThemesByIdGet(requestParameters: IdeaThemesApiIdeaThemesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeathemesGetResponse> {
-            return localVarFp.ideaThemesByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaThemesByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -378,7 +384,7 @@ export const IdeaThemesApiFactory = function (configuration?: Configuration, bas
          * @throws {RequiredError}
          */
         ideaThemesByIdPut(requestParameters: IdeaThemesApiIdeaThemesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeathemesPutResponse> {
-            return localVarFp.ideaThemesByIdPut(requestParameters.id, requestParameters.ideathemesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaThemesByIdPut(requestParameters.id, requestParameters.ideathemesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -388,7 +394,7 @@ export const IdeaThemesApiFactory = function (configuration?: Configuration, bas
          * @throws {RequiredError}
          */
         ideaThemesGet(requestParameters: IdeaThemesApiIdeaThemesGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeathemesGetResponse> {
-            return localVarFp.ideaThemesGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaThemesGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -398,7 +404,7 @@ export const IdeaThemesApiFactory = function (configuration?: Configuration, bas
          * @throws {RequiredError}
          */
         ideaThemesPost(requestParameters: IdeaThemesApiIdeaThemesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeathemesPostResponse> {
-            return localVarFp.ideaThemesPost(requestParameters.ideathemesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaThemesPost(requestParameters.ideathemesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -513,7 +519,7 @@ export class IdeaThemesApi extends BaseAPI implements IdeaThemesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaThemesByIdDelete(requestParameters: IdeaThemesApiIdeaThemesByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public ideaThemesByIdDelete(requestParameters: IdeaThemesApiIdeaThemesByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return IdeaThemesApiFp(this.configuration).ideaThemesByIdDelete(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -524,7 +530,7 @@ export class IdeaThemesApi extends BaseAPI implements IdeaThemesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaThemesByIdGet(requestParameters: IdeaThemesApiIdeaThemesByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public ideaThemesByIdGet(requestParameters: IdeaThemesApiIdeaThemesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeathemesGetResponse> {
         return IdeaThemesApiFp(this.configuration).ideaThemesByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -535,7 +541,7 @@ export class IdeaThemesApi extends BaseAPI implements IdeaThemesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaThemesByIdPut(requestParameters: IdeaThemesApiIdeaThemesByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public ideaThemesByIdPut(requestParameters: IdeaThemesApiIdeaThemesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeathemesPutResponse> {
         return IdeaThemesApiFp(this.configuration).ideaThemesByIdPut(requestParameters.id, requestParameters.ideathemesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -546,7 +552,7 @@ export class IdeaThemesApi extends BaseAPI implements IdeaThemesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaThemesGet(requestParameters: IdeaThemesApiIdeaThemesGetRequest = {}, options?: RawAxiosRequestConfig) {
+    public ideaThemesGet(requestParameters: IdeaThemesApiIdeaThemesGetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IdeathemesGetResponse> {
         return IdeaThemesApiFp(this.configuration).ideaThemesGet(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -557,7 +563,7 @@ export class IdeaThemesApi extends BaseAPI implements IdeaThemesApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaThemesPost(requestParameters: IdeaThemesApiIdeaThemesPostRequest, options?: RawAxiosRequestConfig) {
+    public ideaThemesPost(requestParameters: IdeaThemesApiIdeaThemesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IdeathemesPostResponse> {
         return IdeaThemesApiFp(this.configuration).ideaThemesPost(requestParameters.ideathemesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

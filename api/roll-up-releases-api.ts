@@ -33,6 +33,7 @@ import type { RollupreleasesPutResponse } from '../model';
  * RollUpReleasesApi - axios parameter creator
  */
 export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -50,12 +51,12 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -63,11 +64,11 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -80,8 +81,8 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -105,12 +106,12 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -118,19 +119,19 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(rollupreleasesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(rollupreleasesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -151,12 +152,12 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -164,17 +165,17 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -198,12 +199,12 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -211,19 +212,19 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(rollupreleasesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(rollupreleasesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -238,6 +239,9 @@ export const RollUpReleasesApiAxiosParamCreator = function (configuration?: Conf
  */
 export const RollUpReleasesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = RollUpReleasesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -250,9 +254,9 @@ export const RollUpReleasesApiFp = function(configuration?: Configuration) {
          */
         async productsByProductRollUpReleasesGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RollupreleasesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductRollUpReleasesGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RollUpReleasesApi.productsByProductRollUpReleasesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['RollUpReleasesApi.productsByProductRollUpReleasesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -264,9 +268,9 @@ export const RollUpReleasesApiFp = function(configuration?: Configuration) {
          */
         async productsByProductRollUpReleasesPost(productId: string, rollupreleasesPostRequest: RollupreleasesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RollupreleasesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductRollUpReleasesPost(productId, rollupreleasesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RollUpReleasesApi.productsByProductRollUpReleasesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['RollUpReleasesApi.productsByProductRollUpReleasesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -277,9 +281,9 @@ export const RollUpReleasesApiFp = function(configuration?: Configuration) {
          */
         async rollUpReleasesByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RollupreleasesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.rollUpReleasesByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RollUpReleasesApi.rollUpReleasesByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['RollUpReleasesApi.rollUpReleasesByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -291,9 +295,9 @@ export const RollUpReleasesApiFp = function(configuration?: Configuration) {
          */
         async rollUpReleasesByIdPut(id: string, rollupreleasesPostRequest: RollupreleasesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RollupreleasesPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.rollUpReleasesByIdPut(id, rollupreleasesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RollUpReleasesApi.rollUpReleasesByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['RollUpReleasesApi.rollUpReleasesByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -303,6 +307,8 @@ export const RollUpReleasesApiFp = function(configuration?: Configuration) {
  */
 export const RollUpReleasesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = RollUpReleasesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -312,7 +318,7 @@ export const RollUpReleasesApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         productsByProductRollUpReleasesGet(requestParameters: RollUpReleasesApiProductsByProductRollUpReleasesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<RollupreleasesGetResponse> {
-            return localVarFp.productsByProductRollUpReleasesGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductRollUpReleasesGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -322,7 +328,7 @@ export const RollUpReleasesApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         productsByProductRollUpReleasesPost(requestParameters: RollUpReleasesApiProductsByProductRollUpReleasesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<RollupreleasesPostResponse> {
-            return localVarFp.productsByProductRollUpReleasesPost(requestParameters.productId, requestParameters.rollupreleasesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductRollUpReleasesPost(requestParameters.productId, requestParameters.rollupreleasesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -332,7 +338,7 @@ export const RollUpReleasesApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         rollUpReleasesByIdGet(requestParameters: RollUpReleasesApiRollUpReleasesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<RollupreleasesGetResponse> {
-            return localVarFp.rollUpReleasesByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.rollUpReleasesByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -342,7 +348,7 @@ export const RollUpReleasesApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         rollUpReleasesByIdPut(requestParameters: RollUpReleasesApiRollUpReleasesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<RollupreleasesPutResponse> {
-            return localVarFp.rollUpReleasesByIdPut(requestParameters.id, requestParameters.rollupreleasesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.rollUpReleasesByIdPut(requestParameters.id, requestParameters.rollupreleasesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -448,7 +454,7 @@ export class RollUpReleasesApi extends BaseAPI implements RollUpReleasesApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductRollUpReleasesGet(requestParameters: RollUpReleasesApiProductsByProductRollUpReleasesGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductRollUpReleasesGet(requestParameters: RollUpReleasesApiProductsByProductRollUpReleasesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<RollupreleasesGetResponse> {
         return RollUpReleasesApiFp(this.configuration).productsByProductRollUpReleasesGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -459,7 +465,7 @@ export class RollUpReleasesApi extends BaseAPI implements RollUpReleasesApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductRollUpReleasesPost(requestParameters: RollUpReleasesApiProductsByProductRollUpReleasesPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductRollUpReleasesPost(requestParameters: RollUpReleasesApiProductsByProductRollUpReleasesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<RollupreleasesPostResponse> {
         return RollUpReleasesApiFp(this.configuration).productsByProductRollUpReleasesPost(requestParameters.productId, requestParameters.rollupreleasesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -470,7 +476,7 @@ export class RollUpReleasesApi extends BaseAPI implements RollUpReleasesApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public rollUpReleasesByIdGet(requestParameters: RollUpReleasesApiRollUpReleasesByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public rollUpReleasesByIdGet(requestParameters: RollUpReleasesApiRollUpReleasesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<RollupreleasesGetResponse> {
         return RollUpReleasesApiFp(this.configuration).rollUpReleasesByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -481,7 +487,7 @@ export class RollUpReleasesApi extends BaseAPI implements RollUpReleasesApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public rollUpReleasesByIdPut(requestParameters: RollUpReleasesApiRollUpReleasesByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public rollUpReleasesByIdPut(requestParameters: RollUpReleasesApiRollUpReleasesByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<RollupreleasesPutResponse> {
         return RollUpReleasesApiFp(this.configuration).rollUpReleasesByIdPut(requestParameters.id, requestParameters.rollupreleasesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

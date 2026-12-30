@@ -27,6 +27,7 @@ import type { KnowledgebasepagesGetResponse } from '../model';
  * KnowledgeBasePagesApi - axios parameter creator
  */
 export const KnowledgeBasePagesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Knowledge base pages are the published versions of pages that are part of a knowledge base. A knowledge base must be enabled in order to access its pages.
@@ -46,12 +47,12 @@ export const KnowledgeBasePagesApiAxiosParamCreator = function (configuration?: 
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -59,17 +60,17 @@ export const KnowledgeBasePagesApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -93,12 +94,12 @@ export const KnowledgeBasePagesApiAxiosParamCreator = function (configuration?: 
                 .replace('{knowledge_base_id}', encodeURIComponent(String(knowledgeBaseId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -106,11 +107,11 @@ export const KnowledgeBasePagesApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -127,8 +128,8 @@ export const KnowledgeBasePagesApiAxiosParamCreator = function (configuration?: 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -143,6 +144,9 @@ export const KnowledgeBasePagesApiAxiosParamCreator = function (configuration?: 
  */
 export const KnowledgeBasePagesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = KnowledgeBasePagesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Knowledge base pages are the published versions of pages that are part of a knowledge base. A knowledge base must be enabled in order to access its pages.
@@ -154,9 +158,9 @@ export const KnowledgeBasePagesApiFp = function(configuration?: Configuration) {
          */
         async knowledgeBasesByKnowledgeBasePagesByIdGet(knowledgeBaseId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgebasepagesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeBasesByKnowledgeBasePagesByIdGet(knowledgeBaseId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['KnowledgeBasePagesApi.knowledgeBasesByKnowledgeBasePagesByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['KnowledgeBasePagesApi.knowledgeBasesByKnowledgeBasePagesByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Knowledge base pages are the published versions of pages that are part of a knowledge base. A knowledge base must be enabled in order to access its pages.
@@ -170,9 +174,9 @@ export const KnowledgeBasePagesApiFp = function(configuration?: Configuration) {
          */
         async knowledgeBasesByKnowledgeBasePagesGet(knowledgeBaseId: string, page?: string, perPage?: string, q?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgebasepagesGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeBasesByKnowledgeBasePagesGet(knowledgeBaseId, page, perPage, q, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['KnowledgeBasePagesApi.knowledgeBasesByKnowledgeBasePagesGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['KnowledgeBasePagesApi.knowledgeBasesByKnowledgeBasePagesGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -182,6 +186,8 @@ export const KnowledgeBasePagesApiFp = function(configuration?: Configuration) {
  */
 export const KnowledgeBasePagesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = KnowledgeBasePagesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Knowledge base pages are the published versions of pages that are part of a knowledge base. A knowledge base must be enabled in order to access its pages.
@@ -191,7 +197,7 @@ export const KnowledgeBasePagesApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         knowledgeBasesByKnowledgeBasePagesByIdGet(requestParameters: KnowledgeBasePagesApiKnowledgeBasesByKnowledgeBasePagesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgebasepagesGetResponse> {
-            return localVarFp.knowledgeBasesByKnowledgeBasePagesByIdGet(requestParameters.knowledgeBaseId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.knowledgeBasesByKnowledgeBasePagesByIdGet(requestParameters.knowledgeBaseId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Knowledge base pages are the published versions of pages that are part of a knowledge base. A knowledge base must be enabled in order to access its pages.
@@ -201,7 +207,7 @@ export const KnowledgeBasePagesApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         knowledgeBasesByKnowledgeBasePagesGet(requestParameters: KnowledgeBasePagesApiKnowledgeBasesByKnowledgeBasePagesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgebasepagesGetResponse> {
-            return localVarFp.knowledgeBasesByKnowledgeBasePagesGet(requestParameters.knowledgeBaseId, requestParameters.page, requestParameters.perPage, requestParameters.q, options).then((request) => request(axios, basePath));
+            return localVarFp.knowledgeBasesByKnowledgeBasePagesGet(requestParameters.knowledgeBaseId, requestParameters.page, requestParameters.perPage, requestParameters.q, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -272,7 +278,7 @@ export class KnowledgeBasePagesApi extends BaseAPI implements KnowledgeBasePages
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public knowledgeBasesByKnowledgeBasePagesByIdGet(requestParameters: KnowledgeBasePagesApiKnowledgeBasesByKnowledgeBasePagesByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public knowledgeBasesByKnowledgeBasePagesByIdGet(requestParameters: KnowledgeBasePagesApiKnowledgeBasesByKnowledgeBasePagesByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgebasepagesGetResponse> {
         return KnowledgeBasePagesApiFp(this.configuration).knowledgeBasesByKnowledgeBasePagesByIdGet(requestParameters.knowledgeBaseId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -283,7 +289,7 @@ export class KnowledgeBasePagesApi extends BaseAPI implements KnowledgeBasePages
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public knowledgeBasesByKnowledgeBasePagesGet(requestParameters: KnowledgeBasePagesApiKnowledgeBasesByKnowledgeBasePagesGetRequest, options?: RawAxiosRequestConfig) {
+    public knowledgeBasesByKnowledgeBasePagesGet(requestParameters: KnowledgeBasePagesApiKnowledgeBasesByKnowledgeBasePagesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgebasepagesGetResponse> {
         return KnowledgeBasePagesApiFp(this.configuration).knowledgeBasesByKnowledgeBasePagesGet(requestParameters.knowledgeBaseId, requestParameters.page, requestParameters.perPage, requestParameters.q, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -29,6 +29,7 @@ import type { AttachmentsPostResponse } from '../model';
  * AttachmentsApi - axios parameter creator
  */
 export const AttachmentsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -44,12 +45,12 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{attachment_id}', encodeURIComponent(String(attachmentId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -57,16 +58,16 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -88,25 +89,25 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{comment_id}', encodeURIComponent(String(commentId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
+            const localVarFormParams = new ((localVarConfiguration && localVarConfiguration.formDataCtor) || FormData)();
 
             // authentication CookieAuth required
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             if (attachmentData !== undefined) { 
@@ -116,8 +117,8 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = localVarFormParams;
 
             return {
@@ -140,25 +141,25 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{custom_field_value_id}', encodeURIComponent(String(customFieldValueId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
+            const localVarFormParams = new ((localVarConfiguration && localVarConfiguration.formDataCtor) || FormData)();
 
             // authentication CookieAuth required
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             if (attachmentData !== undefined) { 
@@ -168,8 +169,8 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = localVarFormParams;
 
             return {
@@ -192,25 +193,25 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{custom_field_id}', encodeURIComponent(String(customFieldId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
+            const localVarFormParams = new ((localVarConfiguration && localVarConfiguration.formDataCtor) || FormData)();
 
             // authentication CookieAuth required
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             if (attachmentData !== undefined) { 
@@ -220,8 +221,8 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = localVarFormParams;
 
             return {
@@ -244,25 +245,25 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{idea_comment_id}', encodeURIComponent(String(ideaCommentId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
+            const localVarFormParams = new ((localVarConfiguration && localVarConfiguration.formDataCtor) || FormData)();
 
             // authentication CookieAuth required
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             if (attachmentData !== undefined) { 
@@ -272,8 +273,8 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = localVarFormParams;
 
             return {
@@ -296,25 +297,25 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{note_id}', encodeURIComponent(String(noteId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
+            const localVarFormParams = new ((localVarConfiguration && localVarConfiguration.formDataCtor) || FormData)();
 
             // authentication CookieAuth required
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             if (attachmentData !== undefined) { 
@@ -324,8 +325,8 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = localVarFormParams;
 
             return {
@@ -348,25 +349,25 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
                 .replace('{task_id}', encodeURIComponent(String(taskId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
+            const localVarFormParams = new ((localVarConfiguration && localVarConfiguration.formDataCtor) || FormData)();
 
             // authentication CookieAuth required
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             if (attachmentData !== undefined) { 
@@ -376,8 +377,8 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = localVarFormParams;
 
             return {
@@ -393,6 +394,9 @@ export const AttachmentsApiAxiosParamCreator = function (configuration?: Configu
  */
 export const AttachmentsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AttachmentsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -403,9 +407,9 @@ export const AttachmentsApiFp = function(configuration?: Configuration) {
          */
         async attachmentsByAttachmentDelete(attachmentId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.attachmentsByAttachmentDelete(attachmentId, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AttachmentsApi.attachmentsByAttachmentDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AttachmentsApi.attachmentsByAttachmentDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Uploads a file attachment to a comment using multipart/form-data
@@ -417,9 +421,9 @@ export const AttachmentsApiFp = function(configuration?: Configuration) {
          */
         async commentsByCommentAttachmentsPost(commentId: string, attachmentData?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttachmentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.commentsByCommentAttachmentsPost(commentId, attachmentData, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AttachmentsApi.commentsByCommentAttachmentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AttachmentsApi.commentsByCommentAttachmentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -431,9 +435,9 @@ export const AttachmentsApiFp = function(configuration?: Configuration) {
          */
         async customFieldValuesByCustomFieldValueAttachmentsPost(customFieldValueId: string, attachmentData?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttachmentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customFieldValuesByCustomFieldValueAttachmentsPost(customFieldValueId, attachmentData, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AttachmentsApi.customFieldValuesByCustomFieldValueAttachmentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AttachmentsApi.customFieldValuesByCustomFieldValueAttachmentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -445,9 +449,9 @@ export const AttachmentsApiFp = function(configuration?: Configuration) {
          */
         async customFieldsByCustomFieldAttachmentsPost(customFieldId: string, attachmentData?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttachmentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.customFieldsByCustomFieldAttachmentsPost(customFieldId, attachmentData, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AttachmentsApi.customFieldsByCustomFieldAttachmentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AttachmentsApi.customFieldsByCustomFieldAttachmentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -459,9 +463,9 @@ export const AttachmentsApiFp = function(configuration?: Configuration) {
          */
         async ideaCommentsByIdeaCommentAttachmentsPost(ideaCommentId: string, attachmentData?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttachmentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ideaCommentsByIdeaCommentAttachmentsPost(ideaCommentId, attachmentData, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AttachmentsApi.ideaCommentsByIdeaCommentAttachmentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AttachmentsApi.ideaCommentsByIdeaCommentAttachmentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Many records throughout Aha! have an associated description: features, requirements, ideas, etc. You can find the ID of a record\'s description within the `description` attribute returned by any record show endpoint. You can then use that description ID to create an attachment on the record by providing it as the `note_id` URL parameter for this endpoint.
@@ -473,9 +477,9 @@ export const AttachmentsApiFp = function(configuration?: Configuration) {
          */
         async notesByNoteAttachmentsPost(noteId: string, attachmentData?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttachmentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.notesByNoteAttachmentsPost(noteId, attachmentData, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AttachmentsApi.notesByNoteAttachmentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AttachmentsApi.notesByNoteAttachmentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -487,9 +491,9 @@ export const AttachmentsApiFp = function(configuration?: Configuration) {
          */
         async tasksByTaskAttachmentsPost(taskId: string, attachmentData?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttachmentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.tasksByTaskAttachmentsPost(taskId, attachmentData, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AttachmentsApi.tasksByTaskAttachmentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['AttachmentsApi.tasksByTaskAttachmentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -499,6 +503,8 @@ export const AttachmentsApiFp = function(configuration?: Configuration) {
  */
 export const AttachmentsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = AttachmentsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -508,7 +514,7 @@ export const AttachmentsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         attachmentsByAttachmentDelete(requestParameters: AttachmentsApiAttachmentsByAttachmentDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.attachmentsByAttachmentDelete(requestParameters.attachmentId, options).then((request) => request(axios, basePath));
+            return localVarFp.attachmentsByAttachmentDelete(requestParameters.attachmentId, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Uploads a file attachment to a comment using multipart/form-data
@@ -518,7 +524,7 @@ export const AttachmentsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         commentsByCommentAttachmentsPost(requestParameters: AttachmentsApiCommentsByCommentAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
-            return localVarFp.commentsByCommentAttachmentsPost(requestParameters.commentId, requestParameters.attachmentData, options).then((request) => request(axios, basePath));
+            return localVarFp.commentsByCommentAttachmentsPost(requestParameters.commentId, requestParameters.attachmentData, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -528,7 +534,7 @@ export const AttachmentsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         customFieldValuesByCustomFieldValueAttachmentsPost(requestParameters: AttachmentsApiCustomFieldValuesByCustomFieldValueAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
-            return localVarFp.customFieldValuesByCustomFieldValueAttachmentsPost(requestParameters.customFieldValueId, requestParameters.attachmentData, options).then((request) => request(axios, basePath));
+            return localVarFp.customFieldValuesByCustomFieldValueAttachmentsPost(requestParameters.customFieldValueId, requestParameters.attachmentData, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -538,7 +544,7 @@ export const AttachmentsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         customFieldsByCustomFieldAttachmentsPost(requestParameters: AttachmentsApiCustomFieldsByCustomFieldAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
-            return localVarFp.customFieldsByCustomFieldAttachmentsPost(requestParameters.customFieldId, requestParameters.attachmentData, options).then((request) => request(axios, basePath));
+            return localVarFp.customFieldsByCustomFieldAttachmentsPost(requestParameters.customFieldId, requestParameters.attachmentData, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -548,7 +554,7 @@ export const AttachmentsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         ideaCommentsByIdeaCommentAttachmentsPost(requestParameters: AttachmentsApiIdeaCommentsByIdeaCommentAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
-            return localVarFp.ideaCommentsByIdeaCommentAttachmentsPost(requestParameters.ideaCommentId, requestParameters.attachmentData, options).then((request) => request(axios, basePath));
+            return localVarFp.ideaCommentsByIdeaCommentAttachmentsPost(requestParameters.ideaCommentId, requestParameters.attachmentData, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Many records throughout Aha! have an associated description: features, requirements, ideas, etc. You can find the ID of a record\'s description within the `description` attribute returned by any record show endpoint. You can then use that description ID to create an attachment on the record by providing it as the `note_id` URL parameter for this endpoint.
@@ -558,7 +564,7 @@ export const AttachmentsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         notesByNoteAttachmentsPost(requestParameters: AttachmentsApiNotesByNoteAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
-            return localVarFp.notesByNoteAttachmentsPost(requestParameters.noteId, requestParameters.attachmentData, options).then((request) => request(axios, basePath));
+            return localVarFp.notesByNoteAttachmentsPost(requestParameters.noteId, requestParameters.attachmentData, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * Files can be uploaded to Aha! as a sub-resource on any resource that supports them. These resources support attachments:  - [Record descriptions](/api/resources/attachments/create_an_attachment_on_a_record_description) (the description of a feature, requirement, etc.) - [Comments](/api/resources/attachments/create_an_attachment_on_a_comment) - [To-dos](/api/resources/attachments/create_an_attachment_on_a_to-do) - [Custom note fields](/api/resources/attachments/create_an_attachment_on_a_custom_note_field)  The format of an attachment is either a `multipart/form-data` upload with the input name `attachment[data]` or a JSON payload pointing to an URL link:  ```json {   \"attachment\": {     \"file_url\": \"https://www.aha.io/\",     \"content_type\": \"text/html\",     \"file_name\": \"home_page.html\"   } } ```
@@ -568,7 +574,7 @@ export const AttachmentsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         tasksByTaskAttachmentsPost(requestParameters: AttachmentsApiTasksByTaskAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
-            return localVarFp.tasksByTaskAttachmentsPost(requestParameters.taskId, requestParameters.attachmentData, options).then((request) => request(axios, basePath));
+            return localVarFp.tasksByTaskAttachmentsPost(requestParameters.taskId, requestParameters.attachmentData, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -753,7 +759,7 @@ export class AttachmentsApi extends BaseAPI implements AttachmentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public attachmentsByAttachmentDelete(requestParameters: AttachmentsApiAttachmentsByAttachmentDeleteRequest, options?: RawAxiosRequestConfig) {
+    public attachmentsByAttachmentDelete(requestParameters: AttachmentsApiAttachmentsByAttachmentDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return AttachmentsApiFp(this.configuration).attachmentsByAttachmentDelete(requestParameters.attachmentId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -764,7 +770,7 @@ export class AttachmentsApi extends BaseAPI implements AttachmentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public commentsByCommentAttachmentsPost(requestParameters: AttachmentsApiCommentsByCommentAttachmentsPostRequest, options?: RawAxiosRequestConfig) {
+    public commentsByCommentAttachmentsPost(requestParameters: AttachmentsApiCommentsByCommentAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
         return AttachmentsApiFp(this.configuration).commentsByCommentAttachmentsPost(requestParameters.commentId, requestParameters.attachmentData, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -775,7 +781,7 @@ export class AttachmentsApi extends BaseAPI implements AttachmentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customFieldValuesByCustomFieldValueAttachmentsPost(requestParameters: AttachmentsApiCustomFieldValuesByCustomFieldValueAttachmentsPostRequest, options?: RawAxiosRequestConfig) {
+    public customFieldValuesByCustomFieldValueAttachmentsPost(requestParameters: AttachmentsApiCustomFieldValuesByCustomFieldValueAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
         return AttachmentsApiFp(this.configuration).customFieldValuesByCustomFieldValueAttachmentsPost(requestParameters.customFieldValueId, requestParameters.attachmentData, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -786,7 +792,7 @@ export class AttachmentsApi extends BaseAPI implements AttachmentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public customFieldsByCustomFieldAttachmentsPost(requestParameters: AttachmentsApiCustomFieldsByCustomFieldAttachmentsPostRequest, options?: RawAxiosRequestConfig) {
+    public customFieldsByCustomFieldAttachmentsPost(requestParameters: AttachmentsApiCustomFieldsByCustomFieldAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
         return AttachmentsApiFp(this.configuration).customFieldsByCustomFieldAttachmentsPost(requestParameters.customFieldId, requestParameters.attachmentData, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -797,7 +803,7 @@ export class AttachmentsApi extends BaseAPI implements AttachmentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public ideaCommentsByIdeaCommentAttachmentsPost(requestParameters: AttachmentsApiIdeaCommentsByIdeaCommentAttachmentsPostRequest, options?: RawAxiosRequestConfig) {
+    public ideaCommentsByIdeaCommentAttachmentsPost(requestParameters: AttachmentsApiIdeaCommentsByIdeaCommentAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
         return AttachmentsApiFp(this.configuration).ideaCommentsByIdeaCommentAttachmentsPost(requestParameters.ideaCommentId, requestParameters.attachmentData, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -808,7 +814,7 @@ export class AttachmentsApi extends BaseAPI implements AttachmentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public notesByNoteAttachmentsPost(requestParameters: AttachmentsApiNotesByNoteAttachmentsPostRequest, options?: RawAxiosRequestConfig) {
+    public notesByNoteAttachmentsPost(requestParameters: AttachmentsApiNotesByNoteAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
         return AttachmentsApiFp(this.configuration).notesByNoteAttachmentsPost(requestParameters.noteId, requestParameters.attachmentData, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -819,7 +825,7 @@ export class AttachmentsApi extends BaseAPI implements AttachmentsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public tasksByTaskAttachmentsPost(requestParameters: AttachmentsApiTasksByTaskAttachmentsPostRequest, options?: RawAxiosRequestConfig) {
+    public tasksByTaskAttachmentsPost(requestParameters: AttachmentsApiTasksByTaskAttachmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttachmentsPostResponse> {
         return AttachmentsApiFp(this.configuration).tasksByTaskAttachmentsPost(requestParameters.taskId, requestParameters.attachmentData, options).then((request) => request(this.axios, this.basePath));
     }
 }

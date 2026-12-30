@@ -33,6 +33,7 @@ import type { CreativebriefsPutResponse } from '../model';
  * CreativeBriefsApi - axios parameter creator
  */
 export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -48,12 +49,12 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -61,17 +62,17 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -96,12 +97,12 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'DELETE', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -109,16 +110,16 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -146,12 +147,12 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -159,19 +160,19 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(creativebriefsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(creativebriefsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -194,12 +195,12 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -207,11 +208,11 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -224,8 +225,8 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -249,12 +250,12 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -262,19 +263,19 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(creativebriefsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(creativebriefsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -289,6 +290,9 @@ export const CreativeBriefsApiAxiosParamCreator = function (configuration?: Conf
  */
 export const CreativeBriefsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CreativeBriefsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -299,9 +303,9 @@ export const CreativeBriefsApiFp = function(configuration?: Configuration) {
          */
         async creativeBriefsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreativebriefsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.creativeBriefsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CreativeBriefsApi.creativeBriefsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CreativeBriefsApi.creativeBriefsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -313,9 +317,9 @@ export const CreativeBriefsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCreativeBriefsByIdDelete(productId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCreativeBriefsByIdDelete(productId, id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CreativeBriefsApi.productsByProductCreativeBriefsByIdDelete']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CreativeBriefsApi.productsByProductCreativeBriefsByIdDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -328,9 +332,9 @@ export const CreativeBriefsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCreativeBriefsByIdPut(productId: string, id: string, creativebriefsPostRequest: CreativebriefsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreativebriefsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCreativeBriefsByIdPut(productId, id, creativebriefsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CreativeBriefsApi.productsByProductCreativeBriefsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CreativeBriefsApi.productsByProductCreativeBriefsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -343,9 +347,9 @@ export const CreativeBriefsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCreativeBriefsGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreativebriefsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCreativeBriefsGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CreativeBriefsApi.productsByProductCreativeBriefsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CreativeBriefsApi.productsByProductCreativeBriefsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -357,9 +361,9 @@ export const CreativeBriefsApiFp = function(configuration?: Configuration) {
          */
         async productsByProductCreativeBriefsPost(productId: string, creativebriefsPostRequest: CreativebriefsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreativebriefsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCreativeBriefsPost(productId, creativebriefsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CreativeBriefsApi.productsByProductCreativeBriefsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CreativeBriefsApi.productsByProductCreativeBriefsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -369,6 +373,8 @@ export const CreativeBriefsApiFp = function(configuration?: Configuration) {
  */
 export const CreativeBriefsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CreativeBriefsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -378,7 +384,7 @@ export const CreativeBriefsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         creativeBriefsByIdGet(requestParameters: CreativeBriefsApiCreativeBriefsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreativebriefsGetResponse> {
-            return localVarFp.creativeBriefsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.creativeBriefsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -388,7 +394,7 @@ export const CreativeBriefsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         productsByProductCreativeBriefsByIdDelete(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.productsByProductCreativeBriefsByIdDelete(requestParameters.productId, requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCreativeBriefsByIdDelete(requestParameters.productId, requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -398,7 +404,7 @@ export const CreativeBriefsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         productsByProductCreativeBriefsByIdPut(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreativebriefsPutResponse> {
-            return localVarFp.productsByProductCreativeBriefsByIdPut(requestParameters.productId, requestParameters.id, requestParameters.creativebriefsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCreativeBriefsByIdPut(requestParameters.productId, requestParameters.id, requestParameters.creativebriefsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -408,7 +414,7 @@ export const CreativeBriefsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         productsByProductCreativeBriefsGet(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreativebriefsGetResponse> {
-            return localVarFp.productsByProductCreativeBriefsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCreativeBriefsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -418,7 +424,7 @@ export const CreativeBriefsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         productsByProductCreativeBriefsPost(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreativebriefsPostResponse> {
-            return localVarFp.productsByProductCreativeBriefsPost(requestParameters.productId, requestParameters.creativebriefsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCreativeBriefsPost(requestParameters.productId, requestParameters.creativebriefsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -553,7 +559,7 @@ export class CreativeBriefsApi extends BaseAPI implements CreativeBriefsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public creativeBriefsByIdGet(requestParameters: CreativeBriefsApiCreativeBriefsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public creativeBriefsByIdGet(requestParameters: CreativeBriefsApiCreativeBriefsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreativebriefsGetResponse> {
         return CreativeBriefsApiFp(this.configuration).creativeBriefsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -564,7 +570,7 @@ export class CreativeBriefsApi extends BaseAPI implements CreativeBriefsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCreativeBriefsByIdDelete(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsByIdDeleteRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCreativeBriefsByIdDelete(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsByIdDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
         return CreativeBriefsApiFp(this.configuration).productsByProductCreativeBriefsByIdDelete(requestParameters.productId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -575,7 +581,7 @@ export class CreativeBriefsApi extends BaseAPI implements CreativeBriefsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCreativeBriefsByIdPut(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCreativeBriefsByIdPut(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreativebriefsPutResponse> {
         return CreativeBriefsApiFp(this.configuration).productsByProductCreativeBriefsByIdPut(requestParameters.productId, requestParameters.id, requestParameters.creativebriefsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -586,7 +592,7 @@ export class CreativeBriefsApi extends BaseAPI implements CreativeBriefsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCreativeBriefsGet(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCreativeBriefsGet(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreativebriefsGetResponse> {
         return CreativeBriefsApiFp(this.configuration).productsByProductCreativeBriefsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -597,7 +603,7 @@ export class CreativeBriefsApi extends BaseAPI implements CreativeBriefsApiInter
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCreativeBriefsPost(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsPostRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCreativeBriefsPost(requestParameters: CreativeBriefsApiProductsByProductCreativeBriefsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreativebriefsPostResponse> {
         return CreativeBriefsApiFp(this.configuration).productsByProductCreativeBriefsPost(requestParameters.productId, requestParameters.creativebriefsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

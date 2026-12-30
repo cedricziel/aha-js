@@ -33,6 +33,7 @@ import type { CapacityinvestmentsPutResponse } from '../model';
  * CapacityInvestmentsApi - axios parameter creator
  */
 export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * 
@@ -48,12 +49,12 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -61,17 +62,17 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -95,12 +96,12 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'PUT', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -108,19 +109,19 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(capacityinvestmentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(capacityinvestmentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -143,12 +144,12 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
                 .replace('{epic_id}', encodeURIComponent(String(epicId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -156,11 +157,11 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -173,8 +174,8 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -198,12 +199,12 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
                 .replace('{epic_id}', encodeURIComponent(String(epicId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -211,19 +212,19 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(capacityinvestmentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(capacityinvestmentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -246,12 +247,12 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
                 .replace('{feature_id}', encodeURIComponent(String(featureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -259,11 +260,11 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -276,8 +277,8 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -301,12 +302,12 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
                 .replace('{feature_id}', encodeURIComponent(String(featureId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -314,19 +315,19 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(capacityinvestmentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(capacityinvestmentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -349,12 +350,12 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
                 .replace('{initiative_id}', encodeURIComponent(String(initiativeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -362,11 +363,11 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -379,8 +380,8 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -404,12 +405,12 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
                 .replace('{initiative_id}', encodeURIComponent(String(initiativeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -417,19 +418,19 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(capacityinvestmentsPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(capacityinvestmentsPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -452,12 +453,12 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
                 .replace('{product_id}', encodeURIComponent(String(productId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -465,11 +466,11 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
@@ -482,8 +483,8 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -498,6 +499,9 @@ export const CapacityInvestmentsApiAxiosParamCreator = function (configuration?:
  */
 export const CapacityInvestmentsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CapacityInvestmentsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * 
@@ -508,9 +512,9 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
          */
         async capacityInvestmentsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityinvestmentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.capacityInvestmentsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityInvestmentsApi.capacityInvestmentsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityInvestmentsApi.capacityInvestmentsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -522,9 +526,9 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
          */
         async capacityInvestmentsByIdPut(id: string, capacityinvestmentsPostRequest: CapacityinvestmentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityinvestmentsPutResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.capacityInvestmentsByIdPut(id, capacityinvestmentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityInvestmentsApi.capacityInvestmentsByIdPut']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityInvestmentsApi.capacityInvestmentsByIdPut']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -537,9 +541,9 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
          */
         async epicsByEpicCapacityInvestmentsGet(epicId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityinvestmentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByEpicCapacityInvestmentsGet(epicId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityInvestmentsApi.epicsByEpicCapacityInvestmentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityInvestmentsApi.epicsByEpicCapacityInvestmentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -551,9 +555,9 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
          */
         async epicsByEpicCapacityInvestmentsPost(epicId: string, capacityinvestmentsPostRequest: CapacityinvestmentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityinvestmentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.epicsByEpicCapacityInvestmentsPost(epicId, capacityinvestmentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityInvestmentsApi.epicsByEpicCapacityInvestmentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityInvestmentsApi.epicsByEpicCapacityInvestmentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -566,9 +570,9 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
          */
         async featuresByFeatureCapacityInvestmentsGet(featureId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityinvestmentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureCapacityInvestmentsGet(featureId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityInvestmentsApi.featuresByFeatureCapacityInvestmentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityInvestmentsApi.featuresByFeatureCapacityInvestmentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -580,9 +584,9 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
          */
         async featuresByFeatureCapacityInvestmentsPost(featureId: string, capacityinvestmentsPostRequest: CapacityinvestmentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityinvestmentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.featuresByFeatureCapacityInvestmentsPost(featureId, capacityinvestmentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityInvestmentsApi.featuresByFeatureCapacityInvestmentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityInvestmentsApi.featuresByFeatureCapacityInvestmentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -595,9 +599,9 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
          */
         async initiativesByInitiativeCapacityInvestmentsGet(initiativeId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityinvestmentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesByInitiativeCapacityInvestmentsGet(initiativeId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityInvestmentsApi.initiativesByInitiativeCapacityInvestmentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityInvestmentsApi.initiativesByInitiativeCapacityInvestmentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -609,9 +613,9 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
          */
         async initiativesByInitiativeCapacityInvestmentsPost(initiativeId: string, capacityinvestmentsPostRequest: CapacityinvestmentsPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityinvestmentsPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.initiativesByInitiativeCapacityInvestmentsPost(initiativeId, capacityinvestmentsPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityInvestmentsApi.initiativesByInitiativeCapacityInvestmentsPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityInvestmentsApi.initiativesByInitiativeCapacityInvestmentsPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -624,9 +628,9 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
          */
         async productsByProductCapacityInvestmentsGet(productId: string, page?: string, perPage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CapacityinvestmentsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.productsByProductCapacityInvestmentsGet(productId, page, perPage, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['CapacityInvestmentsApi.productsByProductCapacityInvestmentsGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['CapacityInvestmentsApi.productsByProductCapacityInvestmentsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -636,6 +640,8 @@ export const CapacityInvestmentsApiFp = function(configuration?: Configuration) 
  */
 export const CapacityInvestmentsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CapacityInvestmentsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * 
@@ -645,7 +651,7 @@ export const CapacityInvestmentsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         capacityInvestmentsByIdGet(requestParameters: CapacityInvestmentsApiCapacityInvestmentsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
-            return localVarFp.capacityInvestmentsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.capacityInvestmentsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -655,7 +661,7 @@ export const CapacityInvestmentsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         capacityInvestmentsByIdPut(requestParameters: CapacityInvestmentsApiCapacityInvestmentsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsPutResponse> {
-            return localVarFp.capacityInvestmentsByIdPut(requestParameters.id, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.capacityInvestmentsByIdPut(requestParameters.id, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -665,7 +671,7 @@ export const CapacityInvestmentsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         epicsByEpicCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiEpicsByEpicCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
-            return localVarFp.epicsByEpicCapacityInvestmentsGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByEpicCapacityInvestmentsGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -675,7 +681,7 @@ export const CapacityInvestmentsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         epicsByEpicCapacityInvestmentsPost(requestParameters: CapacityInvestmentsApiEpicsByEpicCapacityInvestmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsPostResponse> {
-            return localVarFp.epicsByEpicCapacityInvestmentsPost(requestParameters.epicId, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.epicsByEpicCapacityInvestmentsPost(requestParameters.epicId, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -685,7 +691,7 @@ export const CapacityInvestmentsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         featuresByFeatureCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiFeaturesByFeatureCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
-            return localVarFp.featuresByFeatureCapacityInvestmentsGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureCapacityInvestmentsGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -695,7 +701,7 @@ export const CapacityInvestmentsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         featuresByFeatureCapacityInvestmentsPost(requestParameters: CapacityInvestmentsApiFeaturesByFeatureCapacityInvestmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsPostResponse> {
-            return localVarFp.featuresByFeatureCapacityInvestmentsPost(requestParameters.featureId, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.featuresByFeatureCapacityInvestmentsPost(requestParameters.featureId, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -705,7 +711,7 @@ export const CapacityInvestmentsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         initiativesByInitiativeCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiInitiativesByInitiativeCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
-            return localVarFp.initiativesByInitiativeCapacityInvestmentsGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesByInitiativeCapacityInvestmentsGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -715,7 +721,7 @@ export const CapacityInvestmentsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         initiativesByInitiativeCapacityInvestmentsPost(requestParameters: CapacityInvestmentsApiInitiativesByInitiativeCapacityInvestmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsPostResponse> {
-            return localVarFp.initiativesByInitiativeCapacityInvestmentsPost(requestParameters.initiativeId, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.initiativesByInitiativeCapacityInvestmentsPost(requestParameters.initiativeId, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
         /**
          * 
@@ -725,7 +731,7 @@ export const CapacityInvestmentsApiFactory = function (configuration?: Configura
          * @throws {RequiredError}
          */
         productsByProductCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiProductsByProductCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
-            return localVarFp.productsByProductCapacityInvestmentsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+            return localVarFp.productsByProductCapacityInvestmentsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -942,7 +948,7 @@ export class CapacityInvestmentsApi extends BaseAPI implements CapacityInvestmen
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public capacityInvestmentsByIdGet(requestParameters: CapacityInvestmentsApiCapacityInvestmentsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public capacityInvestmentsByIdGet(requestParameters: CapacityInvestmentsApiCapacityInvestmentsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
         return CapacityInvestmentsApiFp(this.configuration).capacityInvestmentsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -953,7 +959,7 @@ export class CapacityInvestmentsApi extends BaseAPI implements CapacityInvestmen
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public capacityInvestmentsByIdPut(requestParameters: CapacityInvestmentsApiCapacityInvestmentsByIdPutRequest, options?: RawAxiosRequestConfig) {
+    public capacityInvestmentsByIdPut(requestParameters: CapacityInvestmentsApiCapacityInvestmentsByIdPutRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsPutResponse> {
         return CapacityInvestmentsApiFp(this.configuration).capacityInvestmentsByIdPut(requestParameters.id, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -964,7 +970,7 @@ export class CapacityInvestmentsApi extends BaseAPI implements CapacityInvestmen
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByEpicCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiEpicsByEpicCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig) {
+    public epicsByEpicCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiEpicsByEpicCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
         return CapacityInvestmentsApiFp(this.configuration).epicsByEpicCapacityInvestmentsGet(requestParameters.epicId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -975,7 +981,7 @@ export class CapacityInvestmentsApi extends BaseAPI implements CapacityInvestmen
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public epicsByEpicCapacityInvestmentsPost(requestParameters: CapacityInvestmentsApiEpicsByEpicCapacityInvestmentsPostRequest, options?: RawAxiosRequestConfig) {
+    public epicsByEpicCapacityInvestmentsPost(requestParameters: CapacityInvestmentsApiEpicsByEpicCapacityInvestmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsPostResponse> {
         return CapacityInvestmentsApiFp(this.configuration).epicsByEpicCapacityInvestmentsPost(requestParameters.epicId, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -986,7 +992,7 @@ export class CapacityInvestmentsApi extends BaseAPI implements CapacityInvestmen
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiFeaturesByFeatureCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiFeaturesByFeatureCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
         return CapacityInvestmentsApiFp(this.configuration).featuresByFeatureCapacityInvestmentsGet(requestParameters.featureId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -997,7 +1003,7 @@ export class CapacityInvestmentsApi extends BaseAPI implements CapacityInvestmen
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public featuresByFeatureCapacityInvestmentsPost(requestParameters: CapacityInvestmentsApiFeaturesByFeatureCapacityInvestmentsPostRequest, options?: RawAxiosRequestConfig) {
+    public featuresByFeatureCapacityInvestmentsPost(requestParameters: CapacityInvestmentsApiFeaturesByFeatureCapacityInvestmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsPostResponse> {
         return CapacityInvestmentsApiFp(this.configuration).featuresByFeatureCapacityInvestmentsPost(requestParameters.featureId, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1008,7 +1014,7 @@ export class CapacityInvestmentsApi extends BaseAPI implements CapacityInvestmen
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesByInitiativeCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiInitiativesByInitiativeCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig) {
+    public initiativesByInitiativeCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiInitiativesByInitiativeCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
         return CapacityInvestmentsApiFp(this.configuration).initiativesByInitiativeCapacityInvestmentsGet(requestParameters.initiativeId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1019,7 +1025,7 @@ export class CapacityInvestmentsApi extends BaseAPI implements CapacityInvestmen
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public initiativesByInitiativeCapacityInvestmentsPost(requestParameters: CapacityInvestmentsApiInitiativesByInitiativeCapacityInvestmentsPostRequest, options?: RawAxiosRequestConfig) {
+    public initiativesByInitiativeCapacityInvestmentsPost(requestParameters: CapacityInvestmentsApiInitiativesByInitiativeCapacityInvestmentsPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsPostResponse> {
         return CapacityInvestmentsApiFp(this.configuration).initiativesByInitiativeCapacityInvestmentsPost(requestParameters.initiativeId, requestParameters.capacityinvestmentsPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1030,7 +1036,7 @@ export class CapacityInvestmentsApi extends BaseAPI implements CapacityInvestmen
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public productsByProductCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiProductsByProductCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig) {
+    public productsByProductCapacityInvestmentsGet(requestParameters: CapacityInvestmentsApiProductsByProductCapacityInvestmentsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CapacityinvestmentsGetResponse> {
         return CapacityInvestmentsApiFp(this.configuration).productsByProductCapacityInvestmentsGet(requestParameters.productId, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 }

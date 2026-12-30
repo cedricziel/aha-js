@@ -27,6 +27,7 @@ import type { IntegrationchangejobsGetResponse } from '../model';
  * IntegrationChangeJobsApi - axios parameter creator
  */
 export const IntegrationChangeJobsApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * Returns the status of a successfully completed integration change export job
@@ -42,12 +43,12 @@ export const IntegrationChangeJobsApiAxiosParamCreator = function (configuration
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'GET', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -55,17 +56,17 @@ export const IntegrationChangeJobsApiAxiosParamCreator = function (configuration
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -80,6 +81,9 @@ export const IntegrationChangeJobsApiAxiosParamCreator = function (configuration
  */
 export const IntegrationChangeJobsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IntegrationChangeJobsApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * Returns the status of a successfully completed integration change export job
@@ -90,9 +94,9 @@ export const IntegrationChangeJobsApiFp = function(configuration?: Configuration
          */
         async integrationChangeJobsByIdGet(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationchangejobsGetResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.integrationChangeJobsByIdGet(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationChangeJobsApi.integrationChangeJobsByIdGet']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationChangeJobsApi.integrationChangeJobsByIdGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -102,6 +106,8 @@ export const IntegrationChangeJobsApiFp = function(configuration?: Configuration
  */
 export const IntegrationChangeJobsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IntegrationChangeJobsApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * Returns the status of a successfully completed integration change export job
@@ -111,7 +117,7 @@ export const IntegrationChangeJobsApiFactory = function (configuration?: Configu
          * @throws {RequiredError}
          */
         integrationChangeJobsByIdGet(requestParameters: IntegrationChangeJobsApiIntegrationChangeJobsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationchangejobsGetResponse> {
-            return localVarFp.integrationChangeJobsByIdGet(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.integrationChangeJobsByIdGet(requestParameters.id, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -152,7 +158,7 @@ export class IntegrationChangeJobsApi extends BaseAPI implements IntegrationChan
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public integrationChangeJobsByIdGet(requestParameters: IntegrationChangeJobsApiIntegrationChangeJobsByIdGetRequest, options?: RawAxiosRequestConfig) {
+    public integrationChangeJobsByIdGet(requestParameters: IntegrationChangeJobsApiIntegrationChangeJobsByIdGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationchangejobsGetResponse> {
         return IntegrationChangeJobsApiFp(this.configuration).integrationChangeJobsByIdGet(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 }

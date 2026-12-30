@@ -29,6 +29,7 @@ import type { IntegrationchangesPostResponse } from '../model';
  * IntegrationChangesApi - axios parameter creator
  */
 export const IntegrationChangesApiAxiosParamCreator = function (configuration?: Configuration) {
+    const localVarConfiguration = configuration;
     return {
         /**
          * This endpoint mimicks the \"Send to integration\" button on a record in the UI.  This endpoint only supports Integrations 2.0 integrations. Requests for an Integrations 1.0 integration return a `422 Unprocessable Entity` error.
@@ -43,12 +44,12 @@ export const IntegrationChangesApiAxiosParamCreator = function (configuration?: 
             const localVarPath = `/integration_changes`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
+            let localVarBaseOptions;
+            if (localVarConfiguration) {
+                localVarBaseOptions = localVarConfiguration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...localVarBaseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -56,19 +57,19 @@ export const IntegrationChangesApiAxiosParamCreator = function (configuration?: 
 
             // authentication OAuth2 required
             // oauth required
-            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], configuration)
+            await setOAuthToObject(localVarHeaderParameter, "OAuth2", [], localVarConfiguration)
 
             // authentication ApiKeyAuth required
             // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            await setBearerAuthToObject(localVarHeaderParameter, localVarConfiguration)
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json; charset=utf-8';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(integrationchangesPostRequest, localVarRequestOptions, configuration)
+            let localVarHeadersFromBaseOptions = localVarBaseOptions && localVarBaseOptions.headers ? localVarBaseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...localVarHeadersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(integrationchangesPostRequest, localVarRequestOptions, localVarConfiguration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -83,6 +84,9 @@ export const IntegrationChangesApiAxiosParamCreator = function (configuration?: 
  */
 export const IntegrationChangesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = IntegrationChangesApiAxiosParamCreator(configuration)
+    const localVarConfiguration = configuration;
+    const localVarGetGlobalAxios = () => globalAxios;
+    const localVarGetOperationServerMap = () => operationServerMap;
     return {
         /**
          * This endpoint mimicks the \"Send to integration\" button on a record in the UI.  This endpoint only supports Integrations 2.0 integrations. Requests for an Integrations 1.0 integration return a `422 Unprocessable Entity` error.
@@ -93,9 +97,9 @@ export const IntegrationChangesApiFp = function(configuration?: Configuration) {
          */
         async integrationChangesPost(integrationchangesPostRequest: IntegrationchangesPostRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IntegrationchangesPostResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.integrationChangesPost(integrationchangesPostRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IntegrationChangesApi.integrationChangesPost']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+            const localVarOperationServerIndex = localVarConfiguration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = localVarGetOperationServerMap()['IntegrationChangesApi.integrationChangesPost']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, localVarGetGlobalAxios(), BASE_PATH, localVarConfiguration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -105,6 +109,8 @@ export const IntegrationChangesApiFp = function(configuration?: Configuration) {
  */
 export const IntegrationChangesApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = IntegrationChangesApiFp(configuration)
+    const localVarBasePath = basePath;
+    const localVarAxios = axios;
     return {
         /**
          * This endpoint mimicks the \"Send to integration\" button on a record in the UI.  This endpoint only supports Integrations 2.0 integrations. Requests for an Integrations 1.0 integration return a `422 Unprocessable Entity` error.
@@ -114,7 +120,7 @@ export const IntegrationChangesApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         integrationChangesPost(requestParameters: IntegrationChangesApiIntegrationChangesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationchangesPostResponse> {
-            return localVarFp.integrationChangesPost(requestParameters.integrationchangesPostRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.integrationChangesPost(requestParameters.integrationchangesPostRequest, options).then((request) => request(localVarAxios, localVarBasePath));
         },
     };
 };
@@ -152,7 +158,7 @@ export class IntegrationChangesApi extends BaseAPI implements IntegrationChanges
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public integrationChangesPost(requestParameters: IntegrationChangesApiIntegrationChangesPostRequest, options?: RawAxiosRequestConfig) {
+    public integrationChangesPost(requestParameters: IntegrationChangesApiIntegrationChangesPostRequest, options?: RawAxiosRequestConfig): AxiosPromise<IntegrationchangesPostResponse> {
         return IntegrationChangesApiFp(this.configuration).integrationChangesPost(requestParameters.integrationchangesPostRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
